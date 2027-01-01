@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import PublicLayout from './components/PublicLayout';
 import AdminLayout from './components/AdminLayout';
 
@@ -18,27 +19,29 @@ import LeadsInboxPage from './pages/admin/LeadsInboxPage';
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        {/* Client Side Routes */}
-        <Route path="/" element={<PublicLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="practice-areas" element={<PracticeAreasPage />} />
-          <Route path="practice-detail" element={<PracticeDetail />} />
-          <Route path="insights" element={<InsightsPage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="contact" element={<ContactPage />} />
-        </Route>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <Routes>
+          {/* Client Side Routes */}
+          <Route path="/" element={<PublicLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="practice-areas" element={<PracticeAreasPage />} />
+            <Route path="practice-detail" element={<PracticeDetail />} />
+            <Route path="insights" element={<InsightsPage />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="contact" element={<ContactPage />} />
+          </Route>
 
-        {/* Admin Side Routes */}
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<DashboardPage />} />
-          <Route path="matters" element={<MattersTablePage />} />
-          <Route path="editor" element={<EditorPage />} />
-          <Route path="leads" element={<LeadsInboxPage />} />
-        </Route>
-      </Routes>
-    </Router>
+          {/* Admin Side Routes */}
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="matters" element={<MattersTablePage />} />
+            <Route path="editor" element={<EditorPage />} />
+            <Route path="leads" element={<LeadsInboxPage />} />
+          </Route>
+        </Routes>
+      </Router>
+    </MotionConfig>
   );
 }
 

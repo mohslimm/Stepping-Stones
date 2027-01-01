@@ -1,127 +1,355 @@
-import { ArrowRight, ShieldCheck, Scale, Landmark, FileText } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, ShieldCheck, Scale, Landmark, FileText, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+const EASE = [0.16, 1, 0.3, 1];
+
+const PRACTICES = [
+  {
+    id: 'ma',
+    code: '01',
+    title: 'Mergers & Acquisitions',
+    icon: Landmark,
+    shortDesc: 'Cross-border acquisitions, leveraged buyouts, and strategic carve-outs engineered for speed and certainty.',
+    scope: 'Buy-side & Sell-side M&A, Joint Ventures, Special Committee Advisory, Antitrust Clearance',
+    mandateExample: '$2.4B Cross-Border AI Infrastructure Acquisition — Lead Counsel',
+    timeline: '4–12 Weeks Execution',
+  },
+  {
+    id: 'ip',
+    code: '02',
+    title: 'Intellectual Property & AI',
+    icon: ShieldCheck,
+    shortDesc: 'Defending foundational patents, proprietary models, and high-value technology licensing agreements.',
+    scope: 'Patent Strategy, AI Data & Licensing, Trade Secret Litigation, IP Diligence',
+    mandateExample: '$840M Enterprise SaaS Portfolio IP Structuring & Defense',
+    timeline: 'Rapid Injunctive Readiness',
+  },
+  {
+    id: 'sec',
+    code: '03',
+    title: 'Securities & Capital Markets',
+    icon: Scale,
+    shortDesc: 'Navigating SEC filings, private placements, and institutional fund formation with zero regulatory friction.',
+    scope: 'Reg D / 144A Offerings, Institutional Fund Governance, SEC Enforcement Defense',
+    mandateExample: '$1.1B Growth Equity Fund Formation & Regulatory Clearance',
+    timeline: 'Continuous Compliance SLA',
+  },
+  {
+    id: 'lit',
+    code: '04',
+    title: 'Commercial Litigation',
+    icon: FileText,
+    shortDesc: 'Trial-ready advocacy in Delaware Chancery, federal courts, and international arbitration tribunals.',
+    scope: 'Shareholder Disputes, Breach of Fiduciary Duty, Cross-Border Arbitration',
+    mandateExample: 'Favorable Summary Judgment in $620M Post-Closing Earnout Dispute',
+    timeline: '24/7 Rapid Response',
+  },
+];
+
+const REPRESENTATIVE_MANDATES = [
+  { value: '$2.4B', sector: 'AI Infrastructure M&A', role: 'Lead Transaction Counsel', year: '2026' },
+  { value: '$1.1B', sector: 'Institutional Fund Formation', role: 'Regulatory & Tax Structuring', year: '2026' },
+  { value: '$620M', sector: 'Delaware Chancery Litigation', role: 'Lead Trial Advocacy', year: '2025' },
+];
+
 const HomePage = () => {
-  const practiceAreas = [
-    { title: 'Mergers & Acquisitions', icon: Landmark, desc: 'Sophisticated counsel for complex domestic and cross-border transactions.' },
-    { title: 'Intellectual Property', icon: ShieldCheck, iconColor: 'var(--accent-oxblood)', desc: 'Protecting the intangible assets that drive modern market disruption.' },
-    { title: 'Securities Regulation', icon: Scale, desc: 'Navigating the intricate landscape of global financial compliance.' },
-    { title: 'Commercial Litigation', icon: FileText, desc: 'Rigorous advocacy in high-stakes corporate disputes.' }
-  ];
+  const [selectedId, setSelectedId] = useState('ma');
+  const activePractice = PRACTICES.find((p) => p.id === selectedId) || PRACTICES[0];
 
   return (
-    <div className="home-page">
+    <div style={{ backgroundColor: 'var(--bg-void)', color: 'var(--text-primary)' }}>
       {/* Hero Section */}
-      <section className="hero" style={{ 
-        height: '85vh', 
-        display: 'flex', 
-        alignItems: 'center', 
-        backgroundColor: 'var(--accent-charcoal)',
-        color: 'var(--bg-platinum)',
-        position: 'relative',
-        overflow: 'hidden',
-        backgroundImage: 'linear-gradient(rgba(54, 69, 79, 0.8), rgba(54, 69, 79, 0.9)), url("https://images.unsplash.com/photo-1496871455396-14e56815f1f4?auto=format&fit=crop&q=80&w=2000")',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center'
-      }}>
+      <section
+        style={{
+          position: 'relative',
+          minHeight: '82vh',
+          display: 'flex',
+          alignItems: 'center',
+          overflow: 'hidden',
+          padding: '88px 0 72px',
+          borderBottom: '1px solid var(--border-subtle)',
+        }}
+      >
+        {/* Subtle Architectural Grid + Warm Gold Ambient Glow */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            pointerEvents: 'none',
+            background:
+              'radial-gradient(ellipse 70% 55% at 50% 0%, rgba(197, 160, 89, 0.12) 0%, transparent 70%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            opacity: 0.04,
+            pointerEvents: 'none',
+            backgroundImage:
+              'linear-gradient(rgba(240,237,232,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(240,237,232,0.8) 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
+          }}
+        />
+
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ maxWidth: '700px' }}>
-            <h1 style={{ fontSize: '4rem', marginBottom: '24px', color: 'var(--bg-platinum)' }}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: EASE }}
+            style={{ maxWidth: '820px' }}
+          >
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '6px 14px',
+                borderRadius: '9999px',
+                border: '1px solid var(--border-gold)',
+                background: 'rgba(197, 160, 89, 0.08)',
+                marginBottom: '24px',
+              }}
+            >
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#4ade80' }} />
+              <span className="eyebrow" style={{ fontSize: '0.65rem' }}>
+                Manhattan · Chambers Tier 1 Corporate Counsel
+              </span>
+            </div>
+
+            <h1
+              style={{
+                fontSize: 'clamp(2.6rem, 5.8vw, 4.6rem)',
+                fontWeight: 600,
+                lineHeight: 1.03,
+                marginBottom: '24px',
+                color: 'var(--text-primary)',
+              }}
+            >
               Unyielding Advocacy. <br />
-              <span className="accent-oxblood">Boutique</span> Precision.
+              <span
+                style={{
+                  fontStyle: 'italic',
+                  fontWeight: 400,
+                  background: 'linear-gradient(90deg, #f0ede8 0%, #e8c77a 55%, #c5a059 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                }}
+              >
+                Boutique
+              </span>{' '}
+              Precision.
             </h1>
-            <p style={{ fontSize: '1.25rem', marginBottom: '40px', opacity: 0.9, maxWidth: '600px' }}>
-              Vanguard & Shield provides elite corporate counsel for the architects of the new Manhattan economy. 
-              We don't just solve legal problems; we engineer strategic advantages.
+
+            <p style={{ fontSize: '1.125rem', color: 'var(--text-secondary)', maxWidth: '620px', lineHeight: 1.65, marginBottom: '36px', fontWeight: 300 }}>
+              Vanguard &amp; Shield advises founders, boards, and institutional sponsors on high-stakes
+              mergers, regulatory strategy, and bet-the-company litigation.
             </p>
-            <div style={{ display: 'flex', gap: '20px' }}>
-              <Link to="/contact" className="btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '10px', backgroundColor: 'var(--accent-oxblood)', borderColor: 'var(--accent-oxblood)' }}>
-                Schedule Consultation <ArrowRight size={18} />
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
+              <Link to="/contact" className="btn-primary">
+                Schedule Consultation <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link to="/practice-areas" className="btn-secondary" style={{ borderColor: 'var(--bg-platinum)', color: 'var(--bg-platinum)' }}>
-                Explore Practice Areas
+              <Link to="/practice-areas" className="btn-secondary">
+                Explore Practice Areas <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
-          </div>
-        </div>
-        
-        {/* Decorative Element */}
-        <div style={{ 
-          position: 'absolute', 
-          bottom: '0', 
-          right: '5%', 
-          width: '30%', 
-          height: '100%', 
-          borderLeft: '1px solid rgba(255,255,255,0.1)',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'flex-end',
-          padding: '40px',
-          backgroundColor: 'rgba(0,0,0,0.2)',
-          backdropFilter: 'blur(5px)'
-        }}>
-          <div style={{ fontSize: '3rem', fontWeight: 900, opacity: 0.1, marginBottom: '20px' }}>NYC</div>
-          <div style={{ fontSize: '0.9rem', opacity: 0.6, letterSpacing: '1px' }}>
-            STRATEGIC PARTNERSHIP SINCE 1998
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Stats/Badge Section */}
-      <div style={{ backgroundColor: 'white', padding: '40px 0', borderBottom: '1px solid #eee' }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'center', textAlign: 'center' }}>
-          <div>
-            <div style={{ fontSize: '2rem', fontWeight: 700, fontFamily: 'var(--font-header)' }}>$50B+</div>
-            <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', opacity: 0.6 }}>Transaction Volume</div>
-          </div>
-          <div style={{ width: '1px', height: '40px', backgroundColor: '#eee' }}></div>
-          <div>
-            <div style={{ fontSize: '2rem', fontWeight: 700, fontFamily: 'var(--font-header)' }}>Ranked Tier 1</div>
-            <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', opacity: 0.6 }}>Chambers & Partners</div>
-          </div>
-          <div style={{ width: '1px', height: '40px', backgroundColor: '#eee' }}></div>
-          <div>
-            <div style={{ fontSize: '2rem', fontWeight: 700, fontFamily: 'var(--font-header)' }}>98%</div>
-            <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', opacity: 0.6 }}>Client Retention</div>
-          </div>
+      {/* Metrics Strip */}
+      <div style={{ backgroundColor: 'var(--bg-primary)', borderBottom: '1px solid var(--border-subtle)', padding: '32px 0' }}>
+        <div
+          className="container"
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '24px', textAlign: 'center' }}
+        >
+          {[
+            { value: '$50B+', label: 'Closed Transaction Volume' },
+            { value: 'Tier 1', label: 'Chambers & Partners' },
+            { value: '98%', label: 'Client Retention Rate' },
+            { value: '< 2h', label: 'Partner Response SLA' },
+          ].map((stat) => (
+            <div key={stat.label}>
+              <div style={{ fontFamily: 'var(--font-header)', fontSize: '2.1rem', fontWeight: 600, color: 'var(--gold-400)', fontVariantNumeric: 'tabular-nums' }}>
+                {stat.value}
+              </div>
+              <div className="eyebrow" style={{ color: 'var(--text-muted)', marginTop: '4px' }}>
+                {stat.label}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Practice Areas Highlights */}
-      <section>
+      {/* Interactive Practice Areas & Mandate Inspector */}
+      <section style={{ padding: '72px 0' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '80px' }}>
-            <h2 style={{ fontSize: '2.5rem', marginBottom: '16px' }}>Core Practice Areas</h2>
-            <div style={{ width: '60px', height: '4px', backgroundColor: 'var(--accent-oxblood)', margin: '0 auto' }}></div>
+          <div style={{ marginBottom: '40px', maxWidth: '640px' }}>
+            <p className="eyebrow" style={{ marginBottom: '10px' }}>Core Disciplines</p>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.9rem)', marginBottom: '14px' }}>
+              Click a practice to inspect{' '}
+              <span style={{ fontStyle: 'italic', fontWeight: 400, color: 'var(--gold-500)' }}>mandate scope</span>
+            </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px' }}>
-            {practiceAreas.map((area, idx) => {
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+            {PRACTICES.map((area, idx) => {
               const Icon = area.icon;
+              const isSelected = area.id === selectedId;
               return (
-                <div key={idx} className="glass" style={{ padding: '40px', border: '1px solid rgba(54,69,79,0.1)', transition: 'var(--transition-smooth)' }}>
-                  <Icon size={40} strokeWidth={1} style={{ marginBottom: '24px', color: area.iconColor || 'var(--accent-charcoal)' }} />
-                  <h3 style={{ marginBottom: '16px', fontSize: '1.25rem' }}>{area.title}</h3>
-                  <p style={{ fontSize: '0.9rem', opacity: 0.7, marginBottom: '24px' }}>{area.desc}</p>
-                  <Link to="/practice-detail" style={{ fontSize: '0.85rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    VIEW DETAILS <ArrowRight size={14} />
-                  </Link>
-                </div>
+                <motion.button
+                  key={area.id}
+                  type="button"
+                  onClick={() => setSelectedId(area.id)}
+                  aria-pressed={isSelected}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
+                  style={{
+                    textAlign: 'left',
+                    padding: '28px',
+                    borderRadius: '14px',
+                    border: isSelected ? '1px solid rgba(197, 160, 89, 0.65)' : '1px solid var(--border-subtle)',
+                    background: isSelected ? 'rgba(197, 160, 89, 0.08)' : 'rgba(15, 15, 32, 0.6)',
+                    boxShadow: isSelected ? '0 0 32px rgba(197, 160, 89, 0.12)' : 'none',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                    <span
+                      style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '10px',
+                        border: '1px solid var(--border-gold)',
+                        background: 'rgba(197, 160, 89, 0.1)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Icon size={18} color="#e8c77a" aria-hidden="true" />
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--gold-500)' }}>
+                      {area.code}
+                    </span>
+                  </div>
+                  <h3 style={{ fontSize: '1.35rem', marginBottom: '10px', color: 'var(--text-primary)' }}>{area.title}</h3>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>{area.shortDesc}</p>
+                </motion.button>
               );
             })}
+          </div>
+
+          {/* Active Mandate Panel */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activePractice.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25, ease: EASE }}
+              style={{
+                padding: '28px 32px',
+                borderRadius: '16px',
+                border: '1px solid var(--border-gold)',
+                background: 'var(--bg-surface)',
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '24px',
+              }}
+            >
+              <div style={{ maxWidth: '680px' }}>
+                <div className="eyebrow" style={{ marginBottom: '8px' }}>
+                  Active Mandate // {activePractice.title}
+                </div>
+                <p style={{ fontSize: '1.05rem', color: 'var(--text-primary)', fontWeight: 500, marginBottom: '8px' }}>
+                  {activePractice.mandateExample}
+                </p>
+                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <CheckCircle2 size={15} color="#4ade80" aria-hidden="true" />
+                  <span>{activePractice.scope} · <strong style={{ color: 'var(--gold-400)' }}>{activePractice.timeline}</strong></span>
+                </p>
+              </div>
+
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                <Link to="/practice-detail" className="btn-secondary">
+                  View Practice Dossier
+                </Link>
+                <Link to="/contact" className="btn-primary">
+                  Retain Counsel <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
+
+      {/* Representative Deal Ledger */}
+      <section style={{ padding: '64px 0', borderTop: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-primary)' }}>
+        <div className="container">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px', marginBottom: '36px' }}>
+            <div>
+              <p className="eyebrow" style={{ marginBottom: '8px' }}>Deal Ledger</p>
+              <h2 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)' }}>
+                Representative <span style={{ fontStyle: 'italic', fontWeight: 400, color: 'var(--gold-500)' }}>Mandates</span>
+              </h2>
+            </div>
+            <Link to="/insights" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--gold-400)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              Read Legal Briefs <ArrowUpRight size={14} />
+            </Link>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '18px' }}>
+            {REPRESENTATIVE_MANDATES.map((deal, idx) => (
+              <motion.div
+                key={deal.sector}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE }}
+                style={{
+                  padding: '28px',
+                  borderRadius: '14px',
+                  border: '1px solid var(--border-subtle)',
+                  background: 'rgba(255, 255, 255, 0.02)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '12px' }}>
+                  <span style={{ fontFamily: 'var(--font-header)', fontSize: '2.2rem', fontWeight: 600, color: 'var(--gold-400)', fontVariantNumeric: 'tabular-nums' }}>
+                    {deal.value}
+                  </span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                    {deal.year}
+                  </span>
+                </div>
+                <h3 style={{ fontSize: '1.15rem', marginBottom: '6px', color: 'var(--text-primary)' }}>{deal.sector}</h3>
+                <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>{deal.role}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Consultation Section */}
-      <section className="bg-charcoal" style={{ textAlign: 'center' }}>
-        <div className="container">
-          <h2 style={{ color: 'var(--bg-platinum)', marginBottom: '32px', fontSize: '2.5rem' }}>Ready for Sophisticated Counsel?</h2>
-          <p style={{ color: 'var(--bg-platinum)', opacity: 0.8, marginBottom: '48px', maxWidth: '600px', margin: '0 auto 48px' }}>
-            Contact us for a confidential conflict-check and consultation regarding your corporate legal requirements.
+      {/* Executive Consultation CTA */}
+      <section style={{ padding: '72px 0', borderTop: '1px solid var(--border-subtle)', textAlign: 'center' }}>
+        <div className="container" style={{ maxWidth: '680px' }}>
+          <p className="eyebrow" style={{ marginBottom: '12px' }}>Private Consultation</p>
+          <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBottom: '18px' }}>
+            Ready for <span style={{ fontStyle: 'italic', fontWeight: 400, color: 'var(--gold-500)' }}>Sophisticated</span> Counsel?
+          </h2>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginBottom: '32px', fontWeight: 300 }}>
+            Direct partner access for M&amp;A structuring, regulatory defense, and confidential board advisory.
           </p>
-          <Link to="/contact" className="btn-primary" style={{ backgroundColor: 'var(--accent-oxblood)', borderColor: 'var(--accent-oxblood)', padding: '16px 40px' }}>
-            Schedule Consultation
+          <Link to="/contact" className="btn-primary">
+            Request Confidential Briefing <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>
