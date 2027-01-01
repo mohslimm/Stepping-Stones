@@ -17,8 +17,8 @@ const Footer = () => {
           </Link>
           <p className="text-sm opacity-80 font-body mb-6">Curating Marbella's most exclusive properties for an international clientele.</p>
           <div className="flex gap-4">
-            <a href="#" className="opacity-80 hover:text-gold hover:opacity-100 transition-colors bg-white/10 p-2 rounded-full"><Instagram size={18} /></a>
-            <a href="#" className="opacity-80 hover:text-gold hover:opacity-100 transition-colors bg-white/10 p-2 rounded-full"><Facebook size={18} /></a>
+            <a href="https://mohamedslimani.com" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" className="opacity-80 hover:text-gold hover:opacity-100 transition-colors bg-white/10 p-2 rounded-full"><Instagram size={18} /></a>
+            <a href="https://www.linkedin.com/in/mohamed-slimani-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="opacity-80 hover:text-gold hover:opacity-100 transition-colors bg-white/10 p-2 rounded-full"><Facebook size={18} /></a>
           </div>
         </div>
         

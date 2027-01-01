@@ -11,9 +11,9 @@ const Footer = () => {
           <h2 className="neon-text">DESERT APEX</h2>
           <p className="tagline">The Ultimate Driving Experience in Dubai.</p>
           <div className="social-links">
-            <a href="#" className="social-icon"><Instagram size={20} /></a>
-            <a href="#" className="social-icon"><Facebook size={20} /></a>
-            <a href="#" className="social-icon"><Twitter size={20} /></a>
+            <a href="https://mohamedslimani.com" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" className="social-icon"><Instagram size={20} /></a>
+            <a href="https://www.linkedin.com/in/mohamed-slimani-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-icon"><Facebook size={20} /></a>
+            <a href="mailto:mohamed.slimani.contact@gmail.com" aria-label="Email" className="social-icon"><Twitter size={20} /></a>
           </div>
         </div>
         

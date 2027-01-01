@@ -24,9 +24,9 @@ export const Footer = () => {
               Curating the finest waterfront estates, historic compounds, and modern architectural marvels in the Hamptons since 1998.
             </p>
             <div className="flex space-x-6">
-              <a href="#" className="text-background/50 hover:text-accentGreen transition-colors"><Instagram className="h-5 w-5" strokeWidth={1.5} /></a>
-              <a href="#" className="text-background/50 hover:text-accentGreen transition-colors"><Facebook className="h-5 w-5" strokeWidth={1.5} /></a>
-              <a href="#" className="text-background/50 hover:text-accentGreen transition-colors"><Twitter className="h-5 w-5" strokeWidth={1.5} /></a>
+              <a href="https://mohamedslimani.com" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" className="text-background/50 hover:text-accentGreen transition-colors"><Instagram className="h-5 w-5" strokeWidth={1.5} /></a>
+              <a href="https://www.linkedin.com/in/mohamed-slimani-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-background/50 hover:text-accentGreen transition-colors"><Facebook className="h-5 w-5" strokeWidth={1.5} /></a>
+              <a href="mailto:mohamed.slimani.contact@gmail.com" aria-label="Email" className="text-background/50 hover:text-accentGreen transition-colors"><Twitter className="h-5 w-5" strokeWidth={1.5} /></a>
             </div>
           </motion.div>
           

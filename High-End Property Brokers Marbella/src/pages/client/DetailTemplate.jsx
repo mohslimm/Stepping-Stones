@@ -124,7 +124,7 @@ const DetailTemplate = () => {
             
             <div className="mt-6 pt-6 border-t border-dark-slate/10 flex items-center justify-between text-dark-slate opacity-70 text-sm">
               <span>Ref: V-ALOHA-01</span>
-              <a href="#" className="hover:text-terracotta transition-colors font-bold">Share Property</a>
+              <button type="button" onClick={() => navigator.clipboard?.writeText(window.location.href)} className="hover:text-terracotta transition-colors font-bold">Copy Property Link</button>
             </div>
           </div>
         </div>

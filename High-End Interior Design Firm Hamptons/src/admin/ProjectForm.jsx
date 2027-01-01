@@ -56,7 +56,7 @@ const ProjectForm = () => {
             <div className="grid grid-cols-4 gap-4 mt-6">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="aspect-square bg-slate-200 rounded-8 relative group overflow-hidden">
-                  <img src={`/assets/hamptons_living_room_hero_1771809798288.png`} className="w-full h-full object-cover opacity-60" />
+                  <img src={`/assets/hamptons_living_room_hero_1771809798288.png`} alt="Interior architecture showcase" className="w-full h-full object-cover opacity-60" />
                   <button type="button" className="absolute top-2 right-2 bg-white/80 p-1 rounded-full text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
                     <X size={12} />
                   </button>

@@ -10,9 +10,9 @@ const Footer = () => {
           <h3>Sol y Mar Elite Brokers</h3>
           <p className="footer-tagline">15 Years Curating the Marbella Dream</p>
           <div className="social-links">
-            <a href="#" aria-label="Instagram"><Instagram size={20} /></a>
-            <a href="#" aria-label="Facebook"><Facebook size={20} /></a>
-            <a href="#" aria-label="LinkedIn"><Linkedin size={20} /></a>
+            <a href="https://mohamedslimani.com" target="_blank" rel="noopener noreferrer" aria-label="Portfolio"><Instagram size={20} /></a>
+            <a href="https://www.linkedin.com/in/mohamed-slimani-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Facebook size={20} /></a>
+            <a href="https://www.linkedin.com/in/mohamed-slimani-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a>
           </div>
         </div>
         
