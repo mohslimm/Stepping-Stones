@@ -10,7 +10,7 @@ export const Footer = () => {
         <motion.div 
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
           variants={{ show: { transition: { staggerChildren: 0.1 } } }}
           className="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-8 mb-20"
         >

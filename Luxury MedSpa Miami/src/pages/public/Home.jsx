@@ -127,7 +127,7 @@ const Home = () => {
         className="signature-treatments container section-spacing"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="section-header">
@@ -145,7 +145,7 @@ const Home = () => {
           variants={treatmentsGridVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
         >
           {/* Treatment Card 1 */}
           <motion.div variants={treatmentCardVariants}>
@@ -211,7 +211,7 @@ const Home = () => {
         className="trust-banner glass-panel"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="container trust-container">

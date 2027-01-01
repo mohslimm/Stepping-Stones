@@ -151,7 +151,7 @@ export default function Home() {
         className="py-16 lg:py-20 bg-foreground/[0.04] relative border-t border-foreground/10"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -171,7 +171,7 @@ export default function Home() {
             variants={treatmentsContainerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 'some' }}
           >
             {/* Treatment Card 1 */}
             <motion.div variants={treatmentCardVariants}>
@@ -253,7 +253,7 @@ export default function Home() {
       </motion.section>
 
       {/* Quote / Ethos Section */}
-      <motion.section className="py-24 bg-background relative overflow-hidden" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section className="py-24 bg-background relative overflow-hidden" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="absolute right-0 bottom-0 text-[20rem] font-serif text-foreground/[0.04] leading-none select-none pointer-events-none -mr-20 -mb-10">
           "
         </div>

@@ -7,7 +7,7 @@ import './TrustAbout.css';
 const TrustAbout = () => {
   return (
     <div className="about-page animate-fade-in">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#c26d3a" secondaryColor="#f5efe6" opacity={0.32} />
       </div>
       {/* Hero */}
@@ -20,7 +20,7 @@ const TrustAbout = () => {
 
       <div className="container">
         {/* Stats Section */}
-        <motion.section className="stats-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="stats-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="stats-grid">
             <div className="stat-card">
               <div className="stat-number">$1.2B+</div>
@@ -42,7 +42,7 @@ const TrustAbout = () => {
         </motion.section>
 
         {/* Narrative Section */}
-        <motion.section className="narrative-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="narrative-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="narrative-grid">
             <div className="narrative-content">
               <h2>A Legacy of Discretion & Excellence</h2>
@@ -73,7 +73,7 @@ const TrustAbout = () => {
         </motion.section>
 
         {/* Team Section */}
-        <motion.section className="team-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="team-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-about">
             <h2>Our Leadership</h2>
             <p>Guided by industry veterans with deep roots in the community.</p>

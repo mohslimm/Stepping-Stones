@@ -165,7 +165,7 @@ const Home = () => {
                   color: '#081012',
                   fontWeight: 600,
                   border: 'none',
-                  borderRadius: '2px',
+                  borderRadius: '9999px',
                   cursor: 'pointer',
                   boxShadow: '0 10px 28px rgba(212, 175, 55, 0.22)',
                 }}
@@ -183,7 +183,7 @@ const Home = () => {
                     border: '1px solid rgba(248, 250, 252, 0.35)',
                     background: 'rgba(8, 16, 18, 0.55)',
                     color: '#f8fafc',
-                    borderRadius: '2px',
+                    borderRadius: '9999px',
                     textDecoration: 'none',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -226,7 +226,7 @@ const Home = () => {
               padding: '1.75rem 2rem',
               background: 'rgba(8, 16, 18, 0.72)',
               border: '1px solid rgba(212, 175, 55, 0.24)',
-              borderRadius: '4px',
+              borderRadius: '16px',
               backdropFilter: 'blur(10px)',
             }}
           >
@@ -260,8 +260,7 @@ const Home = () => {
         <motion.div
           variants={containerVariants}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          animate="visible"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', width: '100%', maxWidth: '1020px', textAlign: 'left' }}
         >
           {[
@@ -295,7 +294,7 @@ const Home = () => {
                   key={item.label}
                   beamColor="#d4af37"
                   background="rgba(15, 27, 31, 0.92)"
-                  borderRadius="4px"
+                  borderRadius="16px"
                   style={{ boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)' }}
                 >
                   <SpotlightCard spotlightColor="rgba(16, 185, 129, 0.16)" style={{ height: '100%' }}>
@@ -310,7 +309,7 @@ const Home = () => {
                 key={item.label}
                 spotlightColor="rgba(16, 185, 129, 0.16)"
                 style={{
-                  borderRadius: '4px',
+                  borderRadius: '16px',
                   background: 'rgba(15, 27, 31, 0.84)',
                   backdropFilter: 'blur(12px)',
                   border: '1px solid rgba(212, 175, 55, 0.28)',

@@ -34,7 +34,7 @@ const TreatmentDetail = () => {
 
   return (
     <div className="treatment-detail-page animate-fade-in">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
       </div>
       {/* Hero Section */}
@@ -52,7 +52,7 @@ const TreatmentDetail = () => {
       <div className="container td-layout">
         {/* Main Content Area */}
         <div className="td-main">
-          <motion.section className="td-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.section className="td-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <h2>The Treatment</h2>
             <p className="td-description">{treatment.description}</p>
             
@@ -75,7 +75,7 @@ const TreatmentDetail = () => {
           </motion.section>
 
           {/* Full-Screen style Results Gallery Demo */}
-          <motion.section className="td-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.section className="td-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <h2>Clinical Results</h2>
             <div className="td-gallery">
               {treatment.gallery.map((img, idx) => (
@@ -87,7 +87,7 @@ const TreatmentDetail = () => {
           </motion.section>
 
           {/* Recovery Timeline Table */}
-          <motion.section className="td-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.section className="td-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <h2>Recovery Timeline</h2>
             <div className="recovery-table-container">
               <table className="recovery-table">

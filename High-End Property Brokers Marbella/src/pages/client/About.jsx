@@ -12,7 +12,7 @@ const team = [
 const About = () => {
   return (
     <div className="bg-warm-white fade-in">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#d4af37" secondaryColor="#0b2420" opacity={0.32} />
       </div>
       

@@ -201,7 +201,7 @@ const Home = () => {
           className="section-header"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <h2 className="section-title">Exclusive Properties</h2>
@@ -215,7 +215,7 @@ const Home = () => {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
         >
           {MOCK_PROPERTIES.map((property) => (
             <motion.div
@@ -285,7 +285,7 @@ const Home = () => {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
         >
           {EXPERIENCE_SERVICES.map((service, idx) => (
             <motion.div

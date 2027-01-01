@@ -41,7 +41,7 @@ export default function SkinJournal() {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-b border-foreground/10"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <BorderBeamCard beamColor="#b45309" background="var(--background, #f9f7f2)" borderRadius="2px" className="shadow-sm">
@@ -85,7 +85,7 @@ export default function SkinJournal() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
             <SpotlightCard spotlightColor="rgba(180, 83, 9, 0.14)" className="p-6 bg-foreground/[0.03] border border-foreground/10 h-full">
@@ -117,7 +117,7 @@ export default function SkinJournal() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
             <SpotlightCard spotlightColor="rgba(180, 83, 9, 0.14)" className="p-6 bg-foreground/[0.03] border border-foreground/10 h-full">

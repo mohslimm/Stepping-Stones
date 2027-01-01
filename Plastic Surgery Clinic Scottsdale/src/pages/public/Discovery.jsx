@@ -45,7 +45,7 @@ export default function Discovery() {
 
   return (
     <div className="discovery-page">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#d4a373" secondaryColor="#ffffff" opacity={0.35} />
       </div>
       {/* Page Header */}
@@ -77,7 +77,7 @@ export default function Discovery() {
         </aside>
 
         {/* Content Area */}
-        <main className="discovery-content">
+        <div className="discovery-content">
           <div className="tab-header">
             <h2 className="tab-title">{activeTab} Procedures</h2>
             <span className="results-count">{filteredProcedures.length} Procedures</span>
@@ -111,7 +111,7 @@ export default function Discovery() {
               </motion.div>
             ))}
           </motion.div>
-        </main>
+        </div>
       </div>
     </div>
   );

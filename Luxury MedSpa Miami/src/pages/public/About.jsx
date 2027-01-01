@@ -6,7 +6,7 @@ import './About.css';
 const About = () => {
   return (
     <div className="about-page animate-fade-in">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
       </div>
       {/* Hero Section */}
@@ -20,7 +20,7 @@ const About = () => {
       <div className="container" style={{ paddingBottom: '6rem' }}>
         
         {/* Medical Director Section */}
-        <motion.section className="director-section glass-panel" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="director-section glass-panel" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="director-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}>
             <div className="board-badge">
               <CheckCircle size={20} className="text-accent" />
@@ -51,7 +51,7 @@ const About = () => {
         </motion.section>
 
         {/* Clinic Experience Slider / Gallery */}
-        <motion.section className="clinic-experience" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="clinic-experience" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-center">
             <h2>The Clinic Experience</h2>
             <p>Designed to soothe the senses and elevate the standard of care.</p>
@@ -65,7 +65,7 @@ const About = () => {
         </motion.section>
 
         {/* Patient Testimonial Slider placeholder */}
-        <motion.section className="testimonials-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="testimonials-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="testimonial-card glass-panel">
             <div className="quote-icon">"</div>
             <p className="testimonial-text">

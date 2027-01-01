@@ -22,7 +22,7 @@ const PropertyDetail = () => {
 
   return (
     <div className="bg-alabaster min-h-screen">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
       </div>
       
@@ -78,7 +78,7 @@ const PropertyDetail = () => {
         <div className="w-full lg:w-2/3 pr-0 lg:pr-24 space-y-32">
           
           {/* Narrative */}
-          <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <h2 className="text-xs text-olive uppercase tracking-[0.2em] mb-8">The Narrative</h2>
             <p className="text-2xl font-serif text-espresso leading-relaxed mb-8">
               A masterful expression of organic architecture, Villa Alcuzcuz sits gracefully on the edge of a pristine reserve, offering uncompromised Mediterranean vistas and absolute privacy.
@@ -94,7 +94,7 @@ const PropertyDetail = () => {
           </motion.section>
 
           {/* Video Tour Integration */}
-          <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <div className="aspect-video bg-espresso/5 w-full relative group cursor-pointer overflow-hidden rounded-sm">
               <img 
                 src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
@@ -111,7 +111,7 @@ const PropertyDetail = () => {
           </motion.section>
 
           {/* Full Bleed Image Gallery Snippet */}
-          <motion.section className="grid grid-cols-2 gap-4" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.section className="grid grid-cols-2 gap-4" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <div className="col-span-2 aspect-[21/9] overflow-hidden">
                <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=80" className="w-full h-full object-cover" alt="Interior" />
             </div>
@@ -124,7 +124,7 @@ const PropertyDetail = () => {
           </motion.section>
 
           {/* Interactive Material Highlights */}
-          <motion.section className="bg-white p-12 border border-olive/10" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+          <motion.section className="bg-white p-12 border border-olive/10" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <h2 className="text-3xl font-serif text-espresso mb-12">The Materials</h2>
             <div className="flex flex-col md:flex-row gap-12">
               <div className="w-full md:w-1/3 flex flex-col space-y-4">

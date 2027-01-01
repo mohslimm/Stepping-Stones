@@ -78,7 +78,7 @@ const Home = () => {
       />
 
       {/* Signature Listings */}
-      <motion.section className="signature-listings container" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section className="signature-listings container" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="section-header">
           <h2>Signature Listings</h2>
           <Link to="/discovery" className="view-all-link">View Portfolio <ArrowRight size={18} /></Link>
@@ -89,7 +89,7 @@ const Home = () => {
           variants={staggerList}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
         >
           {/* Listing Card 1 */}
           <motion.div variants={cardReveal}>
@@ -158,7 +158,7 @@ const Home = () => {
       </motion.section>
 
       {/* Philosophy Section */}
-      <motion.section className="philosophy bg-white" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section className="philosophy bg-white" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container overflow-hidden">
           <div className="philosophy-grid">
             <div className="philosophy-content">
@@ -204,7 +204,7 @@ const Home = () => {
             </div>
             <ParallaxLayer offset={24}>
               <div className="philosophy-image-wrapper">
-                <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1600&q=80" alt="Aspen mountains" className="philosophy-image" />
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Aspen mountains" className="philosophy-image" />
               </div>
             </ParallaxLayer>
           </div>

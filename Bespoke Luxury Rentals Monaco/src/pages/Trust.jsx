@@ -78,7 +78,7 @@ const Trust = () => {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 'some' }}
         >
           <motion.div variants={fadeInUp}>
             <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.16)" style={{ borderRadius: '12px', height: '100%' }}>
@@ -122,7 +122,7 @@ const Trust = () => {
             className="section-header"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, amount: 'some' }}
             variants={fadeInUp}
           >
             <h2 className="section-title">Client Perspectives</h2>
@@ -135,7 +135,7 @@ const Trust = () => {
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, amount: 'some' }}
           >
             {TESTIMONIALS.map((testimonial, idx) => (
               <motion.div key={idx} variants={fadeInUp}>

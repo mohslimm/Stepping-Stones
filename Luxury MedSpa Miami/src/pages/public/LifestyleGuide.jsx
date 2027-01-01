@@ -7,7 +7,7 @@ import './LifestyleGuide.css';
 const LifestyleGuide = () => {
   return (
     <div className="lifestyle-page animate-fade-in">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
       </div>
       <div className="lifestyle-header">
@@ -41,7 +41,7 @@ const LifestyleGuide = () => {
               <span className="article-tag">Post-Care</span>
               <h3>The Critical First 48 Hours</h3>
               <p>Everything you need to know about post-treatment care following injectables to minimize bruising and optimize results.</p>
-              <Link to="#" className="read-more-link">
+              <Link to="/treatments" className="read-more-link">
                 Read More <ChevronRight size={16} />
               </Link>
             </div>
@@ -54,7 +54,7 @@ const LifestyleGuide = () => {
               <span className="article-tag">Wellness</span>
               <h3>IV Therapy: Beyond the Hangover</h3>
               <p>How NAD+ and customized vitamin infusions are revolutionizing cellular aging and cognitive performance.</p>
-              <Link to="#" className="read-more-link">
+              <Link to="/treatments" className="read-more-link">
                 Read More <ChevronRight size={16} />
               </Link>
             </div>
@@ -67,7 +67,7 @@ const LifestyleGuide = () => {
               <span className="article-tag">Treatment Prep</span>
               <h3>Preparing for Morpheus8</h3>
               <p>A comprehensive guide to preparing your skin for RF microneedling to ensure maximum comfort and efficacy.</p>
-              <Link to="#" className="read-more-link">
+              <Link to="/treatments" className="read-more-link">
                 Read More <ChevronRight size={16} />
               </Link>
             </div>
@@ -75,13 +75,28 @@ const LifestyleGuide = () => {
         </div>
         
         {/* Newsletter Signup (Dummy) */}
-        <motion.section className="newsletter-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="newsletter-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="newsletter-content">
             <h2>Join the Inner Circle</h2>
             <p>Subscribe for exclusive access to VIP events, treatment launches, and expert insights.</p>
             <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
               <input type="email" placeholder="Your email address" required />
-              <button type="submit" className="btn-primary">Subscribe</button>
+              <button
+                type="submit"
+                className="btn-primary"
+                style={{
+                  background: '#c08476',
+                  color: '#0f4c5c',
+                  fontWeight: 700,
+                  padding: '0.85rem 2rem',
+                  borderRadius: '9999px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                Subscribe
+              </button>
             </form>
           </div>
         </motion.section>

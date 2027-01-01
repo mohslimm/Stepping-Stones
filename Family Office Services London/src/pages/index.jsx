@@ -99,7 +99,7 @@ export const Home = () => (
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '5rem', alignItems: 'center' }}
         >
@@ -163,7 +163,7 @@ export const Home = () => (
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           style={{ textAlign: 'center', marginBottom: '4rem' }}
         >
@@ -188,7 +188,7 @@ export const Home = () => (
               <motion.div
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.55, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 style={{ padding: '3rem 2rem', textAlign: 'center', height: '100%' }}
               >

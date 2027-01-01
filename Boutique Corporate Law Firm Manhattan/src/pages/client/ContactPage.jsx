@@ -33,10 +33,10 @@ const ContactPage = () => {
 
   return (
     <div style={{ backgroundColor: 'var(--bg-void)', color: 'var(--text-primary)' }}>
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#c5a059" secondaryColor="#38bdf8" opacity={0.38} />
       </div>
-      <motion.section style={{ padding: '64px 0 40px', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-primary)' }} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section style={{ padding: '64px 0 40px', borderBottom: '1px solid var(--border-subtle)', background: 'var(--bg-primary)' }} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container">
           <p className="eyebrow" style={{ marginBottom: '10px' }}>Confidential Intake</p>
           <motion.h1 style={{ fontSize: 'clamp(2.2rem, 4.5vw, 3.4rem)', marginBottom: '12px' }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>

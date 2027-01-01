@@ -79,7 +79,7 @@ const MOCK_PROPERTIES = [
     type: 'Event Spaces',
     guests: 50,
     price: '€110,000/week',
-    image: 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80',
     features: ['Sea View', 'Helipad', 'Staffed']
   }
 ];
@@ -240,7 +240,7 @@ const Discovery = () => {
                   variants={cardVariants}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: true, amount: 0.15 }}
+                  viewport={{ once: true, amount: 'some' }}
                 >
                   {idx === 0 ? (
                     <BorderBeamCard beamColor="#0284c7" background="var(--color-card-bg)" borderRadius="12px">

@@ -14,7 +14,7 @@ const Discovery = () => {
 
   return (
     <div style={{ paddingTop: '6rem', paddingBottom: '6rem' }}>
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#10b981" secondaryColor="#d4af37" opacity={0.35} />
       </div>
       <div className="container">

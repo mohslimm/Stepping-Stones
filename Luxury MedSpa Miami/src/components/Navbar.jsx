@@ -54,7 +54,7 @@ const Navbar = () => {
         <Link to="/" className="nav-logo" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
           <ArtDecoLotusLogo />
           <div>
-            <h1>AURA</h1>
+            <div style={{ fontFamily: 'var(--font-heading, Marcellus, serif)', fontSize: '1.5rem', letterSpacing: '0.15em', lineHeight: 1.1, color: '#0f4c5c' }}>AURA</div>
             <span>Aesthetics</span>
           </div>
         </Link>

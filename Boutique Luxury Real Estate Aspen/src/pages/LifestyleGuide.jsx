@@ -7,7 +7,7 @@ import './LifestyleGuide.css';
 const LifestyleGuide = () => {
   return (
     <div className="lifestyle-page animate-fade-in">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#c26d3a" secondaryColor="#f5efe6" opacity={0.32} />
       </div>
       {/* Hero Section */}
@@ -20,7 +20,7 @@ const LifestyleGuide = () => {
 
       <div className="container lifestyle-content">
         {/* Winter Event Calendar */}
-        <motion.section className="guide-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="guide-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-lifestyle">
             <Calendar size={32} className="section-icon" />
             <h2>Aspen Winter Event Calendar</h2>
@@ -75,7 +75,7 @@ const LifestyleGuide = () => {
         </motion.section>
 
         {/* Private Aviation Guide */}
-        <motion.section className="guide-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="guide-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-lifestyle">
             <Plane size={32} className="section-icon" />
             <h2>Private Aviation Guide</h2>
@@ -101,7 +101,7 @@ const LifestyleGuide = () => {
         </motion.section>
 
         {/* Local Curation */}
-        <motion.section className="guide-section bg-light-surface rounded-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="guide-section bg-light-surface rounded-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-lifestyle">
             <Coffee size={32} className="section-icon" />
             <h2>Altitude Curation: Dining & Leisure</h2>
@@ -131,7 +131,7 @@ const LifestyleGuide = () => {
             
             <div className="curation-card">
               <div className="curation-image-wrapper">
-                 <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1600&q=80" alt="Members Club" />
+                 <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Members Club" />
               </div>
               <div className="curation-details">
                 <h3>The Caribou Club</h3>

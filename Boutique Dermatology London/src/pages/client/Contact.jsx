@@ -39,7 +39,7 @@ export default function Contact() {
           className="lg:w-7/12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
           <SpotlightCard spotlightColor="rgba(180, 83, 9, 0.1)" className="p-8 sm:p-10 bg-foreground/[0.03] border border-foreground/10">
@@ -153,7 +153,7 @@ export default function Contact() {
           className="lg:w-5/12 space-y-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
         >
           <BorderBeamCard beamColor="#b45309" background="#1e3a2f" borderRadius="2px" className="shadow-xl">

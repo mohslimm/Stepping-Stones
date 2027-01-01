@@ -5,7 +5,7 @@ import React from 'react';
 const Lifestyle = () => {
   return (
     <div className="lifestyle-page">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
       </div>
       <div className="page-header" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80)', color: 'white'}}>

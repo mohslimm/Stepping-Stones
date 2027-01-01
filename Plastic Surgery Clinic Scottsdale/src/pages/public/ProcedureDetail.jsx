@@ -20,7 +20,7 @@ export default function ProcedureDetail() {
 
   return (
     <div className="procedure-detail-page">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#d4a373" secondaryColor="#ffffff" opacity={0.35} />
       </div>
       {/* Hero */}

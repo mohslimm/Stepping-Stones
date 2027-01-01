@@ -31,7 +31,7 @@ const PropertyDetail = () => {
 
   return (
     <div className="property-detail-page animate-fade-in">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#c26d3a" secondaryColor="#f5efe6" opacity={0.32} />
       </div>
       {/* Hero Gallery */}

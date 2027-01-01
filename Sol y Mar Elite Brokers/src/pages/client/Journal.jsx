@@ -5,7 +5,7 @@ import { ArrowRight } from 'lucide-react';
 const Journal = () => {
   return (
     <div className="min-h-screen bg-alabaster pt-32 pb-24">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,7 +40,7 @@ const Journal = () => {
           <div className="lg:col-span-7 order-2 lg:order-1 relative group cursor-pointer overflow-hidden rounded-sm">
             <div className="aspect-[4/5] md:aspect-[16/9] lg:aspect-[4/5] overflow-hidden">
               <img 
-                 src="https://images.unsplash.com/photo-1542361345-89e58247f2d5?auto=format&fit=crop&w=2000&q=80"
+                 src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80"
                  alt="Marbella Architecture"
                  className="w-full h-full object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[1.5s] ease-out"
               />

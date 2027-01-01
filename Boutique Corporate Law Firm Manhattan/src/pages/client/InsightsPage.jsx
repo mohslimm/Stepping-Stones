@@ -52,7 +52,7 @@ const InsightsPage = () => {
         </div>
       </motion.section>
 
-      <div className="container" style={{ padding: '56px 1.5rem 88px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '48px', alignItems: 'start', position: 'relative', zIndex: 2 }}>
+      <div className="container" style={{ padding: '56px 1.5rem 88px', display: 'grid', gridTemplateColumns: 'minmax(0, 1.9fr) minmax(280px, 1fr)', gap: '40px', alignItems: 'start', position: 'relative', zIndex: 2 }}>
         <div style={{ gridColumn: 'span 1', display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <h2 className="eyebrow">Latest Editorial</h2>
           {articles.map((art, idx) => (
@@ -79,7 +79,7 @@ const InsightsPage = () => {
           ))}
         </div>
 
-        <aside>
+        <aside style={{ position: 'sticky', top: '96px' }}>
           <div style={{ backgroundColor: 'var(--bg-surface)', padding: '32px', border: '1px solid var(--border-gold)', borderRadius: '16px' }}>
             <h4 className="eyebrow" style={{ marginBottom: '26px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <TrendingUp size={16} color="#c5a059" /> Market Indicators

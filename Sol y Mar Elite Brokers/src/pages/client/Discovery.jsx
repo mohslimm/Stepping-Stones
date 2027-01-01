@@ -11,7 +11,7 @@ const Discovery = () => {
 
   return (
     <div className="discovery-page">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
       </div>
       <div className="page-header">

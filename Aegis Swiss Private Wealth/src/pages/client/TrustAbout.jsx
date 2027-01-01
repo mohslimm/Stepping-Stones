@@ -22,7 +22,7 @@ const TrustAbout = () => {
 
   return (
     <div style={{ paddingTop: '6rem', paddingBottom: '8rem', position: 'relative', overflow: 'hidden' }}>
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#10b981" secondaryColor="#d4af37" opacity={0.35} />
       </div>
       

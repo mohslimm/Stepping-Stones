@@ -132,7 +132,7 @@ export const Home = () => {
           <motion.div 
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, amount: 'some' }}
             variants={staggerContainer}
           >
             <div className="flex flex-col border-b border-primary/10 pb-8 mb-16">
@@ -181,7 +181,7 @@ export const Home = () => {
            <motion.div 
              initial="hidden"
              whileInView="show"
-             viewport={{ once: true, amount: 0.15 }}
+             viewport={{ once: true, amount: 'some' }}
              variants={staggerContainer}
              className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center"
            >

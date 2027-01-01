@@ -16,7 +16,7 @@ const fadeUp = {
 export const About = () => {
   return (
     <div className="pt-32 min-h-screen bg-background pb-32">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#2c7a7b" secondaryColor="#c5a059" opacity={0.28} />
       </div>
       
@@ -55,7 +55,7 @@ export const About = () => {
         <motion.div 
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 'some' }}
           variants={staggerContainer}
           className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 mb-32 items-start"
         >

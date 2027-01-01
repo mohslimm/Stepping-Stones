@@ -87,14 +87,14 @@ const Fleet = () => {
         </aside>
 
         {/* Fleet Grid */}
-        <main className="fleet-grid-main">
+        <div className="fleet-grid-main">
           {fleetData.map((car, idx) => {
             const cardInner = (
               <motion.div
                 className="car-card aerodynamic-card"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.55, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 style={{ ...(car.bg ? { background: car.bg } : {}), height: '100%', border: 'none' }}
               >
@@ -137,7 +137,7 @@ const Fleet = () => {
               </SpotlightCard>
             );
           })}
-        </main>
+        </div>
       </div>
     </div>
   );

@@ -8,7 +8,7 @@ export const Card = ({ image, title, subtitle, price, linkTo }) => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 'some' }}
       whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className="h-full"

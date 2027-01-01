@@ -90,7 +90,7 @@ export default function TrustAbout() {
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <SpotlightCard spotlightColor="rgba(180, 83, 9, 0.14)" className="p-5 bg-foreground/5 border border-foreground/10 h-full">
@@ -108,7 +108,7 @@ export default function TrustAbout() {
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <BorderBeamCard beamColor="#b45309" background="#1e3a2f" borderRadius="2px" className="h-full">

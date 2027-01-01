@@ -21,7 +21,7 @@ const FloatingLabelInput = ({ label, type = "text", ...props }) => {
 
   return (
     <div className="relative pt-6">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#2c7a7b" secondaryColor="#c5a059" opacity={0.28} />
       </div>
       <label 

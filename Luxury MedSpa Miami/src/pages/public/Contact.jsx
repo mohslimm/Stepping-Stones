@@ -6,7 +6,7 @@ import './Contact.css';
 const Contact = () => {
   return (
     <div className="contact-page animate-fade-in">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
       </div>
       <div className="contact-header">

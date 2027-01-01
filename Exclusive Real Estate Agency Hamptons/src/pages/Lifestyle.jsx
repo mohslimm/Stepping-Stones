@@ -16,7 +16,7 @@ const fadeUp = {
 export const Lifestyle = () => {
   return (
     <div className="pt-32 bg-background pb-32">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#2c7a7b" secondaryColor="#c5a059" opacity={0.28} />
       </div>
       
@@ -40,7 +40,7 @@ export const Lifestyle = () => {
         <motion.article 
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 'some' }}
           variants={staggerContainer}
           className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-40"
         >
@@ -66,7 +66,7 @@ export const Lifestyle = () => {
         <motion.article 
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 'some' }}
           variants={staggerContainer}
           className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center mb-40"
         >

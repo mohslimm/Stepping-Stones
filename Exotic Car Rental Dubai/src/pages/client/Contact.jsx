@@ -30,7 +30,7 @@ const Contact = () => {
           className="contact-info-section"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <h2>Get In Touch</h2>
@@ -86,7 +86,7 @@ const Contact = () => {
           className="contact-form-section"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         >
           <BorderBeamCard beamColor="#d4af37" background="#0d0f17" borderRadius="16px">

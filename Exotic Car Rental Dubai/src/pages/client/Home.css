@@ -56,8 +56,9 @@
 .reservation-bar {
     position: absolute;
     bottom: 10%;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
     width: 90%;
     max-width: 1000px;
     z-index: 4;

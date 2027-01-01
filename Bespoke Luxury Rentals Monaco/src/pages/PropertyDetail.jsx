@@ -92,7 +92,7 @@ const PropertyDetail = () => {
             className="property-stats"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="stat-item">
@@ -129,7 +129,7 @@ const PropertyDetail = () => {
             className="property-section"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2 className="section-heading">About The Property</h2>
@@ -144,7 +144,7 @@ const PropertyDetail = () => {
             className="property-section"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2 className="section-heading">Amenities</h2>
@@ -164,7 +164,7 @@ const PropertyDetail = () => {
             className="property-section"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2 className="section-heading">Floorplans</h2>

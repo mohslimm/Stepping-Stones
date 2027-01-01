@@ -29,7 +29,7 @@ const About = () => {
         className="trust-badges-section"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ borderRadius: '14px' }}>
@@ -59,7 +59,7 @@ const About = () => {
         className="testimonials-section"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <h2 className="text-center neon-text mb-8 text-3xl">CLIENT TESTIMONIALS</h2>
@@ -92,7 +92,7 @@ const About = () => {
         className="mt-12 w-full"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <BorderBeamCard beamColor="#d4af37" background="#0d0f17" borderRadius="16px">

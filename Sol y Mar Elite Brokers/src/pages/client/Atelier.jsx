@@ -29,13 +29,13 @@ const Atelier = () => {
 
   return (
     <div className="min-h-screen bg-alabaster pt-32 pb-24">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header & Manifesto */}
-        <motion.section className="flex flex-col lg:flex-row justify-between items-start mb-32 gap-16" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="flex flex-col lg:flex-row justify-between items-start mb-32 gap-16" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="w-full lg:w-1/2">
             <motion.h1 
               initial={{ opacity: 0, y: 30 }}
@@ -77,7 +77,7 @@ const Atelier = () => {
         </motion.section>
 
         {/* The Partners */}
-        <motion.section className="mb-32" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="mb-32" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="flex items-center justify-between border-b border-espresso/10 pb-4 mb-16">
             <h2 className="text-3xl font-serif text-espresso">The Partners</h2>
             <Globe className="text-olive" size={24} />
@@ -123,7 +123,7 @@ const Atelier = () => {
         </motion.section>
         
         {/* Global Reach Matrix Placeholder */}
-        <motion.section className="border-y border-olive/20 py-24 text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
+        <motion.section className="border-y border-olive/20 py-24 text-center" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <p className="text-xs uppercase tracking-widest text-olive mb-6">Our Global Network</p>
             <h2 className="text-4xl font-serif text-espresso mb-12">Connecting Marbella with the World</h2>
             <div className="flex flex-wrap justify-center gap-12 md:gap-24 opacity-60 filter grayscale">

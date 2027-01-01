@@ -24,7 +24,7 @@ const Journal = () => {
 
   return (
     <div className="bg-linen min-h-screen pt-32 pb-20">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#a47e53" secondaryColor="#f6f1ea" opacity={0.28} />
       </div>
       <div className="container mx-auto px-6">

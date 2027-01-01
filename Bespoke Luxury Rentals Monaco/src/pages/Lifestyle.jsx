@@ -62,7 +62,7 @@ const Lifestyle = () => {
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <BorderBeamCard beamColor="#0284c7" background="var(--color-card-bg)" borderRadius="12px">
@@ -92,7 +92,7 @@ const Lifestyle = () => {
               key={idx}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.55, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
               <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.16)" style={{ borderRadius: "10px", height: "100%" }}>
@@ -127,7 +127,7 @@ const Lifestyle = () => {
         style={{ position: "relative", overflow: "hidden" }}
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
         <BackgroundBeams color="#38bdf8" secondaryColor="#c9a96e" opacity={0.28} />

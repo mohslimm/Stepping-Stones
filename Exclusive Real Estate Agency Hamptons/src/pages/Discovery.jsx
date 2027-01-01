@@ -34,7 +34,7 @@ export const Discovery = () => {
 
   return (
     <div className="pt-32 min-h-screen bg-background pb-32">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#2c7a7b" secondaryColor="#c5a059" opacity={0.28} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-12">

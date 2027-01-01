@@ -29,7 +29,7 @@ const Discovery = () => {
 
   return (
     <div className="discovery-page animate-fade-in">
-      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: -1 }}>
         <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
       </div>
       <div className="discovery-header">
@@ -67,15 +67,15 @@ const Discovery = () => {
         </aside>
 
         {/* 3-Column Grid */}
-        <main className="discovery-main">
+        <div className="discovery-main">
           <div className="treatments-grid-3">
             {filteredTreatments.map(treatment => (
               <div key={treatment.id} className="treatment-card hover-lift">
                 <div className="card-image" style={{ backgroundImage: `url(${treatment.image})` }}></div>
                 <div className="card-content">
-                  <div className="card-meta">
+                  <div className="card-meta" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
                     <span className="treatment-category">{treatment.category}</span>
-                    <span className="treatment-price">{treatment.price}</span>
+                    <span className="treatment-price" style={{ whiteSpace: 'nowrap' }}>{treatment.price}</span>
                   </div>
                   <h3>{treatment.name}</h3>
                   <p>{treatment.description}</p>
@@ -93,7 +93,7 @@ const Discovery = () => {
               </div>
             )}
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

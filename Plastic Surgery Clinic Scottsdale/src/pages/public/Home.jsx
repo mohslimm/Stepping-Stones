@@ -99,7 +99,7 @@ export default function Home() {
       />
 
       {/* Philosophy Section */}
-      <motion.section className="philosophy-section section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section className="philosophy-section section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container philosophy-container">
           <div className="philosophy-text">
             <h2 className="section-title">Sophisticated Minimalism.</h2>
@@ -159,7 +159,7 @@ export default function Home() {
       </motion.section>
 
       {/* Featured Procedures */}
-      <motion.section className="featured-section section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section className="featured-section section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container">
           <div className="featured-header">
             <h2 className="section-title">Signature Procedures.</h2>
@@ -172,7 +172,7 @@ export default function Home() {
             variants={proceduresGridVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
+            viewport={{ once: true, amount: 'some' }}
           >
             {featuredProcedures.map((proc, idx) => {
               const cardInner = (
@@ -221,7 +221,7 @@ export default function Home() {
       </motion.section>
 
       {/* Testimonial / Trust */}
-      <motion.section className="trust-section section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section className="trust-section section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 'some' }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container trust-container">
           <Star className="trust-icon" size={32} />
           <h2 className="trust-quote">"The experience from walk-in to recovery was nothing short of exceptional. A true mastery of the craft."</h2>
