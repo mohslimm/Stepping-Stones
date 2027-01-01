@@ -55,12 +55,28 @@ export function SpotlightCard({
 }) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+  const rotXRaw = useMotionValue(0);
+  const rotYRaw = useMotionValue(0);
+  const rotateX = useSpring(rotXRaw, { stiffness: 260, damping: 24 });
+  const rotateY = useSpring(rotYRaw, { stiffness: 260, damping: 24 });
   const [hovered, setHovered] = useState(false);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    mouseX.set(x);
+    mouseY.set(y);
+    const px = (x / rect.width - 0.5) * 2;
+    const py = (y / rect.height - 0.5) * 2;
+    rotXRaw.set(-py * 5.5);
+    rotYRaw.set(px * 5.5);
+  };
+
+  const handleMouseLeave = () => {
+    setHovered(false);
+    rotXRaw.set(0);
+    rotYRaw.set(0);
   };
 
   const background = useMotionTemplate`radial-gradient(420px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 72%)`;
@@ -70,12 +86,16 @@ export function SpotlightCard({
       className={className}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      whileHover={{ y: -5 }}
+      onMouseLeave={handleMouseLeave}
+      whileHover={{ y: -6, scale: 1.012 }}
       transition={{ type: 'spring', stiffness: 320, damping: 26 }}
       style={{
         position: 'relative',
         overflow: 'hidden',
+        transformPerspective: 950,
+        transformStyle: 'preserve-3d',
+        rotateX,
+        rotateY,
         ...style,
       }}
     >

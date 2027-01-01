@@ -82,11 +82,11 @@
     display: flex;
     align-items: center;
     gap: 2rem;
-    border: 1px solid rgba(226, 173, 160, 0.45);
-    background: rgba(15, 76, 92, 0.82);
+    border: 1px solid rgba(226, 173, 160, 0.55);
+    background: rgba(15, 76, 92, 0.94) !important;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    color: #fdfaf7;
+    color: #fdfaf7 !important;
     border-radius: 100px;
 }
 

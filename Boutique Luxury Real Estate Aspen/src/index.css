@@ -175,3 +175,12 @@ input:focus, select:focus, textarea:focus {
     scroll-behavior: auto !important;
   }
 }
+
+/* Luxury Button & Card Polish */
+.btn-primary, .btn-secondary, button[class*='btn'] {
+  border-radius: 9999px;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, background-color 0.28s ease;
+}
+.btn-primary:hover, .btn-secondary:hover {
+  transform: translateY(-2px);
+}
