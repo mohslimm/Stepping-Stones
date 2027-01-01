@@ -7,6 +7,8 @@ import {
   NumberTicker,
   SpotlightCard,
   ParallaxLayer,
+  BackgroundBeams,
+  InfiniteMovingCards,
 } from '../../components/KineticPrimitives';
 import './Home.css';
 
@@ -48,6 +50,7 @@ const Home = () => {
             ></div>
           </ParallaxLayer>
           <div className="hero-overlay"></div>
+          <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.4} />
         </div>
         
         <div className="container hero-content">
@@ -226,6 +229,57 @@ const Home = () => {
           </div>
         </div>
       </motion.section>
+
+      {/* Member & Guest Messages Section */}
+      <section className="section-spacing" style={{ paddingTop: '3.5rem', paddingBottom: '4rem' }}>
+        <div className="container" style={{ marginBottom: '2rem' }}>
+          <span
+            style={{
+              display: 'block',
+              fontSize: '0.75rem',
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              color: '#c08476',
+              fontWeight: 600,
+              marginBottom: '0.5rem',
+            }}
+          >
+            Brickell Sanctuary Notes
+          </span>
+          <h2 className="section-title" style={{ margin: 0 }}>
+            Member &amp; Guest Messages
+          </h2>
+        </div>
+        <InfiniteMovingCards
+          items={[
+            {
+              quote: "Facial balancing here feels effortless—friends keep asking if I just returned from a month on the Mediterranean.",
+              name: "Camila R.",
+              role: "Founding Sanctuary Member, Brickell Key",
+            },
+            {
+              quote: "Combining Morpheus8 with our regenerative peptide infusions gives skin a quiet, lit-from-within resilience.",
+              name: "Elena Morales, APRN",
+              role: "Clinical Aesthetics Director, Miami",
+            },
+            {
+              quote: "The private suites, warm hospitality, and zero-rush protocols make every visit feel like a restorative retreat.",
+              name: "Sofia V.",
+              role: "BBL Hero & Longevity Guest, Coral Gables",
+            },
+            {
+              quote: "Precision artistry paired with evidence-led skin science—the finest regenerative medspa experience in South Florida.",
+              name: "Marcus D.",
+              role: "Private Aesthetics Client, Fisher Island",
+            },
+          ]}
+          cardBg="#0f4c5c"
+          borderColor="rgba(192, 132, 118, 0.4)"
+          textColor="#fdfaf7"
+          mutedColor="#cbd5e1"
+          accentColor="#e2ada0"
+        />
+      </section>
     </div>
   );
 };

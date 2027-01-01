@@ -8,6 +8,8 @@ import {
   NumberTicker,
   LuxuryMarquee,
   ParallaxLayer,
+  BackgroundBeams,
+  InfiniteMovingCards,
 } from "../components/KineticPrimitives";
 import "./Home.css";
 
@@ -101,6 +103,7 @@ const Home = () => {
           src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80"
           alt="Monaco luxury waterfront"
         />
+        <BackgroundBeams color="#0284c7" secondaryColor="#c5a059" opacity={0.4} />
 
         <div className="hero-content">
           <motion.h1
@@ -360,6 +363,57 @@ const Home = () => {
           </Link>
         </div>
 
+      </section>
+
+      {/* Resident & Charter Guest Messages */}
+      <section style={{ padding: "5rem 0", background: "#071529" }}>
+        <div className="container" style={{ marginBottom: "2.25rem", textAlign: "center" }}>
+          <span
+            style={{
+              display: "block",
+              fontSize: "0.75rem",
+              letterSpacing: "0.22em",
+              textTransform: "uppercase",
+              color: "#38bdf8",
+              fontWeight: 600,
+              marginBottom: "0.75rem",
+            }}
+          >
+            Client Perspectives
+          </span>
+          <h2 style={{ fontSize: "2.25rem", color: "#faf9f6", margin: 0 }}>
+            Resident &amp; Charter Guest Messages
+          </h2>
+        </div>
+        <InfiniteMovingCards
+          items={[
+            {
+              quote: "From our arrival at the Monaco heliport to sunset aperitifs aboard our 55-meter Benetti in Port Hercule, every detail was orchestrated with effortless discretion.",
+              name: "Henri de Vries",
+              role: "Villa Paloma Resident · Geneva",
+            },
+            {
+              quote: "Securing a trackside terrace above Sainte-Dévote alongside private paddock passes made Grand Prix weekend unforgettable for our entire family office.",
+              name: "Elena Rostova",
+              role: "Grand Prix Charter Guest · London",
+            },
+            {
+              quote: "Their concierge arranged a last-minute chef's table at Le Louis XV and a Cap Ferrat tender transfer within two hours. Unmatched Mediterranean access.",
+              name: "Marcus Sterling",
+              role: "Penthouse Azure Guest · New York",
+            },
+            {
+              quote: "We have stayed across St. Barthélemy and Lake Como, yet the privacy, staff caliber, and harbor logistics at Estate Grimaldi stand completely alone.",
+              name: "Sophia Al-Mansoor",
+              role: "Summer Charter Client · Dubai",
+            },
+          ]}
+          cardBg="#0c2340"
+          borderColor="rgba(2, 132, 199, 0.35)"
+          textColor="#faf9f6"
+          mutedColor="#cbd5e1"
+          accentColor="#38bdf8"
+        />
       </section>
     </div>
   );

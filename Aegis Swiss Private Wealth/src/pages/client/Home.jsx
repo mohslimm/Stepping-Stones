@@ -9,6 +9,8 @@ import {
   SpotlightCard,
   BorderBeamCard,
   ParallaxLayer,
+  BackgroundBeams,
+  InfiniteMovingCards,
 } from '../../components/KineticPrimitives';
 
 const containerVariants = {
@@ -61,6 +63,8 @@ const Home = () => {
         position: 'absolute', inset: 0, zIndex: -1,
         background: 'radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.08) 0%, transparent 55%)',
       }} />
+
+      <BackgroundBeams color="#10b981" secondaryColor="#d4af37" opacity={0.5} />
 
       <style dangerouslySetInnerHTML={{__html: `
         @keyframes scan {
@@ -318,6 +322,45 @@ const Home = () => {
             );
           })}
         </motion.div>
+
+        {/* Client & Family Office Messages */}
+        <div style={{ width: '100%', maxWidth: '1120px', marginTop: '5rem', textAlign: 'left' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#10b981' }}>
+              Discreet Endorsements
+            </span>
+            <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', color: '#f8fafc', fontWeight: 400, marginTop: '0.5rem' }}>
+              Client & Family Office Messages
+            </h2>
+          </div>
+          <InfiniteMovingCards
+            items={[
+              {
+                quote: 'Aegis structured our cross-border Swiss custody across Zurich and Singapore with zero operational friction and institutional-grade reporting.',
+                name: 'H. Von Berg',
+                role: 'Principal, Alpine Industrial Family Office',
+              },
+              {
+                quote: 'Their quantitative hedging sleeve preserved capital through two sovereign rate shocks while maintaining full daily liquidity.',
+                name: 'Dr. S. Al-Mansoor',
+                role: 'Managing Trustee, Geneva Private Foundation',
+              },
+              {
+                quote: 'Rarely do you find FINMA-regulated rigor paired with bespoke generational governance. Our family charter is now future-proofed.',
+                name: 'M. Lindqvist',
+                role: 'Chairwoman, Nordic Maritime Holdings',
+              },
+              {
+                quote: 'From ring-fenced custody to direct private credit co-investments, Aegis operates with the quiet precision of a sovereign desk.',
+                name: 'C. De Vries',
+                role: 'CIO, Benelux Multi-Family Office',
+              },
+            ]}
+            cardBg="rgba(12, 18, 22, 0.9)"
+            borderColor="rgba(16, 185, 129, 0.28)"
+            accentColor="#10b981"
+          />
+        </div>
 
       </div>
     </div>

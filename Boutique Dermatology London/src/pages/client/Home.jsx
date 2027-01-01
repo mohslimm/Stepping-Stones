@@ -8,6 +8,8 @@ import {
   SpotlightCard,
   BorderBeamCard,
   ParallaxLayer,
+  BackgroundBeams,
+  InfiniteMovingCards,
 } from '../../components/KineticPrimitives';
 
 const treatmentsContainerVariants = {
@@ -41,6 +43,7 @@ export default function Home() {
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="absolute inset-0 z-0 overflow-hidden">
+          <BackgroundBeams color="#b45309" secondaryColor="#1e3a2f" opacity={0.35} />
           {/* Abstract elegant background element */}
           <ParallaxLayer offset={35} className="w-full h-full">
             <div
@@ -264,6 +267,47 @@ export default function Home() {
           </div>
         </div>
       </motion.section>
+
+      {/* Patient & Clinician Messages Section */}
+      <section className="py-16 lg:py-20 bg-foreground/[0.03] border-t border-foreground/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+          <p className="text-xs uppercase tracking-[0.22em] text-primary font-semibold mb-2">
+            Harley Street Dispatches
+          </p>
+          <h2 className="text-3xl md:text-4xl font-serif text-foreground">
+            Patient &amp; Clinician Messages
+          </h2>
+        </div>
+        <InfiniteMovingCards
+          items={[
+            {
+              quote: "After years of reactive sensitivity, Dr. Sinclair's cellular barrier protocol restored clarity and calm within six weeks.",
+              name: "Lady Victoria H.",
+              role: "Bespoke Barrier & Laser Client, Mayfair",
+            },
+            {
+              quote: "Every diagnostic session begins with high-resolution dermal imaging so our formulations evolve with your skin's biology.",
+              name: "Dr. Alistair Vance",
+              role: "Lead Consultant Dermatologist, Harley Street",
+            },
+            {
+              quote: "The dual-wavelength resurfacing delivered luminous tone without compromising downtime before our summer gallery season.",
+              name: "Claire M.",
+              role: "Laser Resurfacing Patient, Belgravia",
+            },
+            {
+              quote: "Discretion, clinical rigour, and an unhurried consultation ethos set this practice apart from anywhere else in London.",
+              name: "Jonathan P.",
+              role: "Private Dermatology Member, Knightsbridge",
+            },
+          ]}
+          cardBg="#1e3a2f"
+          borderColor="rgba(180, 83, 9, 0.35)"
+          textColor="#f7f6f2"
+          mutedColor="#d1d5db"
+          accentColor="#f59e0b"
+        />
+      </section>
     </div>
   );
 }

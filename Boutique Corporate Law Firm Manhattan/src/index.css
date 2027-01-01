@@ -169,7 +169,7 @@ section {
   color: var(--text-primary);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 720px) {
   .desktop-nav {
     display: none !important;
   }

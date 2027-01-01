@@ -10,6 +10,8 @@ import {
   NumberTicker,
   LuxuryMarquee,
   ParallaxLayer,
+  BackgroundBeams,
+  InfiniteMovingCards,
 } from '../components/KineticPrimitives';
 
 const EXCLUSIVE_LISTINGS = [
@@ -66,6 +68,7 @@ export const Home = () => {
           <div className="absolute inset-0 bg-primary/40 transition-colors duration-1000"></div>
           <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
         </div>
+        <BackgroundBeams color="#2c7a7b" secondaryColor="#c5a059" opacity={0.35} />
         
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-12 mt-auto pb-24">
           <motion.div
@@ -241,6 +244,47 @@ export const Home = () => {
              </div>
            </motion.div>
         </div>
+      </section>
+
+      {/* East End Client Messages */}
+      <section className="py-24 bg-[#0a1c2e] text-background relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-12 text-center">
+          <p className="font-body text-[#68b5b5] tracking-[0.22em] uppercase text-[10px] font-bold mb-3">
+            Verified Perspectives
+          </p>
+          <h2 className="font-heading text-3xl md:text-5xl text-background tracking-wide">
+            East End Client Messages
+          </h2>
+        </div>
+        <InfiniteMovingCards
+          items={[
+            {
+              quote: 'Acquiring a Further Lane oceanfront compound requires quiet access and coastal zoning mastery. Their team delivered both without a single public showing.',
+              name: 'Victoria Winthrop',
+              role: 'East Hampton Buyer · Manhattan',
+            },
+            {
+              quote: 'They positioned our Bridgehampton equestrian estate to an international buyer pool and closed above ask before the summer season opened.',
+              name: 'Harrison & Maeve Cole',
+              role: 'Bridgehampton Sellers · Greenwich',
+            },
+            {
+              quote: 'From Mecox Bay dock permits to private Montauk cliffside tours, their East End market intelligence is unmatched across Southampton and Sagaponack.',
+              name: 'Dr. Jonathan Mercer',
+              role: 'Southampton Homeowner · Boston',
+            },
+            {
+              quote: 'We trusted them with three generations of family real estate decisions. Their stewardship and architectural taste set the standard on the South Fork.',
+              name: 'Camille Laurent',
+              role: 'Sagaponack Client · Paris & NYC',
+            },
+          ]}
+          cardBg="#102a43"
+          borderColor="rgba(44, 122, 123, 0.35)"
+          textColor="#f8f6f1"
+          mutedColor="#cbd5e1"
+          accentColor="#68b5b5"
+        />
       </section>
     </div>
   );

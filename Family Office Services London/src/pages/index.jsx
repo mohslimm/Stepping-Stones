@@ -8,6 +8,8 @@ import {
   NumberTicker,
   SpotlightCard,
   ParallaxLayer,
+  BackgroundBeams,
+  InfiniteMovingCards,
 } from '../components/KineticPrimitives';
 
 export const Home = () => (
@@ -18,6 +20,7 @@ export const Home = () => (
       display: 'flex', 
       alignItems: 'center', 
       position: 'relative',
+      overflow: 'hidden',
       backgroundImage: 'linear-gradient(135deg, rgba(13, 38, 28, 0.84) 0%, rgba(13, 38, 28, 0.60) 60%, rgba(13, 38, 28, 0.78) 100%), url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=80")',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
@@ -25,6 +28,7 @@ export const Home = () => (
       padding: '6rem 0',
       margin: 0,
     }}>
+      <BackgroundBeams color="#b89246" secondaryColor="#10b981" opacity={0.4} />
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <motion.div 
           initial={{ opacity: 0, y: 24 }}
@@ -195,6 +199,49 @@ export const Home = () => (
             </SpotlightCard>
           ))}
         </div>
+      </div>
+    </section>
+
+    {/* Principal & Trustee Messages */}
+    <section style={{ backgroundColor: '#0a1f16', padding: '5.5rem 0', borderTop: '1px solid rgba(184, 146, 70, 0.28)' }}>
+      <div className="container">
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+          <span style={{ color: '#b89246', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', fontSize: '0.8rem' }}>
+            Fiduciary Confidence
+          </span>
+          <h2 style={{ color: '#f4efe6', fontSize: '2.5rem', marginTop: '0.65rem' }}>
+            Principal & Trustee Messages
+          </h2>
+        </div>
+        <InfiniteMovingCards
+          items={[
+            {
+              quote: 'For three generations, Berkeley Square has been our anchor for UK trust governance, tax alignment, and quiet stewardship.',
+              name: 'Lord A. Cavendish',
+              role: 'Senior Principal, Cavendish Estates',
+            },
+            {
+              quote: 'Their next-generation mentorship programme prepared our heirs to steward both our philanthropic foundation and operating businesses.',
+              name: 'E. Pemberton',
+              role: 'Chair of Trustees, Pemberton Charitable Trust',
+            },
+            {
+              quote: 'Every cross-border acquisition and art provenance audit is handled with remarkable discretion and fiduciary clarity.',
+              name: 'R. Kensington',
+              role: 'Family Council Director, Mayfair Holdings',
+            },
+            {
+              quote: 'True independence without product bias. Their counsel has protected our family capital through every market cycle.',
+              name: 'S. Fitzwilliam',
+              role: 'Beneficiary Representative, Belgravia Trust',
+            },
+          ]}
+          cardBg="#133427"
+          borderColor="rgba(184, 146, 70, 0.35)"
+          textColor="#f4efe6"
+          mutedColor="#cbd5e1"
+          accentColor="#b89246"
+        />
       </div>
     </section>
   </div>

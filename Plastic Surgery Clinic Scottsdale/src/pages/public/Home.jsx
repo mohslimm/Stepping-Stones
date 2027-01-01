@@ -8,6 +8,8 @@ import {
   SpotlightCard,
   BorderBeamCard,
   ParallaxLayer,
+  BackgroundBeams,
+  InfiniteMovingCards,
 } from '../../components/KineticPrimitives';
 import './Home.css';
 
@@ -66,6 +68,7 @@ export default function Home() {
             />
           </ParallaxLayer>
           <div className="hero-overlay"></div>
+          <BackgroundBeams color="#d4a373" secondaryColor="#ffffff" opacity={0.45} />
         </div>
         <div className="container hero-content">
           <h1 className="hero-title">
@@ -225,6 +228,57 @@ export default function Home() {
           <p className="trust-author">— S.R., Deep-Plane Facelift Patient</p>
         </div>
       </motion.section>
+
+      {/* Patient Reflections & Messages Section */}
+      <section className="section" style={{ paddingTop: '3.5rem', paddingBottom: '4.5rem' }}>
+        <div className="container" style={{ marginBottom: '2rem' }}>
+          <span
+            style={{
+              display: 'block',
+              fontSize: '0.75rem',
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              color: '#d4a373',
+              fontWeight: 600,
+              marginBottom: '0.5rem',
+            }}
+          >
+            Scottsdale &amp; Paradise Valley
+          </span>
+          <h2 className="section-title" style={{ margin: 0 }}>
+            Patient Reflections &amp; Messages
+          </h2>
+        </div>
+        <InfiniteMovingCards
+          items={[
+            {
+              quote: "My deep-plane facelift preserved every natural expression while turning back fifteen years with zero telltale signs.",
+              name: "Catherine W.",
+              role: "Deep-Plane Facelift Patient, Paradise Valley",
+            },
+            {
+              quote: "Preservation rhinoplasty is about respecting facial architecture—subtle millimeter refinements that harmonize the entire profile.",
+              name: "Dr. Julian Mercer, MD",
+              role: "Board-Certified Facial Plastic Surgeon",
+            },
+            {
+              quote: "The private recovery suite and attentive nursing team made my post-operative week feel serene and completely supported.",
+              name: "Lauren K.",
+              role: "Bespoke Augmentation Patient, Scottsdale",
+            },
+            {
+              quote: "From 3D surgical planning to six-month follow-up, every detail reflected uncompromising standards and quiet confidence.",
+              name: "David & Claire T.",
+              role: "Private Surgical Patients, Silverleaf",
+            },
+          ]}
+          cardBg="#1a1714"
+          borderColor="rgba(212, 163, 115, 0.35)"
+          textColor="#faf7f2"
+          mutedColor="#cbd5e1"
+          accentColor="#d4a373"
+        />
+      </section>
 
       {/* Sticky Action Button */}
       <Link to="/contact" className="sticky-action-btn">

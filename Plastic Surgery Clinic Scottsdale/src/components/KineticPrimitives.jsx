@@ -283,3 +283,176 @@ export function ParallaxLayer({ children, offset = 40, className = '', style = {
     </div>
   );
 }
+
+/**
+ * 8. BackgroundBeams (Aceternity UI converging SVG light beams + Aurora ambient glow)
+ */
+export function BackgroundBeams({ color = '#c5a059', secondaryColor = '#3b82f6', opacity = 0.45 }) {
+  const paths = [
+    'M-120 80 C 220 180, 480 60, 820 260 T 1560 140',
+    'M-80 240 C 300 120, 560 360, 940 190 T 1580 340',
+    'M-100 420 C 260 300, 620 480, 1020 310 T 1600 460',
+    'M180 -40 C 380 220, 640 180, 880 540',
+    'M680 -40 C 760 200, 980 260, 1220 560',
+  ];
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        overflow: 'hidden',
+        pointerEvents: 'none',
+        zIndex: 0,
+      }}
+    >
+      {/* Drifting Aurora Glow 1 */}
+      <motion.div
+        animate={{
+          x: ['-6%', '6%', '-6%'],
+          y: ['-4%', '5%', '-4%'],
+          scale: [1, 1.12, 1],
+        }}
+        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+        style={{
+          position: 'absolute',
+          top: '-18%',
+          left: '12%',
+          width: '55%',
+          height: '65%',
+          borderRadius: '9999px',
+          background: `radial-gradient(circle, ${color}26 0%, transparent 70%)`,
+          filter: 'blur(60px)',
+        }}
+      />
+      {/* Drifting Aurora Glow 2 */}
+      <motion.div
+        animate={{
+          x: ['5%', '-5%', '5%'],
+          y: ['4%', '-5%', '4%'],
+          scale: [1.08, 0.96, 1.08],
+        }}
+        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+        style={{
+          position: 'absolute',
+          bottom: '-20%',
+          right: '8%',
+          width: '50%',
+          height: '60%',
+          borderRadius: '9999px',
+          background: `radial-gradient(circle, ${secondaryColor}1f 0%, transparent 70%)`,
+          filter: 'blur(70px)',
+        }}
+      />
+      {/* Converging Animated SVG Light Beams */}
+      <svg
+        viewBox="0 0 1440 600"
+        fill="none"
+        preserveAspectRatio="none"
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity }}
+      >
+        <defs>
+          <linearGradient id="beam-grad-a" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor={color} stopOpacity="0" />
+            <stop offset="50%" stopColor={color} stopOpacity="0.9" />
+            <stop offset="100%" stopColor={secondaryColor} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {paths.map((d, i) => (
+          <motion.path
+            key={i}
+            d={d}
+            stroke="url(#beam-grad-a)"
+            strokeWidth={i % 2 === 0 ? '1.6' : '1.1'}
+            initial={{ pathLength: 0.25, pathOffset: 0, opacity: 0.25 }}
+            animate={{ pathOffset: [0, 1], opacity: [0.2, 0.85, 0.2] }}
+            transition={{
+              duration: 7 + i * 1.8,
+              repeat: Infinity,
+              ease: 'linear',
+              delay: i * 0.6,
+            }}
+          />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * 9. InfiniteMovingCards (Aceternity UI Client Testimonials & Executive Messages)
+ */
+export function InfiniteMovingCards({
+  items = [],
+  cardBg = 'rgba(15, 17, 26, 0.85)',
+  borderColor = 'rgba(197, 160, 89, 0.28)',
+  textColor = '#f8fafc',
+  mutedColor = '#94a3b8',
+  accentColor = '#c5a059',
+}) {
+  const track = [...items, ...items];
+  return (
+    <div
+      style={{
+        overflow: 'hidden',
+        width: '100%',
+        padding: '1rem 0',
+        WebkitMaskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+        maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+      }}
+    >
+      <motion.div
+        animate={{ x: ['0%', '-50%'] }}
+        transition={{ duration: 38, repeat: Infinity, ease: 'linear' }}
+        style={{
+          display: 'flex',
+          gap: '1.5rem',
+          width: 'max-content',
+        }}
+      >
+        {track.map((item, idx) => (
+          <motion.div
+            key={idx}
+            whileHover={{ y: -4, scale: 1.01 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+            style={{
+              width: '360px',
+              flexShrink: 0,
+              padding: '1.75rem',
+              borderRadius: '16px',
+              background: cardBg,
+              border: `1px solid ${borderColor}`,
+              backdropFilter: 'blur(12px)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: '1.25rem',
+            }}
+          >
+            <p
+              style={{
+                fontSize: '0.94rem',
+                lineHeight: 1.65,
+                color: textColor,
+                fontStyle: 'italic',
+                margin: 0,
+              }}
+            >
+              “{item.quote}”
+            </p>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: `1px solid ${borderColor}`, paddingTop: '0.9rem' }}>
+              <div>
+                <div style={{ fontSize: '0.88rem', fontWeight: 600, color: textColor }}>{item.name}</div>
+                <div style={{ fontSize: '0.75rem', color: mutedColor, letterSpacing: '0.04em' }}>{item.role}</div>
+              </div>
+              <span style={{ fontSize: '0.7rem', color: accentColor, letterSpacing: '0.14em', textTransform: 'uppercase', fontWeight: 600 }}>
+                Verified
+              </span>
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}

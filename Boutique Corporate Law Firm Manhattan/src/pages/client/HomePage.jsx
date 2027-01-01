@@ -9,7 +9,32 @@ import {
   BorderBeamCard,
   SpotlightCard,
   ParallaxLayer,
+  BackgroundBeams,
+  InfiniteMovingCards,
 } from '../../components/KineticPrimitives';
+
+const CLIENT_MESSAGES = [
+  {
+    quote: 'Vanguard & Shield closed our $2.4B cross-border infrastructure acquisition three weeks ahead of schedule with zero regulatory surprises.',
+    name: 'Henrik Lindqvist',
+    role: 'General Counsel, NordicGrid Holdings',
+  },
+  {
+    quote: 'Their Delaware Chancery litigators turned an existential earnout dispute into a decisive summary judgment in under 90 days.',
+    name: 'Claire Beaumont',
+    role: 'Managing Partner, Meridian Growth Equity',
+  },
+  {
+    quote: 'Unmatched precision on AI foundation-model licensing and board governance. Direct senior partner access at every hour.',
+    name: 'David K. Thorne',
+    role: 'Chief Legal Officer, Vertex Compute',
+  },
+  {
+    quote: 'Discreet, surgical, and commercially relentless. They protect enterprise value like few Wall Street firms can.',
+    name: 'Sophia Al-Mansoor',
+    role: 'Board Chair, Sovereign Horizon Capital',
+  },
+];
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -80,23 +105,26 @@ const HomePage = () => {
           borderBottom: '1px solid var(--border-subtle)',
         }}
       >
-        {/* Subtle Architectural Grid + Warm Gold Ambient Glow */}
+        {/* Atmospheric Manhattan Architectural Backdrop + Dark Obsidian Scrim + BackgroundBeams */}
         <div
           aria-hidden="true"
           style={{
             position: 'absolute',
             inset: 0,
+            backgroundImage:
+              'linear-gradient(125deg, rgba(6, 6, 16, 0.94) 18%, rgba(6, 6, 16, 0.72) 60%, rgba(6, 6, 16, 0.92) 100%), url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
             pointerEvents: 'none',
-            background:
-              'radial-gradient(ellipse 70% 55% at 50% 0%, rgba(197, 160, 89, 0.12) 0%, transparent 70%)',
           }}
         />
+        <BackgroundBeams color="#c5a059" secondaryColor="#38bdf8" opacity={0.55} />
         <div
           aria-hidden="true"
           style={{
             position: 'absolute',
             inset: 0,
-            opacity: 0.04,
+            opacity: 0.05,
             pointerEvents: 'none',
             backgroundImage:
               'linear-gradient(rgba(240,237,232,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(240,237,232,0.8) 1px, transparent 1px)',
@@ -378,6 +406,24 @@ const HomePage = () => {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Counsel Endorsements & Executive Messages */}
+      <section style={{ padding: '72px 0', borderTop: '1px solid var(--border-subtle)', background: 'rgba(255,255,255,0.015)' }}>
+        <div className="container" style={{ marginBottom: '28px' }}>
+          <p className="eyebrow" style={{ marginBottom: '8px' }}>Client &amp; Board Endorsements</p>
+          <h2 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)' }}>
+            Executive <span style={{ fontStyle: 'italic', color: 'var(--gold-500)' }}>Messages</span>
+          </h2>
+        </div>
+        <InfiniteMovingCards
+          items={CLIENT_MESSAGES}
+          cardBg="rgba(12, 13, 22, 0.9)"
+          borderColor="rgba(197, 160, 89, 0.25)"
+          textColor="#f5f3ee"
+          mutedColor="#94a3b8"
+          accentColor="#c5a059"
+        />
       </section>
 
       {/* Executive Consultation CTA */}

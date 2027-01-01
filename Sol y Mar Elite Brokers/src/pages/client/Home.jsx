@@ -1,7 +1,30 @@
 import { motion } from 'framer-motion';
 import { Search, MapPin, Compass, Euro } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { KineticText, LuxuryMarquee, NumberTicker, SpotlightCard, BorderBeamCard } from '../../components/KineticPrimitives';
+import { BackgroundBeams, InfiniteMovingCards, KineticText, LuxuryMarquee, NumberTicker, SpotlightCard, BorderBeamCard } from '../../components/KineticPrimitives';
+
+const buyerMessages = [
+  {
+    quote: 'Sol y Mar arranged a private sea-trial arrival to Port d’Andratx and an off-market closing that never touched a single public registry.',
+    name: 'Alessandro Conti',
+    role: 'Maritime Collector · Milan & Mallorca',
+  },
+  {
+    quote: 'Few brokerages truly understand frontline cliffside engineering and Balearic coastal zoning. Their advisory team protected our acquisition at every step.',
+    name: 'Sofia von Berg',
+    role: 'Principal · Berg & Partners, Zurich',
+  },
+  {
+    quote: 'From Deià to Es Cubells, they curated four extraordinary sanctuaries that matched our exact architectural brief—saving us a year of searching.',
+    name: 'Marcus & Elena Vance',
+    role: 'Private Buyers · London & Ibiza',
+  },
+  {
+    quote: 'Their Atelier concierge handled everything from bespoke art logistics to yacht mooring permits before our first summer in residence.',
+    name: 'Olivier Laurent',
+    role: 'Founder · Laurent Holdings, Paris',
+  },
+];
 
 const Home = () => {
   const trophyAssets = [
@@ -39,6 +62,7 @@ const Home = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-navy/55 via-espresso/45 to-navy/75" />
           <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-white to-transparent" />
         </motion.div>
+        <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.4} />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-10">
           <motion.div
@@ -234,6 +258,24 @@ const Home = () => {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Collector & Buyer Messages */}
+      <section className="py-24 bg-white border-t border-navy/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center">
+          <span className="inline-block text-xs font-sans font-bold text-olive uppercase tracking-[0.22em] mb-3">
+            Clientele Perspectives
+          </span>
+          <h2 className="text-3xl md:text-4xl font-serif text-navy">Collector &amp; Buyer Messages</h2>
+        </div>
+        <InfiniteMovingCards
+          items={buyerMessages}
+          cardBg="#1e3a8a"
+          borderColor="rgba(217, 119, 6, 0.4)"
+          textColor="#ffffff"
+          mutedColor="#dbeafe"
+          accentColor="#fbbf24"
+        />
       </section>
 
       {/* Off-Market Teaser */}

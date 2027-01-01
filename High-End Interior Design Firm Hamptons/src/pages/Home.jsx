@@ -1,7 +1,30 @@
 import { ArrowRight, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { KineticText, LuxuryMarquee, NumberTicker, SpotlightCard, ParallaxLayer } from '../components/KineticPrimitives';
+import { BackgroundBeams, InfiniteMovingCards, KineticText, LuxuryMarquee, NumberTicker, SpotlightCard, ParallaxLayer } from '../components/KineticPrimitives';
+
+const patronMessages = [
+  {
+    quote: 'Their command of natural light, honed travertine, and custom Belgian oak millwork transformed our Amagansett compound into a quiet coastal gallery.',
+    name: 'Victoria Sterling',
+    role: 'Patron · Amagansett & Upper East Side',
+  },
+  {
+    quote: 'As an architect, collaborating with their studio is effortless. They respect structural proportion while bringing extraordinary warmth to every room.',
+    name: 'Julian Mercer, AIA',
+    role: 'Founding Partner · Mercer Architecture, NYC',
+  },
+  {
+    quote: 'From sourcing 18th-century French limestone mantels to turnkey art installation before Memorial Day, their execution is unmatched in the Hamptons.',
+    name: 'David & Claire Kensington',
+    role: 'Homeowners · Bridgehampton',
+  },
+  {
+    quote: 'Every texture feels inevitable—linen, bronze, reclaimed white oak. The house breathes with the ocean air rather than competing with it.',
+    name: 'Camille Deschamps',
+    role: 'Art Advisor · Southampton & Paris',
+  },
+];
 
 const Home = () => {
   const projects = [
@@ -53,6 +76,7 @@ const Home = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-espresso/60 via-espresso/35 to-espresso/65" />
         </motion.div>
+        <BackgroundBeams color="#a47e53" secondaryColor="#f6f1ea" opacity={0.35} />
 
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
           <motion.span
@@ -245,6 +269,22 @@ const Home = () => {
             </motion.div>
           </div>
         </div>
+      </section>
+
+      {/* Patron & Architect Messages */}
+      <section className="section-padding bg-travertine">
+        <div className="container mx-auto px-6 mb-12 text-center">
+          <p className="text-sand-dark uppercase tracking-[0.3em] text-xs font-bold mb-4">Collaborations</p>
+          <h2 className="text-4xl md:text-5xl font-serif text-espresso">Patron &amp; Architect Messages</h2>
+        </div>
+        <InfiniteMovingCards
+          items={patronMessages}
+          cardBg="#2c241e"
+          borderColor="rgba(164, 126, 83, 0.35)"
+          textColor="#f6f1ea"
+          mutedColor="#d6ccc2"
+          accentColor="#c9a87c"
+        />
       </section>
     </div>
   );

@@ -1,7 +1,30 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Search, MapPin, Bed, Bath, Expand } from 'lucide-react';
-import { KineticText, LuxuryMarquee, NumberTicker, SpotlightCard } from '../../components/KineticPrimitives';
+import { BackgroundBeams, InfiniteMovingCards, KineticText, LuxuryMarquee, NumberTicker, SpotlightCard } from '../../components/KineticPrimitives';
+
+const clientMessages = [
+  {
+    quote: 'Alhambra Estates secured an off-market cortijo in La Zagaleta before it was ever whispered on the coast. Their discretion was absolute from first viewing to notary.',
+    name: 'Henrik & Astrid Lindqvist',
+    role: 'Private Family Office · Stockholm & Marbella',
+  },
+  {
+    quote: 'Their architectural eye saved us months of due diligence. Every limestone terrace, orientation study, and heritage permit was verified before we arrived.',
+    name: 'Dr. Mateo Valdivia',
+    role: 'Sierra Blanca Estate Owner · Madrid',
+  },
+  {
+    quote: 'Navigating Golden Mile acquisitions requires local lineage and quiet authority. Alhambra delivered a seamless cross-border closing in four weeks.',
+    name: 'Charlotte Ashworth',
+    role: 'Principal · Ashworth Capital, London',
+  },
+  {
+    quote: 'They understand that a Marbella villa is both a sanctuary and a generational asset. Their stewardship continued long after we received the keys.',
+    name: 'Jean-Luc Moreau',
+    role: 'Collector & Patron · Geneva',
+  },
+];
 
 const featuredVillas = [
   { id: 'villa-aloha', name: 'Cortijo Aloha', location: 'Nueva Andalucía', price: '€4,950,000', beds: 5, baths: 5, sqft: '680 m²', img: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&q=80&w=900' },
@@ -48,6 +71,7 @@ const Home = () => {
           transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
         />
         <div className="absolute inset-0 bg-hero-overlay no-rounded" />
+        <BackgroundBeams color="#d49b57" secondaryColor="#9a4829" opacity={0.4} />
 
         <div className="container relative z-10 text-center text-white mt-16">
           <motion.span
@@ -233,6 +257,24 @@ const Home = () => {
             <Link to="/discovery" className="btn-secondary w-full">View All Properties</Link>
           </div>
         </div>
+      </section>
+
+      {/* Private Client Messages */}
+      <section className="py-24 bg-warm-white">
+        <div className="container mb-12 text-center">
+          <h2 className="text-sm font-body tracking-widest text-terracotta uppercase mb-2 font-bold">
+            Discretion &amp; Stewardship
+          </h2>
+          <h3 className="text-4xl font-header text-dark-slate">Private Client Messages</h3>
+        </div>
+        <InfiniteMovingCards
+          items={clientMessages}
+          cardBg="#2f3e2e"
+          borderColor="rgba(212, 155, 87, 0.35)"
+          textColor="#faf5ee"
+          mutedColor="#d6d3cd"
+          accentColor="#d49b57"
+        />
       </section>
     </div>
   );
