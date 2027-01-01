@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star } from 'lucide-react';
 import './Home.css';
@@ -27,7 +28,7 @@ export default function Home() {
   return (
     <div className="home-page">
       {/* Hero Section */}
-      <section className="hero-section">
+      <motion.section className="hero-section" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="hero-bg">
           <img 
             src="/images/home_hero_arch_1771894358669.png" 
@@ -37,17 +38,17 @@ export default function Home() {
           <div className="hero-overlay"></div>
         </div>
         <div className="container hero-content">
-          <h1 className="hero-title">Redefining Aesthetic<br/>Architecture.</h1>
+          <motion.h1 className="hero-title" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>Redefining Aesthetic<br/>Architecture.</motion.h1>
           <p className="hero-subtitle">Experience the pinnacle of surgical precision and artistic vision in the heart of Scottsdale.</p>
           <div className="hero-actions">
             <Link className="btn-primary" to="/contact">Request Consultation</Link>
             <Link className="btn-outline-light" to="/discovery">Explore Procedures</Link>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Philosophy Section */}
-      <section className="philosophy-section section">
+      <motion.section className="philosophy-section section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container philosophy-container">
           <div className="philosophy-text">
             <h2 className="section-title">Sophisticated Minimalism.</h2>
@@ -68,10 +69,10 @@ export default function Home() {
             />
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Featured Procedures */}
-      <section className="featured-section section">
+      <motion.section className="featured-section section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container">
           <div className="featured-header">
             <h2 className="section-title">Signature Procedures.</h2>
@@ -93,16 +94,16 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Testimonial / Trust */}
-      <section className="trust-section section">
+      <motion.section className="trust-section section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container trust-container">
           <Star className="trust-icon" size={32} />
           <h2 className="trust-quote">"The experience from walk-in to recovery was nothing short of exceptional. A true mastery of the craft."</h2>
           <p className="trust-author">— S.R., Deep-Plane Facelift Patient</p>
         </div>
-      </section>
+      </motion.section>
 
       {/* Sticky Action Button */}
       <Link to="/contact" className="sticky-action-btn">

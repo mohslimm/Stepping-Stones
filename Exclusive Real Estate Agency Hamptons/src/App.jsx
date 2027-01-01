@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 
@@ -27,7 +28,8 @@ const ScrollToTop = () => {
 
 function App() {
   return (
-    <BrowserRouter>
+    <MotionConfig reducedMotion="user">
+<BrowserRouter>
       <ScrollToTop />
       <Routes>
         {/* Client Routes */}
@@ -74,6 +76,7 @@ function App() {
         } />
       </Routes>
     </BrowserRouter>
+    </MotionConfig>
   );
 }
 

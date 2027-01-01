@@ -1,6 +1,8 @@
-import { Outlet, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 
 const MainLayout = () => {
+  const location = useLocation();
   return (
     <div className="page-wrapper" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <header className="glass-panel" style={{ 
@@ -40,7 +42,14 @@ const MainLayout = () => {
       </header>
 
       <main style={{ flexGrow: 1 }}>
-        <Outlet />
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <footer style={{ 

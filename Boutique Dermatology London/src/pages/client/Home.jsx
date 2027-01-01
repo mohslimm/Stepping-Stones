@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star, ArrowUpRight } from 'lucide-react';
 
@@ -5,7 +6,7 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <section className="relative min-h-[85vh] flex items-center pt-10 pb-20">
+      <motion.section className="relative min-h-[85vh] flex items-center pt-10 pb-20" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="absolute inset-0 z-0 overflow-hidden">
           {/* Abstract elegant background element */}
           <div 
@@ -21,10 +22,10 @@ export default function Home() {
               <Star className="w-4 h-4 fill-current" />
               <span>Harley Street, London</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-serif text-foreground leading-[1.1] mb-8">
+            <motion.h1 className="text-5xl md:text-7xl font-serif text-foreground leading-[1.1] mb-8" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
               Bespoke Dermatology for the <br />
               <span className="italic text-primary font-serif">Discerning Client</span>
-            </h1>
+            </motion.h1>
             <p className="text-lg md:text-xl text-foreground/80 max-w-2xl font-light leading-relaxed mb-10">
               Where classic British elegance converges with the frontier of modern clinical science. 
               We curate unparalleled skin health protocols uniquely tailored to your genetic signature.
@@ -59,10 +60,10 @@ export default function Home() {
             <div className="absolute top-4 -right-4 w-full h-full border border-foreground/20 z-10 hidden lg:block" />
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Renowned Treatments Section */}
-      <section className="py-24 bg-foreground/5 relative">
+      <motion.section className="py-24 bg-foreground/5 relative" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16">
             <div>
@@ -141,10 +142,10 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Quote / Ethos Section */}
-      <section className="py-32 bg-background relative overflow-hidden">
+      <motion.section className="py-32 bg-background relative overflow-hidden" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="absolute right-0 bottom-0 text-[20rem] font-serif text-foreground-[0.02] leading-none select-none pointer-events-none -mr-20 -mb-10">
           "
         </div>
@@ -157,7 +158,7 @@ export default function Home() {
             Dr. Evelyn Sinclair, Medical Director
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

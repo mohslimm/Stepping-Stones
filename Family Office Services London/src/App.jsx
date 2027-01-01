@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { Home, Discovery, Detail, Insights, About, Contact, AdminDashboard, AdminRoster, AdminEdit, AdminLeads } from './pages';
@@ -9,7 +10,8 @@ import { Outlet } from 'react-router-dom';
 
 function App() {
   return (
-    <Router>
+    <MotionConfig reducedMotion="user">
+<Router>
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<PublicLayout />}>
@@ -30,6 +32,7 @@ function App() {
         </Route>
       </Routes>
     </Router>
+    </MotionConfig>
   );
 }
 

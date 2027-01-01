@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Search, MapPin, ArrowRight, Bed, Bath, Square } from 'lucide-react';
@@ -7,7 +8,7 @@ const Home = () => {
   return (
     <div className="home-page animate-fade-in">
       {/* Hero Section */}
-      <section className="hero">
+      <motion.section className="hero" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <video 
           autoPlay 
           muted 
@@ -20,7 +21,7 @@ const Home = () => {
         </video>
         <div className="hero-overlay"></div>
         <div className="hero-content container">
-          <h1 className="hero-title">Elevate Your Altitude</h1>
+          <motion.h1 className="hero-title" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>Elevate Your Altitude</motion.h1>
           <p className="hero-subtitle">Boutique luxury real estate curation in Aspen, Colorado.</p>
           
           <div className="search-bar">
@@ -33,10 +34,10 @@ const Home = () => {
             </button>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Signature Listings */}
-      <section className="signature-listings container">
+      <motion.section className="signature-listings container" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="section-header">
           <h2>Signature Listings</h2>
           <Link to="/discovery" className="view-all-link">View Portfolio <ArrowRight size={18} /></Link>
@@ -95,10 +96,10 @@ const Home = () => {
             </div>
           </Link>
         </div>
-      </section>
+      </motion.section>
 
       {/* Philosophy Section */}
-      <section className="philosophy bg-white">
+      <motion.section className="philosophy bg-white" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container overflow-hidden">
           <div className="philosophy-grid">
             <div className="philosophy-content">
@@ -111,7 +112,7 @@ const Home = () => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

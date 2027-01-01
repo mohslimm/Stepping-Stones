@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, Outlet, Link } from 'react-router-dom';
 import { LayoutDashboard, List, PlusSquare, Inbox, Menu, X, ArrowRight } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
@@ -30,7 +31,8 @@ const MainLayout = () => {
   }, []);
 
   return (
-    <div className="layout-main">
+    <MotionConfig reducedMotion="user">
+<div className="layout-main">
       <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
         <div className="container nav-container">
           <Link to="/" className="brand">Altitude Alpine</Link>
@@ -92,6 +94,7 @@ const MainLayout = () => {
         </div>
       </footer>
     </div>
+    </MotionConfig>
   );
 };
 

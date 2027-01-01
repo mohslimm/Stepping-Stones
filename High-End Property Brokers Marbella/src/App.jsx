@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 // Layout Components
@@ -51,7 +52,8 @@ const AdminLayout = ({ children }) => (
 
 function App() {
   return (
-    <Router>
+    <MotionConfig reducedMotion="user">
+<Router>
       <Routes>
         {/* Client Routes */}
         <Route path="/" element={<ClientLayout><Home /></ClientLayout>} />
@@ -68,6 +70,7 @@ function App() {
         <Route path="/admin/leads" element={<AdminLayout><LeadsInbox /></AdminLayout>} />
       </Routes>
     </Router>
+    </MotionConfig>
   );
 }
 

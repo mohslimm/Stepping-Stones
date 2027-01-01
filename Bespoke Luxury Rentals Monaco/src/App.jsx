@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -21,7 +22,8 @@ import AdminLeads from './pages/admin/AdminLeads';
 
 function App() {
   return (
-    <Router>
+    <MotionConfig reducedMotion="user">
+<Router>
       <Routes>
         {/* Public Routes with Root Layout */}
         <Route element={<RootLayout />}>
@@ -43,6 +45,7 @@ function App() {
         </Route>
       </Routes>
     </Router>
+    </MotionConfig>
   );
 }
 

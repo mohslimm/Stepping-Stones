@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Layouts
@@ -20,7 +21,8 @@ import LeadsInbox from './pages/admin/LeadsInbox';
 
 function App() {
   return (
-    <BrowserRouter>
+    <MotionConfig reducedMotion="user">
+<BrowserRouter>
       <Routes>
         {/* Client Routes */}
         <Route path="/" element={<ClientLayout />}>
@@ -45,6 +47,7 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
+    </MotionConfig>
   );
 }
 

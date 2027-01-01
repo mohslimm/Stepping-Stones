@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import MainLayout from './layouts/MainLayout';
 import AdminLayout from './layouts/AdminLayout';
@@ -18,7 +19,8 @@ import LeadsInbox from './pages/admin/LeadsInbox';
 
 function App() {
   return (
-    <BrowserRouter>
+    <MotionConfig reducedMotion="user">
+<BrowserRouter>
       <Routes>
         {/* Client Routes */}
         <Route path="/" element={<MainLayout />}>
@@ -39,6 +41,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </MotionConfig>
   );
 }
 

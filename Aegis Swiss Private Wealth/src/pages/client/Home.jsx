@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { Shield, Fingerprint } from 'lucide-react';
 import { useState } from 'react';
@@ -50,13 +51,13 @@ const Home = () => {
           <Shield size={48} style={{ color: 'var(--accent-emerald)', opacity: 0.8, filter: 'drop-shadow(0 0 10px rgba(0,192,127,0.3))' }} />
         </div>
 
-        <h1 style={{ 
+        <motion.h1 style={{ 
           fontSize: 'clamp(3rem, 6vw, 5rem)', fontWeight: 400, 
           letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: '1.5rem',
           textShadow: '0 10px 30px rgba(0,0,0,0.5)'
-        }} className="animate-fade-in delay-200">
+        }} className="animate-fade-in delay-200" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
           Generational Wealth,<br/><span style={{ color: 'var(--accent-bronze)' }}>Engineered.</span>
-        </h1>
+        </motion.h1>
         
         <p style={{ 
           fontSize: '1.125rem', color: 'var(--text-slate)', maxWidth: '600px', 

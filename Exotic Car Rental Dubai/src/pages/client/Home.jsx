@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Calendar, Car } from 'lucide-react';
@@ -11,13 +12,13 @@ const Home = () => {
   return (
     <div className="home-page">
       {/* Hero Section */}
-      <section className="hero-section">
+      <motion.section className="hero-section" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="video-overlay"></div>
         {/* Placeholder for Cinematic Video */}
         <div className="hero-background"></div>
         
         <div className="hero-content">
-          <h1 className="hero-title">CONQUER THE <br/><span className="neon-text">DESERT</span></h1>
+          <motion.h1 className="hero-title" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>CONQUER THE <br/><span className="neon-text">DESERT</span></motion.h1>
           <p className="hero-subtitle">Unleash the ultimate driving experience in Dubai.</p>
           <div className="hero-actions">
             <Link to="/fleet" className="btn-primary">Explore The Fleet <ChevronRight size={18} style={{ display: 'inline', marginBottom: '-4px' }} /></Link>
@@ -41,10 +42,10 @@ const Home = () => {
           </div>
           <button className="btn-primary reserve-btn">Reserve Your Drive</button>
         </div>
-      </section>
+      </motion.section>
 
       {/* Elite Fleet Section */}
-      <section className="elite-fleet-section display-section">
+      <motion.section className="elite-fleet-section display-section" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="section-header text-center">
           <h2 className="neon-text">THE ELITE FLEET</h2>
           <p className="section-subtitle">Curated for those who demand absolute perfection.</p>
@@ -72,7 +73,7 @@ const Home = () => {
         <div className="action-center" style={{ textAlign: 'center', marginTop: '40px' }}>
           <Link to="/fleet" className="btn-primary">View Entire Fleet</Link>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Calendar, Star } from 'lucide-react';
 import './Home.css';
@@ -6,7 +7,7 @@ const Home = () => {
   return (
     <div className="home-page animate-fade-in">
       {/* Cinematic Hero Section */}
-      <section className="hero-section">
+      <motion.section className="hero-section" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="hero-background">
           {/* Using a high-quality static image as a placeholder for the cinematic video */}
           <div className="hero-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")' }}></div>
@@ -14,7 +15,7 @@ const Home = () => {
         </div>
         
         <div className="container hero-content">
-          <h1 className="hero-title">Refined Aesthetics,<br/>Quiet Luxury.</h1>
+          <motion.h1 className="hero-title" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>Refined Aesthetics,<br/>Quiet Luxury.</motion.h1>
           <p className="hero-subtitle">Experience Miami's premier destination for advanced skin science and facial balancing.</p>
           <div className="hero-actions">
             <Link to="/contact" className="btn-primary hover-lift" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -37,10 +38,10 @@ const Home = () => {
             Secure Time <ChevronRight size={16} />
           </Link>
         </div>
-      </section>
+      </motion.section>
 
       {/* Signature Treatments Section */}
-      <section className="signature-treatments container section-spacing">
+      <motion.section className="signature-treatments container section-spacing" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="section-header">
           <div>
             <h2 className="section-title">Signature Treatments</h2>
@@ -91,10 +92,10 @@ const Home = () => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Trust Mini-Section */}
-      <section className="trust-banner glass-panel">
+      <motion.section className="trust-banner glass-panel" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container trust-container">
           <div className="trust-item">
             <Star size={24} className="text-accent" />
@@ -109,7 +110,7 @@ const Home = () => {
             <span>Over 10,000 Lives Transformed</span>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

@@ -1,9 +1,11 @@
-import { Outlet, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import './PublicLayout.css';
 
 export default function PublicLayout() {
+  const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -34,7 +36,14 @@ export default function PublicLayout() {
 
       {/* Main Content */}
       <main className="main-content">
-        <Outlet />
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       {/* Footer */}

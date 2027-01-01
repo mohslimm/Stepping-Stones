@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Search, MapPin, Bed, Bath, Expand } from 'lucide-react';
 
@@ -11,7 +12,7 @@ const Home = () => {
   return (
     <div className="fade-in">
       {/* Hero Section */}
-      <section className="relative h-[85vh] min-h-[600px] flex justify-center items-center rounded-b-[40px] overflow-hidden">
+      <motion.section className="relative h-[85vh] min-h-[600px] flex justify-center items-center rounded-b-[40px] overflow-hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <img 
           src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=2000" 
           alt="Golden Mile Villa" 
@@ -20,7 +21,7 @@ const Home = () => {
         <div className="absolute inset-0 bg-dark-slate/40 no-rounded"></div>
         
         <div className="container relative z-10 text-center text-white mt-16">
-          <h1 className="text-5xl md:text-7xl font-header mb-6 tracking-wide drop-shadow-md">Discover Your Spanish Dream</h1>
+          <motion.h1 className="text-5xl md:text-7xl font-header mb-6 tracking-wide drop-shadow-md" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>Discover Your Spanish Dream</motion.h1>
           <p className="text-lg md:text-xl font-body mb-12 max-w-2xl mx-auto drop-shadow-md opacity-90">
             Exclusive access to Marbella's most sought-after properties, from the Golden Mile to Nueva Andalucía.
           </p>
@@ -51,10 +52,10 @@ const Home = () => {
             </button>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Intro Section */}
-      <section className="py-24 bg-warm-white text-center">
+      <motion.section className="py-24 bg-warm-white text-center" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container max-w-3xl">
           <h2 className="text-sm font-body tracking-widest text-terracotta uppercase mb-4 font-bold">Welcome to Sol y Mar</h2>
           <h3 className="text-4xl md:text-5xl font-header text-dark-slate mb-8 leading-tight">Curating the Costa del Sol's finest real estate portfolio.</h3>
@@ -62,10 +63,10 @@ const Home = () => {
             For over 15 years, our localized expertise and global reach have connected discerning buyers with extraordinary residences. We don't just sell properties; we facilitate the Marbella lifestyle.
           </p>
         </div>
-      </section>
+      </motion.section>
 
       {/* Featured Villas */}
-      <section className="py-24 bg-warm-white-dark/50">
+      <motion.section className="py-24 bg-warm-white-dark/50" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container">
           <div className="flex justify-between items-end mb-12">
             <div>
@@ -105,7 +106,7 @@ const Home = () => {
             <Link to="/discovery" className="btn-secondary w-full bg-transparent">View All Properties</Link>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

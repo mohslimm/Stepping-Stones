@@ -1,6 +1,8 @@
-import { Outlet, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 
 const ClientLayout = () => {
+  const location = useLocation();
   return (
     <div className="min-h-screen flex flex-col bg-alabaster">
       <nav className="fixed w-full z-50 glass-light border-b border-olive/20 transition-all duration-300">
@@ -25,7 +27,14 @@ const ClientLayout = () => {
       </nav>
 
       <main className="flex-grow pt-20">
-        <Outlet />
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <footer className="bg-espresso text-alabaster/80 py-16 mt-20">
