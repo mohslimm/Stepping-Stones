@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { Award, Globe, Shield, Users } from 'lucide-react';
 
 const team = [
@@ -10,11 +12,14 @@ const team = [
 const About = () => {
   return (
     <div className="bg-warm-white fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d4af37" secondaryColor="#0b2420" opacity={0.32} />
+      </div>
       
       {/* Hero */}
       <div className="bg-dark-slate py-24 text-center">
         <div className="container max-w-4xl text-warm-white">
-          <h1 className="text-5xl md:text-6xl font-header mb-6 tracking-wide drop-shadow-md">Trust & Expertise</h1>
+          <motion.h1 className="text-5xl md:text-6xl font-header mb-6 tracking-wide drop-shadow-md" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Trust & Expertise</motion.h1>
           <p className="text-lg md:text-xl font-body opacity-90 leading-relaxed">
             Navigating the upper echelons of the Marbella real estate market requires absolute absolute discretion, unwavering integrity, and unmatched local knowledge.
           </p>

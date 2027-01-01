@@ -1,3 +1,4 @@
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import React from 'react';
 import { Button } from '../components/Button';
 import { MapPin, Bed, Bath, Square, ChevronLeft } from 'lucide-react';
@@ -23,6 +24,9 @@ export const PropertyDetail = () => {
       transition={{ duration: 0.6 }}
       className="bg-background min-h-screen relative pb-32"
     >
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#2c7a7b" secondaryColor="#c5a059" opacity={0.28} />
+      </div>
       {/* Aerial Drone Gallery - Hero */}
       <div className="h-[85vh] w-full relative group overflow-hidden">
         <motion.img 

@@ -1,6 +1,12 @@
 import React, { useEffect } from 'react';
 import { PhoneCall, Mail, MapPin, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
+import {
+  BackgroundBeams,
+  SpotlightCard,
+  BorderBeamCard,
+  KineticText,
+} from '../components/KineticPrimitives';
 import './Contact.css';
 
 const fadeInUp = {
@@ -37,10 +43,11 @@ const Contact = () => {
   }, []);
 
   return (
-    <div className="contact-page">
+    <div className="contact-page" style={{ position: 'relative', overflow: 'hidden' }}>
       <div className="contact-hero-bg"></div>
+      <BackgroundBeams color="#0284c7" secondaryColor="#c5a880" opacity={0.32} />
       
-      <div className="container contact-container">
+      <div className="container contact-container" style={{ position: 'relative', zIndex: 2 }}>
         <motion.div 
           className="contact-info-col"
           initial="hidden"
@@ -48,50 +55,68 @@ const Contact = () => {
           variants={staggerContainer}
         >
           <motion.div className="contact-badge" variants={fadeInUp}>At Your Service</motion.div>
-          <motion.h1 className="contact-title" variants={fadeInUp}>Connect with Our Concierge</motion.h1>
+          <motion.h1 className="contact-title" variants={fadeInUp}>
+            <KineticText text="Connect with Our Concierge" />
+          </motion.h1>
           <motion.p className="contact-subtitle" variants={fadeInUp}>
             Whether you are seeking the perfect cliffside villa or require a last-minute VIP reservation, our team is at your absolute disposal.
           </motion.p>
           
           <motion.div className="contact-methods" variants={staggerContainer}>
-            <motion.div className="contact-method" variants={fadeInUp}>
-              <div className="method-icon-wrapper">
-                <PhoneCall size={22} className="method-icon" />
-              </div>
-              <div className="method-text">
-                <h4>Direct Line (24/7)</h4>
-                <a href="tel:+37712345678">+377 12 34 56 78</a>
-              </div>
+            <motion.div variants={fadeInUp}>
+              <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.14)" style={{ borderRadius: '10px' }}>
+                <div className="contact-method">
+                  <div className="method-icon-wrapper">
+                    <PhoneCall size={22} className="method-icon" />
+                  </div>
+                  <div className="method-text">
+                    <h4>Direct Line (24/7)</h4>
+                    <a href="tel:+37712345678">+377 12 34 56 78</a>
+                  </div>
+                </div>
+              </SpotlightCard>
             </motion.div>
             
-            <motion.div className="contact-method" variants={fadeInUp}>
-              <div className="method-icon-wrapper">
-                <Mail size={22} className="method-icon" />
-              </div>
-              <div className="method-text">
-                <h4>Inquiries</h4>
-                <a href="mailto:concierge@rivieraroyale.mc">concierge@rivieraroyale.mc</a>
-              </div>
+            <motion.div variants={fadeInUp}>
+              <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.14)" style={{ borderRadius: '10px' }}>
+                <div className="contact-method">
+                  <div className="method-icon-wrapper">
+                    <Mail size={22} className="method-icon" />
+                  </div>
+                  <div className="method-text">
+                    <h4>Inquiries</h4>
+                    <a href="mailto:concierge@rivieraroyale.mc">concierge@rivieraroyale.mc</a>
+                  </div>
+                </div>
+              </SpotlightCard>
             </motion.div>
             
-            <motion.div className="contact-method" variants={fadeInUp}>
-              <div className="method-icon-wrapper">
-                <MapPin size={22} className="method-icon" />
-              </div>
-              <div className="method-text">
-                <h4>Headquarters</h4>
-                <span>Avenue Princesse Grace, 98000 Monaco</span>
-              </div>
+            <motion.div variants={fadeInUp}>
+              <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.14)" style={{ borderRadius: '10px' }}>
+                <div className="contact-method">
+                  <div className="method-icon-wrapper">
+                    <MapPin size={22} className="method-icon" />
+                  </div>
+                  <div className="method-text">
+                    <h4>Headquarters</h4>
+                    <span>Avenue Princesse Grace, 98000 Monaco</span>
+                  </div>
+                </div>
+              </SpotlightCard>
             </motion.div>
             
-            <motion.div className="contact-method" variants={fadeInUp}>
-              <div className="method-icon-wrapper">
-                <Clock size={22} className="method-icon" />
-              </div>
-              <div className="method-text">
-                <h4>Availability</h4>
-                <span>Global Concierge Desk: 24/7/365</span>
-              </div>
+            <motion.div variants={fadeInUp}>
+              <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.14)" style={{ borderRadius: '10px' }}>
+                <div className="contact-method">
+                  <div className="method-icon-wrapper">
+                    <Clock size={22} className="method-icon" />
+                  </div>
+                  <div className="method-text">
+                    <h4>Availability</h4>
+                    <span>Global Concierge Desk: 24/7/365</span>
+                  </div>
+                </div>
+              </SpotlightCard>
             </motion.div>
           </motion.div>
         </motion.div>
@@ -102,7 +127,8 @@ const Contact = () => {
           animate="visible"
           variants={formVariants}
         >
-          <div className="vip-form-wrapper">
+          <BorderBeamCard beamColor="#c5a880" background="#0A111A" borderRadius="16px">
+            <div className="vip-form-wrapper" style={{ border: 'none' }}>
             <h2>VIP Inquiry Form</h2>
             <p>Please provide details of your prospective stay. A senior luxury specialist will respond within 2 hours.</p>
             
@@ -151,6 +177,7 @@ const Contact = () => {
               </button>
             </form>
           </div>
+          </BorderBeamCard>
         </motion.div>
       </div>
     </div>

@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Filter } from 'lucide-react';
@@ -27,9 +29,12 @@ const Discovery = () => {
 
   return (
     <div className="discovery-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
+      </div>
       <div className="discovery-header">
         <div className="container">
-          <h1>Treatment Portfolio</h1>
+          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Treatment Portfolio</motion.h1>
           <p>Discover our curated collection of aesthetic enhancements.</p>
         </div>
       </div>

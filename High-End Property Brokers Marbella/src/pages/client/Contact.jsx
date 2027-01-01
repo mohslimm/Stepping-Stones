@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { useState } from 'react';
 import { MapPin, Phone, Mail, MessageCircle, Clock } from 'lucide-react';
 
@@ -12,11 +14,14 @@ const Contact = () => {
 
   return (
     <div className="bg-warm-white fade-in pb-24">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d4af37" secondaryColor="#0b2420" opacity={0.32} />
+      </div>
       
       {/* Header */}
       <div className="bg-dark-slate text-warm-white py-24 text-center">
         <div className="container">
-          <h1 className="text-5xl md:text-6xl font-header mb-6 tracking-wide drop-shadow-md">Contact Our Advisors</h1>
+          <motion.h1 className="text-5xl md:text-6xl font-header mb-6 tracking-wide drop-shadow-md" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Contact Our Advisors</motion.h1>
           <p className="text-lg md:text-xl font-body max-w-2xl mx-auto drop-shadow-md opacity-90">
             Begin your journey toward owning a piece of the Costa del Sol. Our multilingual team is available for private consultations.
           </p>

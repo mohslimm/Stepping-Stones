@@ -1,6 +1,6 @@
 :root {
-  --bg-color: #09090b;
-  --accent-color: #dc2626;
+  --bg-color: #07080d;
+  --accent-color: #d4af37;
   --titanium: #e4e4e7;
   --text-color: #e4e4e7;
   --text-muted: #a1a1aa;
@@ -11,12 +11,12 @@
   --border-radius: 14px;
 
   /* Glassmorphism */
-  --glass-bg: rgba(17, 17, 20, 0.72);
+  --glass-bg: rgba(13, 15, 23, 0.78);
   --glass-border: rgba(228, 228, 231, 0.14);
   --glass-blur: blur(12px);
 
   /* Shadows */
-  --neon-shadow: 0 0 18px rgba(220, 38, 38, 0.45), 0 0 36px rgba(220, 38, 38, 0.2);
+  --neon-shadow: 0 0 18px rgba(212, 175, 55, 0.42), 0 0 36px rgba(212, 175, 55, 0.18);
   --soft-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.55);
 }
 
@@ -68,8 +68,8 @@ button {
   justify-content: center;
   gap: 8px;
   background-color: var(--accent-color);
-  color: #ffffff;
-  font-weight: 600;
+  color: #07080d;
+  font-weight: 700;
   padding: 13px 26px;
   border-radius: var(--border-radius);
   transition: all 0.3s ease;
@@ -79,7 +79,7 @@ button {
 }
 
 .btn-primary:hover {
-  background-color: #b91c1c;
+  background-color: #e2c15a;
   box-shadow: var(--neon-shadow);
   transform: translateY(-2px);
 }
@@ -99,13 +99,13 @@ button {
 
 .btn-outline:hover {
   background-color: var(--accent-color);
-  color: #ffffff;
+  color: #07080d;
   box-shadow: var(--neon-shadow);
 }
 
 .neon-text {
-  color: #ef4444;
-  text-shadow: 0 0 18px rgba(220, 38, 38, 0.38);
+  color: #d4af37;
+  text-shadow: 0 0 18px rgba(212, 175, 55, 0.38);
 }
 
 .aerodynamic-card {

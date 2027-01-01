@@ -1,3 +1,4 @@
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -66,6 +67,9 @@ const Collection = () => {
 
   return (
     <div className="min-h-screen bg-alabaster pt-32 pb-24">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

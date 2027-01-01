@@ -1,3 +1,4 @@
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -44,10 +45,13 @@ export default function Discovery() {
 
   return (
     <div className="discovery-page">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d4a373" secondaryColor="#ffffff" opacity={0.35} />
+      </div>
       {/* Page Header */}
       <div className="page-header">
         <div className="container">
-          <h1 className="page-title">Procedures</h1>
+          <motion.h1 className="page-title" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Procedures</motion.h1>
           <p className="page-subtitle">Refining your natural architecture.</p>
         </div>
       </div>

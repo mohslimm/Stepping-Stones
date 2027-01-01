@@ -1,13 +1,18 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { CheckCircle } from 'lucide-react';
 import './About.css';
 
 const About = () => {
   return (
     <div className="about-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
+      </div>
       {/* Hero Section */}
       <div className="about-hero">
         <div className="container">
-          <h1>Pioneering Aesthetic Excellence</h1>
+          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Pioneering Aesthetic Excellence</motion.h1>
           <p>Where advanced science meets quiet luxury.</p>
         </div>
       </div>
@@ -15,7 +20,7 @@ const About = () => {
       <div className="container" style={{ paddingBottom: '6rem' }}>
         
         {/* Medical Director Section */}
-        <section className="director-section glass-panel">
+        <motion.section className="director-section glass-panel" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="director-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}>
             <div className="board-badge">
               <CheckCircle size={20} className="text-accent" />
@@ -43,10 +48,10 @@ const About = () => {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Clinic Experience Slider / Gallery */}
-        <section className="clinic-experience">
+        <motion.section className="clinic-experience" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-center">
             <h2>The Clinic Experience</h2>
             <p>Designed to soothe the senses and elevate the standard of care.</p>
@@ -57,10 +62,10 @@ const About = () => {
             <div className="gallery-img g2" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
             <div className="gallery-img g3" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Patient Testimonial Slider placeholder */}
-        <section className="testimonials-section">
+        <motion.section className="testimonials-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="testimonial-card glass-panel">
             <div className="quote-icon">"</div>
             <p className="testimonial-text">
@@ -71,7 +76,7 @@ const About = () => {
               <span>Miami Beach, FL</span>
             </div>
           </div>
-        </section>
+        </motion.section>
 
       </div>
     </div>

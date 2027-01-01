@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, MapPin, Bed, Bath, Expand, Grid, PlayCircle, FileText, Check } from 'lucide-react';
 
@@ -9,6 +11,9 @@ const DetailTemplate = () => {
 
   return (
     <div className="bg-warm-white fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d4af37" secondaryColor="#0b2420" opacity={0.32} />
+      </div>
       
       {/* Hero Image Gallery */}
       <div className="h-[60vh] min-h-[500px] relative grid grid-cols-1 md:grid-cols-3 gap-2 p-2">
@@ -54,7 +59,7 @@ const DetailTemplate = () => {
             <span className="flex items-center gap-2 text-dark-slate opacity-70 font-bold"><MapPin size={16} /> Nueva Andalucía, Marbella</span>
           </div>
           
-          <h1 className="text-4xl md:text-5xl font-header text-dark-slate mb-6">{propertyName}</h1>
+          <motion.h1 className="text-4xl md:text-5xl font-header text-dark-slate mb-6" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>{propertyName}</motion.h1>
           <div className="text-3xl font-body font-bold text-dark-slate mb-8 border-b border-dark-slate/10 pb-8">€4,950,000</div>
           
           <div className="flex flex-wrap gap-8 py-6 mb-8 text-dark-slate opacity-80 border-b border-dark-slate/10 pt-4 pb-8">

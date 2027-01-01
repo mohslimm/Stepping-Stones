@@ -51,7 +51,7 @@ const Home = () => {
       >
         <div className="video-overlay"></div>
         <div className="hero-background"></div>
-        <BackgroundBeams color="#dc2626" secondaryColor="#e4e4e7" opacity={0.5} />
+        <BackgroundBeams color="#d4af37" secondaryColor="#e4e4e7" opacity={0.48} />
         
         <div className="hero-content" style={{ position: 'relative', zIndex: 2 }}>
           <ParallaxLayer offset={24}>
@@ -117,14 +117,14 @@ const Home = () => {
           '24/7 CHAUFFEUR',
           'TRACK-SPEC FLEET',
         ]}
-        color="rgba(255, 255, 255, 0.85)"
-        background="#09090b"
-        borderColor="rgba(220, 38, 38, 0.35)"
-        accentDot="#dc2626"
+        color="#e4e4e7"
+        background="#07080d"
+        borderColor="rgba(212, 175, 55, 0.32)"
+        accentDot="#d4af37"
       />
 
       {/* Performance Telemetry Metrics */}
-      <div style={{ background: '#09090b', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', padding: '2.5rem 1.5rem' }}>
+      <div style={{ background: '#07080d', borderBottom: '1px solid rgba(228, 228, 231, 0.08)', padding: '2.5rem 1.5rem' }}>
         <div
           style={{
             maxWidth: '1120px',
@@ -142,7 +142,7 @@ const Home = () => {
             { value: <NumberTicker value={24} suffix="/7" />, label: 'Concierge Dispatch' },
           ].map((metric) => (
             <div key={metric.label}>
-              <div style={{ fontSize: '2.25rem', fontWeight: 700, color: '#dc2626', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '2.25rem', fontWeight: 700, color: '#d4af37', letterSpacing: '0.04em' }}>
                 {metric.value}
               </div>
               <div style={{ fontSize: '0.72rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', marginTop: '0.35rem' }}>
@@ -205,11 +205,11 @@ const Home = () => {
               return (
                 <BorderBeamCard
                   key={car.id}
-                  beamColor="#dc2626"
-                  background="#111115"
+                  beamColor="#d4af37"
+                  background="#0d0f17"
                   borderRadius="12px"
                 >
-                  <SpotlightCard spotlightColor="rgba(220, 38, 38, 0.2)" style={{ height: '100%' }}>
+                  <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ height: '100%' }}>
                     {cardInner}
                   </SpotlightCard>
                 </BorderBeamCard>
@@ -219,11 +219,11 @@ const Home = () => {
             return (
               <SpotlightCard
                 key={car.id}
-                spotlightColor="rgba(220, 38, 38, 0.2)"
+                spotlightColor="rgba(212, 175, 55, 0.18)"
                 style={{
                   borderRadius: '12px',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  background: '#111115',
+                  border: '1px solid rgba(228, 228, 231, 0.1)',
+                  background: '#0d0f17',
                 }}
               >
                 {cardInner}
@@ -238,10 +238,10 @@ const Home = () => {
       </section>
 
       {/* Driver & VIP Concierge Messages */}
-      <section style={{ background: '#09090b', padding: '5rem 1.5rem', borderTop: '1px solid rgba(220, 38, 38, 0.25)' }}>
+      <section style={{ background: '#07080d', padding: '5rem 1.5rem', borderTop: '1px solid rgba(212, 175, 55, 0.25)' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <span style={{ fontSize: '0.75rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#dc2626', fontWeight: 700 }}>
+            <span style={{ fontSize: '0.75rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: '#d4af37', fontWeight: 700 }}>
               Verified Track & Road Dispatches
             </span>
             <h2 className="neon-text" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', marginTop: '0.5rem' }}>
@@ -271,9 +271,9 @@ const Home = () => {
                 role: 'VIP Concierge Client, Dubai Marina',
               },
             ]}
-            cardBg="rgba(18, 18, 22, 0.9)"
-            borderColor="rgba(220, 38, 38, 0.35)"
-            accentColor="#dc2626"
+            cardBg="rgba(13, 15, 23, 0.9)"
+            borderColor="rgba(212, 175, 55, 0.32)"
+            accentColor="#d4af37"
           />
         </div>
       </section>

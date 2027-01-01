@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 const Insights = () => {
   const articles = [
     {
@@ -25,11 +27,14 @@ const Insights = () => {
 
   return (
     <div style={{ paddingTop: '8rem', paddingBottom: '8rem' }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#10b981" secondaryColor="#d4af37" opacity={0.35} />
+      </div>
       
       <div className="container" style={{ maxWidth: '900px' }}>
         <div style={{ textAlign: 'center', marginBottom: '6rem' }} className="animate-fade-in">
            <span style={{ color: 'var(--accent-bronze)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em' }}>The Vault</span>
-           <h1 style={{ fontSize: '4rem', marginTop: '1rem', fontWeight: 500 }}>Editorial Intelligence.</h1>
+           <motion.h1 style={{ fontSize: '4rem', marginTop: '1rem', fontWeight: 500 }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Editorial Intelligence.</motion.h1>
            <p style={{ color: 'var(--text-slate)', fontSize: '1.125rem', marginTop: '1.5rem', maxWidth: '600px', margin: '1.5rem auto 0' }}>
              Unfiltered, quantitative perspectives on macroscopic shifts. Reserved for clients of Aegis.
            </p>

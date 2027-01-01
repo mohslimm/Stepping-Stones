@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { MapPin, Bed, Bath, Square, Calendar, Download, Share2, Heart, ArrowLeft } from 'lucide-react';
@@ -29,6 +31,9 @@ const PropertyDetail = () => {
 
   return (
     <div className="property-detail-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c26d3a" secondaryColor="#f5efe6" opacity={0.32} />
+      </div>
       {/* Hero Gallery */}
       <div className="property-hero">
         <Link to="/discovery" className="back-link"><ArrowLeft size={16} /> Back to Portfolio</Link>
@@ -45,7 +50,7 @@ const PropertyDetail = () => {
         <div className="property-main">
           <div className="property-header">
             <div className="title-section">
-              <h1>{property.title}</h1>
+              <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>{property.title}</motion.h1>
               <p className="property-location"><MapPin size={18} /> {property.location}</p>
             </div>
             <div className="price-section">

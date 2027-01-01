@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { Fingerprint, Lock, CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -25,12 +27,15 @@ const Contact = () => {
 
   return (
     <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', paddingTop: '4rem', paddingBottom: '4rem' }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#10b981" secondaryColor="#d4af37" opacity={0.35} />
+      </div>
       <div className="container" style={{ width: '100%' }}>
          
          <div style={{ maxWidth: '600px', margin: '0 auto' }}>
             <div style={{ marginBottom: '4rem', textAlign: 'center' }} className="animate-fade-in">
                <ShieldIcon />
-               <h1 style={{ fontSize: '3rem', fontWeight: 400, marginTop: '2rem' }}>Initiate Contact.</h1>
+               <motion.h1 style={{ fontSize: '3rem', fontWeight: 400, marginTop: '2rem' }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Initiate Contact.</motion.h1>
                <p style={{ color: 'var(--text-slate)', marginTop: '1rem' }}>
                  Discretion is absolute. Please provide your alias and an encrypted coordination method.
                </p>

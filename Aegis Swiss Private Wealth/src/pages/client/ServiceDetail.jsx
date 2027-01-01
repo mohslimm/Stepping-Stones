@@ -1,8 +1,13 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 ﻿import { BarChart3, TrendingUp, Shield, Activity, Anchor } from 'lucide-react';
 
 const ServiceDetail = () => {
   return (
     <div style={{ paddingBottom: '8rem' }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#10b981" secondaryColor="#d4af37" opacity={0.35} />
+      </div>
       
       {/* Hero */}
       <div style={{ position: 'relative', height: '60vh', display: 'flex', alignItems: 'flex-end', paddingBottom: '4rem' }}>
@@ -31,9 +36,9 @@ const ServiceDetail = () => {
               <span style={{ color: 'var(--text-slate)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Bespoke Portfolio</span>
            </div>
            
-           <h1 style={{ fontSize: '4.5rem', fontWeight: 500, lineHeight: 1, maxWidth: '800px' }}>
+           <motion.h1 style={{ fontSize: '4.5rem', fontWeight: 500, lineHeight: 1, maxWidth: '800px' }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
              Algorithmic Precision meets Heritage Assets.
-           </h1>
+           </motion.h1>
         </div>
       </div>
 

@@ -1,11 +1,16 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import React from 'react';
 
 const Lifestyle = () => {
   return (
     <div className="lifestyle-page">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
+      </div>
       <div className="page-header" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80)', color: 'white'}}>
         <div className="container">
-          <h1 className="page-title" style={{color: 'white'}}>The Marbella Lifestyle</h1>
+          <motion.h1 className="page-title" style={{color: 'white'}} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>The Marbella Lifestyle</motion.h1>
           <p className="page-subtitle" style={{color: '#f3f4f6'}}>A guide to the ultimate Mediterranean experience.</p>
         </div>
       </div>

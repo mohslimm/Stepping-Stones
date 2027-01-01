@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { Shield, Plus } from 'lucide-react';
 import { useState } from 'react';
 
@@ -20,6 +22,9 @@ const TrustAbout = () => {
 
   return (
     <div style={{ paddingTop: '6rem', paddingBottom: '8rem', position: 'relative', overflow: 'hidden' }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#10b981" secondaryColor="#d4af37" opacity={0.35} />
+      </div>
       
       {/* Background Watermark */}
       <div style={{
@@ -34,9 +39,9 @@ const TrustAbout = () => {
          
          <div style={{ maxWidth: '800px', marginBottom: '8rem' }} className="animate-fade-in">
             <span style={{ color: 'var(--accent-bronze)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Heritage</span>
-            <h1 style={{ fontSize: '3.5rem', marginTop: '1rem', fontWeight: 500 }}>
+            <motion.h1 style={{ fontSize: '3.5rem', marginTop: '1rem', fontWeight: 500 }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
                Architects of <br/>Generational Stability.
-            </h1>
+            </motion.h1>
          </div>
 
          {/* Regulation Monochome */}

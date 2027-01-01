@@ -17,35 +17,35 @@ export const AndalusianArchEmblem = ({ className = 'w-10 h-10', light = false })
       width="42"
       height="42"
       rx="10"
-      stroke={light ? '#faf5ee' : '#2f3e2e'}
+      stroke={light ? '#faf9f6' : '#0b2420'}
       strokeWidth="1.75"
-      fill={light ? 'rgba(250, 245, 238, 0.06)' : 'rgba(154, 72, 41, 0.06)'}
+      fill={light ? 'rgba(250, 249, 246, 0.06)' : 'rgba(212, 175, 55, 0.08)'}
     />
     {/* Andalusian Horseshoe Arch */}
     <path
       d="M14 38V24C14 16.82 18.48 12 24 12C29.52 12 34 16.82 34 24V38"
-      stroke={light ? '#faf5ee' : '#2f3e2e'}
+      stroke={light ? '#faf9f6' : '#0b2420'}
       strokeWidth="2"
       strokeLinecap="round"
     />
     <path
       d="M18 38V25C18 19.8 20.69 16.5 24 16.5C27.31 16.5 30 19.8 30 25V38"
-      stroke="#9a4829"
+      stroke="#d4af37"
       strokeWidth="1.5"
       strokeLinecap="round"
     />
     {/* Rising Andalusian Sun */}
-    <circle cx="24" cy="24" r="3.5" fill="#9a4829" />
+    <circle cx="24" cy="24" r="3.5" fill="#d4af37" />
     <path
       d="M24 18.2V16.8M28.1 19.9L29.1 18.9M19.9 19.9L18.9 18.9"
-      stroke={light ? '#d49b57' : '#9a4829'}
+      stroke={light ? '#d4af37' : '#9c7818'}
       strokeWidth="1.5"
       strokeLinecap="round"
     />
     {/* Threshold Line */}
     <path
       d="M11 38H37"
-      stroke={light ? '#faf5ee' : '#2f3e2e'}
+      stroke={light ? '#faf9f6' : '#0b2420'}
       strokeWidth="1.75"
       strokeLinecap="round"
     />
@@ -88,26 +88,26 @@ const Navbar = () => {
 
       {/* Main Nav */}
       <div className="container py-4 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 group" style={{ textDecoration: 'none' }}>
-          <AndalusianArchEmblem className="w-10 h-10 transition-transform duration-300 group-hover:scale-105" />
+        <Link to="/" className="flex items-center gap-3 group shrink-0" style={{ textDecoration: 'none' }}>
+          <AndalusianArchEmblem className="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" />
           <div className="leading-none">
-            <span className="text-2xl font-header text-dark-slate block">Alhambra Estates</span>
-            <span className="text-xs tracking-widest text-terracotta uppercase font-body font-bold mt-1 block">Marbella Brokers</span>
+            <span className="text-2xl font-header text-dark-slate block whitespace-nowrap">Alhambra Estates</span>
+            <span className="text-xs tracking-widest text-terracotta uppercase font-body font-bold mt-1 block whitespace-nowrap">Marbella Brokers</span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-7 lg:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               to={link.path}
-              className={`text-sm tracking-wide uppercase font-bold transition-colors duration-300 ${location.pathname === link.path ? 'text-terracotta' : 'text-dark-slate hover:text-terracotta'}`}
+              className={`text-sm tracking-wide uppercase font-bold whitespace-nowrap transition-colors duration-300 ${location.pathname === link.path ? 'text-terracotta' : 'text-dark-slate hover:text-terracotta'}`}
             >
               {link.name}
             </Link>
           ))}
-          <Link to="/contact" className="btn-primary ml-2 shadow-soft hover-lift">Inquire</Link>
+          <Link to="/contact" className="btn-primary ml-2 shadow-soft hover-lift whitespace-nowrap shrink-0">Inquire</Link>
         </div>
 
         {/* Mobile Toggle */}

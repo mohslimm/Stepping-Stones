@@ -1,12 +1,17 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { Plane, CreditCard, ChevronRight } from 'lucide-react';
 import './PatientResources.css';
 
 export default function PatientResources() {
   return (
     <div className="resources-page">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d4a373" secondaryColor="#ffffff" opacity={0.35} />
+      </div>
       <div className="page-header">
         <div className="container">
-          <h1 className="page-title">Patient Resources</h1>
+          <motion.h1 className="page-title" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Patient Resources</motion.h1>
           <p className="page-subtitle">Curated guidance for our bespoke experience.</p>
         </div>
       </div>

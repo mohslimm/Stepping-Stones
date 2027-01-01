@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import React from 'react';
 import { Calendar, Plane, Map, Coffee } from 'lucide-react';
 import './LifestyleGuide.css';
@@ -5,17 +7,20 @@ import './LifestyleGuide.css';
 const LifestyleGuide = () => {
   return (
     <div className="lifestyle-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c26d3a" secondaryColor="#f5efe6" opacity={0.32} />
+      </div>
       {/* Hero Section */}
       <div className="lifestyle-hero">
         <div className="hero-content">
-          <h1>The Aspen Experience</h1>
+          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>The Aspen Experience</motion.h1>
           <p>Elevating the art of living in the Roaring Fork Valley.</p>
         </div>
       </div>
 
       <div className="container lifestyle-content">
         {/* Winter Event Calendar */}
-        <section className="guide-section">
+        <motion.section className="guide-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-lifestyle">
             <Calendar size={32} className="section-icon" />
             <h2>Aspen Winter Event Calendar</h2>
@@ -67,10 +72,10 @@ const LifestyleGuide = () => {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Private Aviation Guide */}
-        <section className="guide-section">
+        <motion.section className="guide-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-lifestyle">
             <Plane size={32} className="section-icon" />
             <h2>Private Aviation Guide</h2>
@@ -93,10 +98,10 @@ const LifestyleGuide = () => {
               <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80" alt="Private Jet" />
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Local Curation */}
-        <section className="guide-section bg-light-surface rounded-section">
+        <motion.section className="guide-section bg-light-surface rounded-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-lifestyle">
             <Coffee size={32} className="section-icon" />
             <h2>Altitude Curation: Dining & Leisure</h2>
@@ -134,7 +139,7 @@ const LifestyleGuide = () => {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

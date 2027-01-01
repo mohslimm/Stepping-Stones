@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Plane, Martini, Sun } from 'lucide-react';
 
@@ -14,10 +16,13 @@ const LifestyleInfo = () => {
 
   return (
     <div className="bg-warm-white fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d4af37" secondaryColor="#0b2420" opacity={0.32} />
+      </div>
       <div className="bg-dark-slate text-warm-white py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center opacity-20"></div>
         <div className="container relative z-10 text-center">
-          <h1 className="text-5xl md:text-6xl font-header mb-6 tracking-wide drop-shadow-md text-white">The Marbella Lifestyle</h1>
+          <motion.h1 className="text-5xl md:text-6xl font-header mb-6 tracking-wide drop-shadow-md text-white" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>The Marbella Lifestyle</motion.h1>
           <p className="text-lg md:text-xl font-body max-w-3xl mx-auto drop-shadow-md opacity-90">
             Immerse yourself in the vibrant culture, exceptional dining, and year-round sunshine of the Costa del Sol. We don't just find you a home; we introduce you to a new way of living.
           </p>

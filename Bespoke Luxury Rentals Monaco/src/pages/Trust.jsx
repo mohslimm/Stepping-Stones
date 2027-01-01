@@ -1,6 +1,13 @@
 import React, { useEffect } from 'react';
 import { ShieldCheck, Award, Star, Quote } from 'lucide-react';
 import { motion } from 'framer-motion';
+import {
+  BackgroundBeams,
+  SpotlightCard,
+  BorderBeamCard,
+  NumberTicker,
+  KineticText,
+} from '../components/KineticPrimitives';
 import './Trust.css';
 
 const TESTIMONIALS = [
@@ -47,16 +54,20 @@ const Trust = () => {
 
   return (
     <div className="trust-page">
-      <div className="trust-hero">
+      <div className="trust-hero" style={{ position: 'relative', overflow: 'hidden' }}>
         <div className="trust-hero-bg"></div>
+        <BackgroundBeams color="#0284c7" secondaryColor="#c9a96e" opacity={0.38} />
         <motion.div 
           className="trust-hero-content container"
+          style={{ position: 'relative', zIndex: 2 }}
           initial="hidden"
           animate="visible"
           variants={fadeInUp}
         >
           <div className="trust-hero-badge">Excellence Guaranteed</div>
-          <h1 className="trust-title">Our Legacy of Trust</h1>
+          <h1 className="trust-title">
+            <KineticText text="Our Legacy of Trust" />
+          </h1>
           <p className="trust-subtitle">For over two decades, we have been the trusted custodians of the Mediterranean's most significant properties, serving the world's most discerning individuals with unfaltering grace.</p>
         </motion.div>
       </div>
@@ -69,26 +80,38 @@ const Trust = () => {
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
         >
-          <motion.div className="trust-badge-item" variants={fadeInUp}>
-            <div className="badge-icon-wrapper">
-              <ShieldCheck size={36} className="badge-icon" />
-            </div>
-            <h3>Elite Luxury Travel</h3>
-            <p>Proud founding members of the international luxury travel consortium, adhering to impeccably strict standards of excellence.</p>
+          <motion.div variants={fadeInUp}>
+            <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.16)" style={{ borderRadius: '12px', height: '100%' }}>
+              <div className="trust-badge-item" style={{ height: '100%' }}>
+                <div className="badge-icon-wrapper">
+                  <ShieldCheck size={36} className="badge-icon" />
+                </div>
+                <h3><NumberTicker value={22} suffix="+ Years" /> of Heritage</h3>
+                <p>Proud founding members of the international luxury travel consortium, adhering to impeccably strict standards of excellence.</p>
+              </div>
+            </SpotlightCard>
           </motion.div>
-          <motion.div className="trust-badge-item" variants={fadeInUp}>
-            <div className="badge-icon-wrapper">
-              <Award size={36} className="badge-icon" />
-            </div>
-            <h3>Vetted Portfolio</h3>
-            <p>Every property undergoes a rigorous 150-point quarterly inspection to ensure absolutely flawless standards are maintained.</p>
+          <motion.div variants={fadeInUp}>
+            <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.16)" style={{ borderRadius: '12px', height: '100%' }}>
+              <div className="trust-badge-item" style={{ height: '100%' }}>
+                <div className="badge-icon-wrapper">
+                  <Award size={36} className="badge-icon" />
+                </div>
+                <h3><NumberTicker value={150} suffix="-Point" /> Vetting</h3>
+                <p>Every property undergoes a rigorous 150-point quarterly inspection to ensure absolutely flawless standards are maintained.</p>
+              </div>
+            </SpotlightCard>
           </motion.div>
-          <motion.div className="trust-badge-item" variants={fadeInUp}>
-            <div className="badge-icon-wrapper">
-              <Star size={36} className="badge-icon" />
-            </div>
-            <h3>Uncompromising Discretion</h3>
-            <p>We guarantee absolute privacy. Comprehensive NDAs comprehensively cover all staff, contractors, and concierge partners.</p>
+          <motion.div variants={fadeInUp}>
+            <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.16)" style={{ borderRadius: '12px', height: '100%' }}>
+              <div className="trust-badge-item" style={{ height: '100%' }}>
+                <div className="badge-icon-wrapper">
+                  <Star size={36} className="badge-icon" />
+                </div>
+                <h3><NumberTicker value={100} suffix="%" /> Discretion</h3>
+                <p>We guarantee absolute privacy. Comprehensive NDAs comprehensively cover all staff, contractors, and concierge partners.</p>
+              </div>
+            </SpotlightCard>
           </motion.div>
         </motion.div>
       </div>
@@ -115,18 +138,42 @@ const Trust = () => {
             viewport={{ once: true, margin: "-100px" }}
           >
             {TESTIMONIALS.map((testimonial, idx) => (
-              <motion.div key={idx} className="testimonial-card" variants={fadeInUp}>
-                <Quote size={48} className="quote-icon-bg" />
-                <div className="testimonial-content">
-                  <p className="testimonial-quote">"{testimonial.quote}"</p>
-                  <div className="testimonial-author">
-                    <div className="author-line"></div>
-                    <div>
-                      <h4>{testimonial.author}</h4>
-                      <span>{testimonial.role}</span>
+              <motion.div key={idx} variants={fadeInUp}>
+                {idx === 0 ? (
+                  <BorderBeamCard beamColor="#0284c7" background="var(--color-card-bg)" borderRadius="12px" style={{ height: '100%' }}>
+                    <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.16)" style={{ borderRadius: '11px', height: '100%' }}>
+                      <div className="testimonial-card" style={{ border: 'none', height: '100%' }}>
+                        <Quote size={48} className="quote-icon-bg" />
+                        <div className="testimonial-content">
+                          <p className="testimonial-quote">"{testimonial.quote}"</p>
+                          <div className="testimonial-author">
+                            <div className="author-line"></div>
+                            <div>
+                              <h4>{testimonial.author}</h4>
+                              <span>{testimonial.role}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  </BorderBeamCard>
+                ) : (
+                  <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.16)" style={{ borderRadius: '12px', height: '100%' }}>
+                    <div className="testimonial-card" style={{ height: '100%' }}>
+                      <Quote size={48} className="quote-icon-bg" />
+                      <div className="testimonial-content">
+                        <p className="testimonial-quote">"{testimonial.quote}"</p>
+                        <div className="testimonial-author">
+                          <div className="author-line"></div>
+                          <div>
+                            <h4>{testimonial.author}</h4>
+                            <span>{testimonial.role}</span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  </SpotlightCard>
+                )}
               </motion.div>
             ))}
           </motion.div>

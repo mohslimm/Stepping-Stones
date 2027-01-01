@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowLeft, CheckCircle2, ShieldCheck, Zap, Gauge, Navigation } from 'lucide-react';
+import {
+  BackgroundBeams,
+  KineticText,
+  SpotlightCard,
+  BorderBeamCard,
+} from '../../components/KineticPrimitives';
 import { fleetData } from '../../data/fleet';
 import './CarDetail.css';
 
@@ -53,9 +60,17 @@ const CarDetail = () => {
         <Link to="/fleet"><ArrowLeft size={16} /> Back to Fleet</Link>
       </div>
 
-      <div className="detail-header">
-        <h1 className="neon-text">{car.name}</h1>
-        <p className="subtitle">The Future of Supercars, Realized.</p>
+      <div className="detail-header" style={{ position: 'relative', overflow: 'hidden', padding: '2.5rem 1.5rem', borderRadius: '16px', marginBottom: '2rem', background: '#0d0f17', border: '1px solid rgba(212, 175, 55, 0.18)' }}>
+        <BackgroundBeams color="#d4af37" secondaryColor="#e4e4e7" opacity={0.38} />
+        <motion.div
+          style={{ position: 'relative', zIndex: 2 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h1 className="neon-text"><KineticText text={car.name} /></h1>
+          <p className="subtitle">The Future of Supercars, Realized.</p>
+        </motion.div>
       </div>
 
       <div className="detail-layout">
@@ -91,28 +106,42 @@ const CarDetail = () => {
               <p>{car.description}</p>
               
               <h3 className="mt-8">Key Performance</h3>
-              <div className="performance-grid">
-                <div className="perf-item glass-panel">
-                  <Zap className="perf-icon" />
-                  <div className="perf-value">{car.specs.power}</div>
-                  <div className="perf-label">Horsepower</div>
-                </div>
-                <div className="perf-item glass-panel">
-                  <Gauge className="perf-icon" />
-                  <div className="perf-value">{car.specs.accel}</div>
-                  <div className="perf-label">0-100 km/h</div>
-                </div>
-                <div className="perf-item glass-panel">
-                  <Navigation className="perf-icon" />
-                  <div className="perf-value">{car.specs.topSpeed}</div>
-                  <div className="perf-label">Top Speed</div>
-                </div>
-                <div className="perf-item glass-panel">
-                  <span className="perf-icon" style={{fontFamily: 'var(--font-header)', fontWeight: 'bold'}}>V12</span>
-                  <div className="perf-value">{car.specs.engine}</div>
-                  <div className="perf-label">Powertrain</div>
-                </div>
-              </div>
+              <motion.div
+                className="performance-grid"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ borderRadius: '14px' }}>
+                  <div className="perf-item glass-panel">
+                    <Zap className="perf-icon" />
+                    <div className="perf-value">{car.specs.power}</div>
+                    <div className="perf-label">Horsepower</div>
+                  </div>
+                </SpotlightCard>
+                <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ borderRadius: '14px' }}>
+                  <div className="perf-item glass-panel">
+                    <Gauge className="perf-icon" />
+                    <div className="perf-value">{car.specs.accel}</div>
+                    <div className="perf-label">0-100 km/h</div>
+                  </div>
+                </SpotlightCard>
+                <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ borderRadius: '14px' }}>
+                  <div className="perf-item glass-panel">
+                    <Navigation className="perf-icon" />
+                    <div className="perf-value">{car.specs.topSpeed}</div>
+                    <div className="perf-label">Top Speed</div>
+                  </div>
+                </SpotlightCard>
+                <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ borderRadius: '14px' }}>
+                  <div className="perf-item glass-panel">
+                    <span className="perf-icon" style={{fontFamily: 'var(--font-header)', fontWeight: 'bold'}}>V12</span>
+                    <div className="perf-value">{car.specs.engine}</div>
+                    <div className="perf-label">Powertrain</div>
+                  </div>
+                </SpotlightCard>
+              </motion.div>
 
               <h3 className="mt-8">Included Features</h3>
               <ul className="features-list">
@@ -126,7 +155,8 @@ const CarDetail = () => {
 
         {/* Sticky Booking Widget */}
         <aside className="booking-widget-container">
-          <div className="booking-widget glass-panel">
+          <BorderBeamCard beamColor="#d4af37" background="#0d0f17" borderRadius="16px">
+            <div className="booking-widget glass-panel" style={{ border: 'none' }}>
             <h2 className="widget-price">AED {car.price.toLocaleString()} <span className="text-muted text-sm">/ day</span></h2>
             
             <div className="trust-badges">
@@ -171,7 +201,8 @@ const CarDetail = () => {
               <button className="btn-primary w-full mt-4">Book Instantly</button>
               <button className="btn-outline w-full mt-2" style={{border: 'none', background: '#25D366', color: '#fff'}}>WhatsApp Inquiry</button>
             </form>
-          </div>
+            </div>
+          </BorderBeamCard>
         </aside>
       </div>
     </div>

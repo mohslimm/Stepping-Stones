@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400&family=Outfit:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,19 +6,19 @@
 
 :root {
     /* Colors */
-    --color-warm-white: #faf5ee;
-    --color-warm-white-dark: #efe7db;
-    --color-terracotta: #9a4829;
-    --color-terracotta-dark: #7d381e;
-    --color-sunlit-gold: #d49b57;
-    --color-sunlit-gold-dark: #b57e3c;
-    --color-dark-slate: #2f3e2e;
-    --color-dark-slate-light: #4a5b48;
+    --color-warm-white: #faf9f6;
+    --color-warm-white-dark: #f1efe9;
+    --color-terracotta: #9c7818;
+    --color-terracotta-dark: #7d5f10;
+    --color-sunlit-gold: #d4af37;
+    --color-sunlit-gold-dark: #b59024;
+    --color-dark-slate: #0b2420;
+    --color-dark-slate-light: #173a34;
     --color-white: #FFFFFF;
 
     /* Typography */
-    --font-header: 'Fraunces', Georgia, serif;
-    --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-header: 'Bodoni Moda', Georgia, serif;
+    --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
 
     /* Borders */
     --radius-primary: 12px;
@@ -71,11 +71,11 @@ textarea {
 }
 
 .bg-hero-overlay {
-    background: linear-gradient(180deg, rgba(47, 62, 46, 0.58) 0%, rgba(47, 62, 46, 0.44) 50%, rgba(47, 62, 46, 0.72) 100%);
+    background: linear-gradient(180deg, rgba(11, 36, 32, 0.62) 0%, rgba(11, 36, 32, 0.45) 50%, rgba(11, 36, 32, 0.78) 100%);
 }
 
 .bg-terracotta {
-    background-color: var(--color-terracotta);
+    background-color: var(--color-sunlit-gold);
 }
 
 .bg-gold {
@@ -120,8 +120,8 @@ textarea {
     align-items: center;
     justify-content: center;
     padding: 0.875rem 2rem;
-    background-color: var(--color-terracotta);
-    color: var(--color-white);
+    background-color: var(--color-sunlit-gold);
+    color: var(--color-dark-slate);
     font-family: var(--font-body);
     font-weight: 600;
     font-size: 1rem;
@@ -130,13 +130,13 @@ textarea {
     transition: all 0.3s ease;
     cursor: pointer;
     text-decoration: none;
-    box-shadow: 0 4px 10px -1px rgba(154, 72, 41, 0.25), 0 2px 4px -1px rgba(154, 72, 41, 0.14);
+    box-shadow: 0 4px 10px -1px rgba(11, 36, 32, 0.18), 0 2px 4px -1px rgba(212, 175, 55, 0.25);
 }
 
 .btn-primary:hover {
-    background-color: var(--color-terracotta-dark);
+    background-color: var(--color-sunlit-gold-dark);
     transform: translateY(-2px);
-    box-shadow: 0 10px 18px -3px rgba(154, 72, 41, 0.32), 0 4px 6px -2px rgba(154, 72, 41, 0.18);
+    box-shadow: 0 10px 18px -3px rgba(11, 36, 32, 0.24), 0 4px 6px -2px rgba(212, 175, 55, 0.32);
 }
 
 .btn-secondary {

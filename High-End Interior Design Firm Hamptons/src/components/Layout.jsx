@@ -66,7 +66,8 @@ const Layout = () => {
     <div className="min-h-screen flex flex-col bg-travertine text-espresso">
       <ScrollProgressBar color="#a47e53" />
       <header
-        className={`fixed w-full z-[100] transition-all duration-300 ${
+        style={{ zIndex: 9990 }}
+        className={`fixed w-full transition-all duration-300 ${
           isScrolled
             ? 'bg-travertine/95 backdrop-blur-md shadow-sm py-3.5 text-espresso border-b border-sand/20'
             : 'bg-gradient-to-b from-espresso/75 via-espresso/45 to-transparent py-5 text-white'
@@ -89,7 +90,7 @@ const Layout = () => {
             <Link to="/contact" className="hover:text-sand transition-colors">Contact</Link>
             <Link
               to="/admin"
-              className={`px-4 py-2 border transition-all rounded-8 ${
+              className={`px-4 py-2 border transition-all rounded-8 whitespace-nowrap shrink-0 ${
                 isScrolled
                   ? 'border-espresso text-espresso hover:bg-espresso hover:text-travertine'
                   : 'border-[#d8b78e] text-white hover:bg-sand hover:border-sand'

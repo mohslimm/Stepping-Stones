@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { useParams, Link } from 'react-router-dom';
 import { Clock, Calendar, ShieldCheck, ArrowRight } from 'lucide-react';
 import './ProcedureDetail.css';
@@ -18,12 +20,15 @@ export default function ProcedureDetail() {
 
   return (
     <div className="procedure-detail-page">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d4a373" secondaryColor="#ffffff" opacity={0.35} />
+      </div>
       {/* Hero */}
       <div className="proc-hero">
         <img src={procedure.image} alt={procedure.name} className="proc-hero-bg" />
         <div className="proc-hero-overlay"></div>
         <div className="container proc-hero-content">
-          <h1 className="proc-hero-title">{procedure.name}</h1>
+          <motion.h1 className="proc-hero-title" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>{procedure.name}</motion.h1>
           <p className="proc-hero-subtitle">{procedure.subtitle}</p>
         </div>
       </div>

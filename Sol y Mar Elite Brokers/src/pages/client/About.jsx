@@ -1,11 +1,16 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import React from 'react';
 import { Award, ShieldCheck, Globe } from 'lucide-react';
 
 const About = () => {
   return (
     <div className="about-page">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
+      </div>
       <div className="container section text-center">
-        <h1 className="section-title">Our Heritage</h1>
+        <motion.h1 className="section-title" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Our Heritage</motion.h1>
         <p className="about-intro" style={{maxWidth: '800px', margin: '0 auto', fontSize: '1.25rem'}}>
           For 15 years, Sol y Mar Elite Brokers has been the trusted authority in luxury real estate across the Costa del Sol. 
           We believe in a bespoke approach, offering absolute discretion and unparalleled local expertise.

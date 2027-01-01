@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { useParams, Link } from 'react-router-dom';
 import { Calendar, Clock, ShieldCheck, ChevronRight } from 'lucide-react';
 import './TreatmentDetail.css';
@@ -32,6 +34,9 @@ const TreatmentDetail = () => {
 
   return (
     <div className="treatment-detail-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
+      </div>
       {/* Hero Section */}
       <div className="td-hero" style={{ backgroundImage: `url(${treatment.heroImage})` }}>
         <div className="td-hero-overlay"></div>
@@ -39,7 +44,7 @@ const TreatmentDetail = () => {
           <Link to="/treatments" className="td-back-link">
             <ChevronRight style={{ transform: 'rotate(180deg)' }} size={16} /> Back to Treatments
           </Link>
-          <h1>{treatment.name}</h1>
+          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>{treatment.name}</motion.h1>
           <p>{treatment.subtitle}</p>
         </div>
       </div>
@@ -47,7 +52,7 @@ const TreatmentDetail = () => {
       <div className="container td-layout">
         {/* Main Content Area */}
         <div className="td-main">
-          <section className="td-section">
+          <motion.section className="td-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <h2>The Treatment</h2>
             <p className="td-description">{treatment.description}</p>
             
@@ -67,10 +72,10 @@ const TreatmentDetail = () => {
                 </div>
               </div>
             </div>
-          </section>
+          </motion.section>
 
           {/* Full-Screen style Results Gallery Demo */}
-          <section className="td-section">
+          <motion.section className="td-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <h2>Clinical Results</h2>
             <div className="td-gallery">
               {treatment.gallery.map((img, idx) => (
@@ -79,10 +84,10 @@ const TreatmentDetail = () => {
                 </div>
               ))}
             </div>
-          </section>
+          </motion.section>
 
           {/* Recovery Timeline Table */}
-          <section className="td-section">
+          <motion.section className="td-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <h2>Recovery Timeline</h2>
             <div className="recovery-table-container">
               <table className="recovery-table">
@@ -104,7 +109,7 @@ const TreatmentDetail = () => {
                 </tbody>
               </table>
             </div>
-          </section>
+          </motion.section>
         </div>
 
         {/* Sticky Sidebar Widget */}

@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Filter, Search } from 'lucide-react';
+import {
+  BackgroundBeams,
+  KineticText,
+  SpotlightCard,
+  BorderBeamCard,
+} from '../../components/KineticPrimitives';
 import './Fleet.css';
 import { fleetData } from '../../data/fleet';
 
@@ -16,9 +23,17 @@ const Fleet = () => {
 
   return (
     <div className="fleet-page">
-      <div className="fleet-header">
-        <h1 className="neon-text">OUR ELITE FLEET</h1>
-        <p>Select your weapon of choice for the Dubai roads.</p>
+      <div className="fleet-header" style={{ position: 'relative', overflow: 'hidden', padding: '4rem 1.5rem 2.5rem' }}>
+        <BackgroundBeams color="#d4af37" secondaryColor="#e4e4e7" opacity={0.4} />
+        <motion.div
+          style={{ position: 'relative', zIndex: 2 }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h1 className="neon-text"><KineticText text="OUR ELITE FLEET" /></h1>
+          <p>Select your weapon of choice for the Dubai roads.</p>
+        </motion.div>
       </div>
 
       <div className="fleet-tabs">
@@ -73,22 +88,55 @@ const Fleet = () => {
 
         {/* Fleet Grid */}
         <main className="fleet-grid-main">
-          {fleetData.map((car) => (
-            <div key={car.id} className="car-card aerodynamic-card" style={car.bg ? { background: car.bg } : {}}>
-              <div 
-                className={`car-image ${car.imageClass}`} 
-                style={car.image ? { backgroundImage: `url('${car.image}')` } : {}}
-              ></div>
-              <div className="car-info">
-                <h3>{car.name}</h3>
-                <p className="car-specs">{car.specs}</p>
-                <div className="car-price">
-                  <span className="price-value">{car.priceStr}</span> <span className="price-period">/ day</span>
+          {fleetData.map((car, idx) => {
+            const cardInner = (
+              <motion.div
+                className="car-card aerodynamic-card"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.55, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                style={{ ...(car.bg ? { background: car.bg } : {}), height: '100%', border: 'none' }}
+              >
+                <div 
+                  className={`car-image ${car.imageClass}`} 
+                  style={car.image ? { backgroundImage: `url('${car.image}')` } : {}}
+                ></div>
+                <div className="car-info">
+                  <h3>{car.name}</h3>
+                  <p className="car-specs">{car.specs}</p>
+                  <div className="car-price">
+                    <span className="price-value">{car.priceStr}</span> <span className="price-period">/ day</span>
+                  </div>
+                  <Link to={`/fleet/${car.slug}`} className="btn-primary w-full text-center" style={{ display: 'block', marginTop: '15px' }}>Instant Booking</Link>
                 </div>
-                <Link to={`/fleet/${car.slug}`} className="btn-primary w-full text-center" style={{ display: 'block', marginTop: '15px' }}>Instant Booking</Link>
-              </div>
-            </div>
-          ))}
+              </motion.div>
+            );
+
+            if (idx === 0) {
+              return (
+                <BorderBeamCard key={car.id} beamColor="#d4af37" background="#0d0f17" borderRadius="14px">
+                  <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ height: '100%' }}>
+                    {cardInner}
+                  </SpotlightCard>
+                </BorderBeamCard>
+              );
+            }
+
+            return (
+              <SpotlightCard
+                key={car.id}
+                spotlightColor="rgba(212, 175, 55, 0.18)"
+                style={{
+                  borderRadius: '14px',
+                  border: '1px solid rgba(228, 228, 231, 0.12)',
+                  background: '#0d0f17',
+                }}
+              >
+                {cardInner}
+              </SpotlightCard>
+            );
+          })}
         </main>
       </div>
     </div>

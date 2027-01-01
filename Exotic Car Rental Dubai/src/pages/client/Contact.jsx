@@ -1,41 +1,68 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Send, MapPin, Phone, Mail, Clock } from 'lucide-react';
+import {
+  BackgroundBeams,
+  KineticText,
+  SpotlightCard,
+  BorderBeamCard,
+} from '../../components/KineticPrimitives';
 import './Contact.css';
 
 const Contact = () => {
   return (
     <div className="contact-page">
-      <div className="contact-hero">
-        <h1 className="neon-text">VIP CONCIERGE</h1>
-        <p>Our dedicated team is ready to orchestrate your perfect driving experience.</p>
+      <div className="contact-hero" style={{ position: 'relative', overflow: 'hidden' }}>
+        <BackgroundBeams color="#d4af37" secondaryColor="#e4e4e7" opacity={0.42} />
+        <motion.div
+          style={{ position: 'relative', zIndex: 2 }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h1 className="neon-text"><KineticText text="VIP CONCIERGE" /></h1>
+          <p>Our dedicated team is ready to orchestrate your perfect driving experience.</p>
+        </motion.div>
       </div>
 
       <div className="contact-layout">
-        <div className="contact-info-section">
+        <motion.div
+          className="contact-info-section"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
           <h2>Get In Touch</h2>
           <p className="text-muted mb-8">Whether you have a specific vehicle in mind or require itinerary planning, our concierges are available 24/7.</p>
           
           <div className="info-cards">
-            <div className="info-card aerodynamic-card">
-              <Phone className="neon-text mb-4" size={32} />
-              <h3>Direct Line</h3>
-              <p>+971 50 123 4567</p>
-              <button className="btn-whatsapp mt-4 w-full">Chat on WhatsApp</button>
-            </div>
+            <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ borderRadius: '14px', border: '1px solid rgba(228, 228, 231, 0.12)', background: '#0d0f17' }}>
+              <div className="info-card aerodynamic-card" style={{ border: 'none', height: '100%' }}>
+                <Phone className="neon-text mb-4" size={32} />
+                <h3>Direct Line</h3>
+                <p>+971 50 123 4567</p>
+                <button className="btn-whatsapp mt-4 w-full">Chat on WhatsApp</button>
+              </div>
+            </SpotlightCard>
             
-            <div className="info-card aerodynamic-card">
-              <Mail className="neon-text mb-4" size={32} />
-              <h3>Concierge Desk</h3>
-              <p>vip@desertapex.ae</p>
-              <p className="text-sm text-muted mt-2">Response time: &lt; 15 minutes</p>
-            </div>
+            <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ borderRadius: '14px', border: '1px solid rgba(228, 228, 231, 0.12)', background: '#0d0f17' }}>
+              <div className="info-card aerodynamic-card" style={{ border: 'none', height: '100%' }}>
+                <Mail className="neon-text mb-4" size={32} />
+                <h3>Concierge Desk</h3>
+                <p>vip@desertapex.ae</p>
+                <p className="text-sm text-muted mt-2">Response time: &lt; 15 minutes</p>
+              </div>
+            </SpotlightCard>
 
-            <div className="info-card aerodynamic-card">
-              <Clock className="neon-text mb-4" size={32} />
-              <h3>Operating Hours</h3>
-              <p>Open 24/7</p>
-              <p className="text-sm text-muted mt-2">For VIP Clients</p>
-            </div>
+            <SpotlightCard spotlightColor="rgba(212, 175, 55, 0.18)" style={{ borderRadius: '14px', border: '1px solid rgba(228, 228, 231, 0.12)', background: '#0d0f17' }}>
+              <div className="info-card aerodynamic-card" style={{ border: 'none', height: '100%' }}>
+                <Clock className="neon-text mb-4" size={32} />
+                <h3>Operating Hours</h3>
+                <p>Open 24/7</p>
+                <p className="text-sm text-muted mt-2">For VIP Clients</p>
+              </div>
+            </SpotlightCard>
           </div>
 
           <div className="location-section mt-12">
@@ -53,10 +80,17 @@ const Contact = () => {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="contact-form-section">
-          <div className="glass-panel form-container">
+        <motion.div
+          className="contact-form-section"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <BorderBeamCard beamColor="#d4af37" background="#0d0f17" borderRadius="16px">
+            <div className="glass-panel form-container" style={{ border: 'none' }}>
             <h2>Fast-Track Reservation</h2>
             <p className="text-muted mb-6">Skip the queue. Submit your requirements and a dedicated agent will contact you within 15 minutes.</p>
             
@@ -103,8 +137,9 @@ const Contact = () => {
                 <Send size={18} /> Send Request
               </button>
             </form>
-          </div>
-        </div>
+            </div>
+          </BorderBeamCard>
+        </motion.div>
       </div>
     </div>
   );

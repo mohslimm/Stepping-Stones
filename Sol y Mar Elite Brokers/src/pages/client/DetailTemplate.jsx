@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import React from 'react';
 import { Camera, Map, FileText, PhoneCall, Mail } from 'lucide-react';
 import { useParams } from 'react-router-dom';
@@ -7,6 +9,9 @@ const DetailTemplate = () => {
 
   return (
     <div className="property-detail-page">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
+      </div>
       <div className="detail-hero">
         <img 
           src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80" 
@@ -22,7 +27,7 @@ const DetailTemplate = () => {
 
       <div className="container section detail-grid">
         <div className="detail-main">
-          <h1 className="detail-title">Villa Aloha, Nueva Andalucía</h1>
+          <motion.h1 className="detail-title" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Villa Aloha, Nueva Andalucía</motion.h1>
           <p className="detail-price">€4,500,000</p>
           
           <div className="detail-specs-bar">

@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Bed, Bath, Expand, SlidersHorizontal } from 'lucide-react';
@@ -22,10 +24,13 @@ const Discovery = () => {
 
   return (
     <div className="bg-warm-white pb-24 fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d4af37" secondaryColor="#0b2420" opacity={0.32} />
+      </div>
       {/* Header */}
       <div className="bg-dark-slate text-warm-white py-16 text-center">
         <div className="container">
-          <h1 className="text-4xl md:text-5xl font-header mb-4 text-white">Curated Collections</h1>
+          <motion.h1 className="text-4xl md:text-5xl font-header mb-4 text-white" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Curated Collections</motion.h1>
           <p className="font-body opacity-80 max-w-2xl mx-auto">Explore our exclusive portfolio of luxury real estate across Marbella's most prestigious postcodes.</p>
         </div>
       </div>

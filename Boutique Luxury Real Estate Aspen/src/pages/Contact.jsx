@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import './Contact.css';
@@ -15,9 +17,12 @@ const Contact = () => {
 
   return (
     <div className="contact-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c26d3a" secondaryColor="#f5efe6" opacity={0.32} />
+      </div>
       <div className="contact-header">
         <div className="container">
-          <h1>Connect With Altitude</h1>
+          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Connect With Altitude</motion.h1>
           <p>Confidential inquiries for discerning buyers and sellers.</p>
         </div>
       </div>

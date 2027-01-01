@@ -1,12 +1,17 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { MapPin, Phone, Mail, ShieldCheck } from 'lucide-react';
 import './Contact.css';
 
 const Contact = () => {
   return (
     <div className="contact-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
+      </div>
       <div className="contact-header">
         <div className="container">
-          <h1>Request Consultation</h1>
+          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Request Consultation</motion.h1>
           <p>Begin your journey with our expert providers.</p>
         </div>
       </div>

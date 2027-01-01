@@ -15,14 +15,14 @@ export const ApexWingEmblem = ({ size = 38 }) => (
     {/* Carbon Obsidian & Titanium aerodynamic shield */}
     <path
       d="M22 3L39 9.5L35.5 27.5L22 41L8.5 27.5L5 9.5L22 3Z"
-      fill="#09090b"
+      fill="#07080d"
       stroke="#e4e4e7"
       strokeWidth="1.5"
     />
-    {/* Crimson racing wing / chevron */}
+    {/* Champagne Gold racing wing / chevron */}
     <path
       d="M11.5 16L22 11.5L32.5 16L22 25.5L11.5 16Z"
-      fill="#dc2626"
+      fill="#d4af37"
     />
     {/* Brushed Titanium twin aero blades */}
     <path
@@ -34,7 +34,7 @@ export const ApexWingEmblem = ({ size = 38 }) => (
     />
     <path
       d="M16.5 29L22 34L27.5 29"
-      stroke="#dc2626"
+      stroke="#d4af37"
       strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -50,9 +50,9 @@ const Navbar = () => {
   return (
     <header className="navbar glass-panel">
       <div className="navbar-container">
-        <Link to="/" className="navbar-logo" style={{ color: '#e4e4e7' }}>
+        <Link to="/" className="navbar-logo" style={{ color: '#e4e4e7', whiteSpace: 'nowrap' }}>
           <ApexWingEmblem size={38} />
-          <span>
+          <span style={{ whiteSpace: 'nowrap' }}>
             DESERT <span className="neon-text">APEX</span>
           </span>
         </Link>
@@ -73,7 +73,7 @@ const Navbar = () => {
         </nav>
 
         <div className="navbar-actions">
-          <Link to="/admin" className="btn-outline admin-login-btn">
+          <Link to="/admin" className="btn-outline admin-login-btn" style={{ whiteSpace: 'nowrap' }}>
             <LogIn size={18} /> Agent Login
           </Link>
         </div>

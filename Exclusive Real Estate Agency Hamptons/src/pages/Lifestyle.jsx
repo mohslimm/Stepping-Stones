@@ -1,3 +1,4 @@
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import React from 'react';
 import { Button } from '../components/Button';
 import { motion } from 'framer-motion';
@@ -15,6 +16,9 @@ const fadeUp = {
 export const Lifestyle = () => {
   return (
     <div className="pt-32 bg-background pb-32">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#2c7a7b" secondaryColor="#c5a059" opacity={0.28} />
+      </div>
       
       {/* Editorial Header */}
       <motion.div 

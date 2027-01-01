@@ -1,24 +1,49 @@
+import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import {
+  BackgroundBeams,
+  KineticText,
+  SpotlightCard,
+  BorderBeamCard,
+} from '../../components/KineticPrimitives';
 
 export default function Contact() {
   return (
     <div className="bg-background text-foreground min-h-screen">
       
       {/* Header */}
-      <div className="pt-24 pb-16 px-4 max-w-7xl mx-auto text-center border-b border-foreground/10">
-        <h1 className="text-4xl md:text-5xl font-serif mb-6">
-          Schedule your <span className="italic text-primary">Consultation</span>
-        </h1>
-        <p className="max-w-2xl mx-auto text-foreground/70 font-light leading-relaxed">
-          Our patient coordination team is available to assist with your bespoke treatment plan. Please use the form below to request an appointment.
-        </p>
+      <div className="relative overflow-hidden pt-24 pb-16 px-4 border-b border-foreground/10">
+        <BackgroundBeams color="#b45309" secondaryColor="#1e3a2f" opacity={0.35} />
+        <motion.div
+          className="max-w-7xl mx-auto text-center relative z-10"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h1 className="text-4xl md:text-5xl font-serif mb-6">
+            <KineticText text="Schedule your" />{' '}
+            <span className="italic text-primary">
+              <KineticText text="Consultation" delay={0.18} />
+            </span>
+          </h1>
+          <p className="max-w-2xl mx-auto text-foreground/70 font-light leading-relaxed">
+            Our patient coordination team is available to assist with your bespoke treatment plan. Please use the form below to request an appointment.
+          </p>
+        </motion.div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex flex-col lg:flex-row gap-16">
         
         {/* Contact Form */}
-        <div className="lg:w-7/12">
-          <h2 className="text-2xl font-serif mb-8 tracking-wide">Patient Details</h2>
+        <motion.div
+          className="lg:w-7/12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <SpotlightCard spotlightColor="rgba(180, 83, 9, 0.1)" className="p-8 sm:p-10 bg-foreground/[0.03] border border-foreground/10">
+            <h2 className="text-2xl font-serif mb-8 tracking-wide">Patient Details</h2>
           <form className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="relative">
@@ -120,41 +145,49 @@ export default function Contact() {
               Submit Request
             </button>
           </form>
-        </div>
+          </SpotlightCard>
+        </motion.div>
 
         {/* Info & Map Sidebar */}
-        <div className="lg:w-5/12 space-y-12">
-          
-          <div className="bg-foreground/5 p-10 border-l-4 border-primary">
-            <h3 className="font-serif text-2xl mb-8">Clinic Details</h3>
-            
-            <ul className="space-y-6">
-              <li className="flex items-start">
-                <MapPin className="w-5 h-5 text-primary mr-4 mt-1 flex-shrink-0" />
-                <span className="font-light text-foreground/80 leading-relaxed">
-                  112 Harley Street<br />
-                  Marylebone, London<br />
-                  W1G 7JQ
-                </span>
-              </li>
-              <li className="flex items-center">
-                 <Phone className="w-5 h-5 text-primary mr-4 flex-shrink-0" />
-                 <span className="font-light text-foreground/80">+44 (0) 20 7123 4567</span>
-              </li>
-              <li className="flex items-center">
-                 <Mail className="w-5 h-5 text-primary mr-4 flex-shrink-0" />
-                 <span className="font-light text-foreground/80">bookings@harleyskinbespoke.com</span>
-              </li>
-              <li className="flex items-start">
-                 <Clock className="w-5 h-5 text-primary mr-4 flex-shrink-0 mt-1" />
-                 <div className="font-light text-foreground/80">
-                   <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
-                   <p className="mt-1">Sat: 10:00 AM - 4:00 PM</p>
-                   <p className="mt-1">Sun: Closed</p>
-                 </div>
-              </li>
-            </ul>
-          </div>
+        <motion.div
+          className="lg:w-5/12 space-y-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <BorderBeamCard beamColor="#b45309" background="#1e3a2f" borderRadius="2px" className="shadow-xl">
+            <div className="p-10 border-l-4 border-primary text-background">
+              <h3 className="font-serif text-2xl mb-8">Clinic Details</h3>
+              
+              <ul className="space-y-6">
+                <li className="flex items-start">
+                  <MapPin className="w-5 h-5 text-primary mr-4 mt-1 flex-shrink-0" />
+                  <span className="font-light text-background/85 leading-relaxed">
+                    112 Harley Street<br />
+                    Marylebone, London<br />
+                    W1G 7JQ
+                  </span>
+                </li>
+                <li className="flex items-center">
+                   <Phone className="w-5 h-5 text-primary mr-4 flex-shrink-0" />
+                   <span className="font-light text-background/85">+44 (0) 20 7123 4567</span>
+                </li>
+                <li className="flex items-center">
+                   <Mail className="w-5 h-5 text-primary mr-4 flex-shrink-0" />
+                   <span className="font-light text-background/85">bookings@harleyskinbespoke.com</span>
+                </li>
+                <li className="flex items-start">
+                   <Clock className="w-5 h-5 text-primary mr-4 flex-shrink-0 mt-1" />
+                   <div className="font-light text-background/85">
+                     <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                     <p className="mt-1">Sat: 10:00 AM - 4:00 PM</p>
+                     <p className="mt-1">Sun: Closed</p>
+                   </div>
+                </li>
+              </ul>
+            </div>
+          </BorderBeamCard>
 
           <div className="h-64 relative border border-foreground/20 overflow-hidden filter grayscale contrast-125 opacity-90 hover:opacity-100 hover:grayscale-0 transition-all duration-700">
             <iframe 
@@ -167,7 +200,7 @@ export default function Contact() {
             <div className="absolute inset-0 pointer-events-none bg-background/20 mix-blend-overlay" />
           </div>
 
-        </div>
+        </motion.div>
 
       </div>
     </div>

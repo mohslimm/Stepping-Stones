@@ -1,8 +1,12 @@
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import { motion } from 'framer-motion';
 
 const About = () => {
   return (
     <div className="bg-linen min-h-screen pt-32 pb-20">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#a47e53" secondaryColor="#f6f1ea" opacity={0.28} />
+      </div>
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-32">
           <motion.div
@@ -35,7 +39,7 @@ const About = () => {
             className="max-w-xl"
           >
             <p className="text-sand uppercase tracking-[0.4em] text-xs font-bold mb-6">Principal Designer</p>
-            <h1 className="text-5xl md:text-6xl font-serif text-deep-grey mb-8">Lula Henderson</h1>
+            <motion.h1 className="text-5xl md:text-6xl font-serif text-deep-grey mb-8" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Lula Henderson</motion.h1>
             <p className="text-deep-grey/70 text-lg font-light leading-relaxed mb-8">
               With over 15 years of experience in the luxury interior design space, Lula Henderson founded Salt & Light Interiors to bring a more soulful, textural approach to Hamptons architecture.
             </p>

@@ -25,6 +25,7 @@
     align-items: center;
     gap: 10px;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .logo-icon {
@@ -74,6 +75,7 @@
     gap: 8px;
     padding: 8px 16px;
     font-size: 0.9rem;
+    white-space: nowrap;
 }
 
 @media (max-width: 768px) {

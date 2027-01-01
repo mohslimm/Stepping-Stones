@@ -1,3 +1,4 @@
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -52,6 +53,9 @@ const Portfolio = () => {
 
   return (
     <div className="bg-linen min-h-screen pt-32 pb-20">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#a47e53" secondaryColor="#f6f1ea" opacity={0.28} />
+      </div>
       <div className="container mx-auto px-6">
         <header className="mb-20 text-center">
           <motion.p 

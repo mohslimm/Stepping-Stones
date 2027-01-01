@@ -1,6 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { MapPin, Users, Maximize, BedDouble, Bath, Wifi, Coffee, Anchor, Info, Calendar } from 'lucide-react';
+import {
+  BackgroundBeams,
+  SpotlightCard,
+  BorderBeamCard,
+  NumberTicker,
+  KineticText,
+} from '../components/KineticPrimitives';
 import './PropertyDetail.css';
 
 const PROPERTY = {
@@ -67,82 +75,116 @@ const PropertyDetail = () => {
       <div className="container property-content-grid">
         {/* Left Column: Details */}
         <div className="property-main-details">
-          <div className="property-header">
-            <span className="property-type-tag">{PROPERTY.type}</span>
-            <h1 className="property-name">{PROPERTY.name}</h1>
-            <div className="property-location">
-              <MapPin size={18} /> {PROPERTY.location}
+          <div className="property-header" style={{ position: 'relative', overflow: 'hidden', borderRadius: '12px', padding: '1.75rem', background: 'var(--color-card-bg)' }}>
+            <BackgroundBeams color="#0284c7" secondaryColor="#c9a96e" opacity={0.32} />
+            <div style={{ position: 'relative', zIndex: 2 }}>
+              <span className="property-type-tag">{PROPERTY.type}</span>
+              <h1 className="property-name">
+                <KineticText text={PROPERTY.name} />
+              </h1>
+              <div className="property-location">
+                <MapPin size={18} /> {PROPERTY.location}
+              </div>
             </div>
           </div>
 
-          <div className="property-stats">
+          <motion.div
+            className="property-stats"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          >
             <div className="stat-item">
               <Users size={24} className="stat-icon" />
               <div>
-                <span className="stat-value">{PROPERTY.guests}</span>
+                <span className="stat-value"><NumberTicker value={PROPERTY.guests} /></span>
                 <span className="stat-label">Guests</span>
               </div>
             </div>
             <div className="stat-item">
               <BedDouble size={24} className="stat-icon" />
               <div>
-                <span className="stat-value">{PROPERTY.bedrooms}</span>
+                <span className="stat-value"><NumberTicker value={PROPERTY.bedrooms} /></span>
                 <span className="stat-label">Bedrooms</span>
               </div>
             </div>
             <div className="stat-item">
               <Bath size={24} className="stat-icon" />
               <div>
-                <span className="stat-value">{PROPERTY.bathrooms}</span>
+                <span className="stat-value"><NumberTicker value={PROPERTY.bathrooms} /></span>
                 <span className="stat-label">Bathrooms</span>
               </div>
             </div>
             <div className="stat-item">
               <Maximize size={24} className="stat-icon" />
               <div>
-                <span className="stat-value">{PROPERTY.area}</span>
+                <span className="stat-value"><NumberTicker value={1200} suffix=" m²" /></span>
                 <span className="stat-label">Area</span>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="property-section">
+          <motion.div
+            className="property-section"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          >
             <h2 className="section-heading">About The Property</h2>
             <div className="property-description">
               {PROPERTY.description.split('\n\n').map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="property-section">
+          <motion.div
+            className="property-section"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          >
             <h2 className="section-heading">Amenities</h2>
             <div className="amenities-grid">
               {PROPERTY.amenities.map((amenity, idx) => (
-                <div key={idx} className="amenity-item">
-                  <span className="amenity-icon">{amenity.icon}</span>
-                  <span>{amenity.label}</span>
-                </div>
+                <SpotlightCard key={idx} spotlightColor="rgba(2, 132, 199, 0.14)" style={{ borderRadius: '8px' }}>
+                  <div className="amenity-item">
+                    <span className="amenity-icon">{amenity.icon}</span>
+                    <span>{amenity.label}</span>
+                  </div>
+                </SpotlightCard>
               ))}
             </div>
-          </div>
+          </motion.div>
 
-          <div className="property-section">
+          <motion.div
+            className="property-section"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          >
             <h2 className="section-heading">Floorplans</h2>
-            <div className="floorplan-placeholder">
-              <div className="floorplan-content">
-                <Info size={32} />
-                <h3>Detailed Floorplans Available Upon Request</h3>
-                <p>For security and privacy, complete architectural blueprints are shared only with screened clients.</p>
-                <button className="btn btn-outline" style={{ marginTop: '1rem' }}>Request Plans</button>
+            <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.14)" style={{ borderRadius: '10px' }}>
+              <div className="floorplan-placeholder">
+                <div className="floorplan-content">
+                  <Info size={32} />
+                  <h3>Detailed Floorplans Available Upon Request</h3>
+                  <p>For security and privacy, complete architectural blueprints are shared only with screened clients.</p>
+                  <button className="btn btn-outline" style={{ marginTop: '1rem' }}>Request Plans</button>
+                </div>
               </div>
-            </div>
-          </div>
+            </SpotlightCard>
+          </motion.div>
         </div>
 
         {/* Right Column: Sticky Widget */}
         <div className="property-sidebar">
-          <div className="sticky-widget">
+          <BorderBeamCard beamColor="#0284c7" background="var(--color-bg)" borderRadius="12px" className="sticky-widget-beam">
+            <div className="sticky-widget" style={{ border: 'none' }}>
             <div className="widget-header">
               <div className="widget-price">
                 <span className="price-amount">{PROPERTY.price}</span>
@@ -195,6 +237,7 @@ const PropertyDetail = () => {
               </p>
             </div>
           </div>
+          </BorderBeamCard>
         </div>
       </div>
     </div>

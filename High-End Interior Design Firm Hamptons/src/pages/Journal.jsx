@@ -1,3 +1,4 @@
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
@@ -23,10 +24,13 @@ const Journal = () => {
 
   return (
     <div className="bg-linen min-h-screen pt-32 pb-20">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#a47e53" secondaryColor="#f6f1ea" opacity={0.28} />
+      </div>
       <div className="container mx-auto px-6">
         <header className="mb-20 max-w-2xl">
           <p className="text-sand uppercase tracking-[0.4em] text-xs font-bold mb-6">Editorial</p>
-          <h1 className="text-5xl md:text-6xl font-serif text-deep-grey mb-8">Design Journal</h1>
+          <motion.h1 className="text-5xl md:text-6xl font-serif text-deep-grey mb-8" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Design Journal</motion.h1>
           <p className="text-deep-grey/60 text-lg font-light leading-relaxed">
             Exploring the intersection of art, architecture, and the effortless lifestyle of the Hamptons.
           </p>

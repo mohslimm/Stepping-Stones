@@ -2,6 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Filter, SlidersHorizontal } from 'lucide-react';
+import {
+  BackgroundBeams,
+  SpotlightCard,
+  BorderBeamCard,
+  KineticText,
+} from '../components/KineticPrimitives';
 import './Discovery.css';
 
 const gridVariants = {
@@ -108,9 +114,12 @@ const Discovery = () => {
 
   return (
     <div className="discovery-page">
-      <div className="discovery-header">
-        <div className="container">
-          <h1 className="discovery-title">Property Portfolio</h1>
+      <div className="discovery-header" style={{ position: 'relative', overflow: 'hidden' }}>
+        <BackgroundBeams color="#0284c7" secondaryColor="#c9a96e" opacity={0.35} />
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <h1 className="discovery-title">
+            <KineticText text="Property Portfolio" />
+          </h1>
           <p className="discovery-subtitle">Explore our exclusive collection of Mediterranean escapes.</p>
         </div>
       </div>
@@ -225,31 +234,61 @@ const Discovery = () => {
             animate="visible"
           >
             {filteredProperties.length > 0 ? (
-              filteredProperties.map(property => (
+              filteredProperties.map((property, idx) => (
                 <motion.div
                   key={property.id}
                   variants={cardVariants}
-                  whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.15 }}
                 >
-                  <Link to={`/property/${property.id}`} className="property-card">
-                    <div className="property-image-wrapper">
-                      <img src={property.image} alt={property.name} className="property-image" />
-                      <div className="property-badge">{property.type}</div>
-                    </div>
-                    <div className="property-content">
-                      <h3 className="property-title">{property.name}</h3>
-                      <div className="property-details">
-                        <span>{property.guests} Guests</span>
-                        <span className="dot-separator">•</span>
-                        <span className="property-price">{property.price}</span>
-                      </div>
-                      <div className="property-features">
-                        {property.features.map((feature, idx) => (
-                          <span key={idx} className="feature-tag">{feature}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </Link>
+                  {idx === 0 ? (
+                    <BorderBeamCard beamColor="#0284c7" background="var(--color-card-bg)" borderRadius="12px">
+                      <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.16)" style={{ borderRadius: '11px' }}>
+                        <Link to={`/property/${property.id}`} className="property-card" style={{ border: 'none' }}>
+                          <div className="property-image-wrapper">
+                            <img src={property.image} alt={property.name} className="property-image" />
+                            <div className="property-badge">{property.type}</div>
+                          </div>
+                          <div className="property-content">
+                            <h3 className="property-title">{property.name}</h3>
+                            <div className="property-details">
+                              <span>{property.guests} Guests</span>
+                              <span className="dot-separator">•</span>
+                              <span className="property-price">{property.price}</span>
+                            </div>
+                            <div className="property-features">
+                              {property.features.map((feature, fIdx) => (
+                                <span key={fIdx} className="feature-tag">{feature}</span>
+                              ))}
+                            </div>
+                          </div>
+                        </Link>
+                      </SpotlightCard>
+                    </BorderBeamCard>
+                  ) : (
+                    <SpotlightCard spotlightColor="rgba(2, 132, 199, 0.16)" style={{ borderRadius: '12px' }}>
+                      <Link to={`/property/${property.id}`} className="property-card">
+                        <div className="property-image-wrapper">
+                          <img src={property.image} alt={property.name} className="property-image" />
+                          <div className="property-badge">{property.type}</div>
+                        </div>
+                        <div className="property-content">
+                          <h3 className="property-title">{property.name}</h3>
+                          <div className="property-details">
+                            <span>{property.guests} Guests</span>
+                            <span className="dot-separator">•</span>
+                            <span className="property-price">{property.price}</span>
+                          </div>
+                          <div className="property-features">
+                            {property.features.map((feature, fIdx) => (
+                              <span key={fIdx} className="feature-tag">{feature}</span>
+                            ))}
+                          </div>
+                        </div>
+                      </Link>
+                    </SpotlightCard>
+                  )}
                 </motion.div>
               ))
             ) : (

@@ -4,18 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        "warm-white": "#faf5ee",
-        "warm-white-dark": "#efe7db",
-        terracotta: "#9a4829",
-        "terracotta-dark": "#7d381e",
-        "sunlit-gold": "#d49b57",
-        "sunlit-gold-dark": "#b57e3c",
-        "dark-slate": "#2f3e2e",
-        "dark-slate-light": "#4a5b48",
+        "warm-white": "#faf9f6",
+        "warm-white-dark": "#f1efe9",
+        terracotta: "#9c7818",
+        "terracotta-dark": "#7d5f10",
+        "sunlit-gold": "#d4af37",
+        "sunlit-gold-dark": "#b59024",
+        "dark-slate": "#0b2420",
+        "dark-slate-light": "#173a34",
       },
       fontFamily: {
-        header: ["Fraunces", "Georgia", "serif"],
-        body: ["Plus Jakarta Sans", "sans-serif"],
+        header: ["Bodoni Moda", "Georgia", "serif"],
+        body: ["Outfit", "sans-serif"],
       },
     },
   },

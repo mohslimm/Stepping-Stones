@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import React from 'react';
 import { Map, GlassWater, Sparkles, Navigation } from 'lucide-react';
 import './Lifestyle.css';
@@ -5,13 +7,16 @@ import './Lifestyle.css';
 const Lifestyle = () => {
   return (
     <div className="lifestyle-page">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d4af37" secondaryColor="#e4e4e7" opacity={0.4} />
+      </div>
       <div className="lifestyle-hero">
-        <h1 className="neon-text">THE VIP LIFESTYLE</h1>
+        <motion.h1 className="neon-text" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>THE VIP LIFESTYLE</motion.h1>
         <p>Your guide to the ultimate Dubai experience, curated by Desert Apex.</p>
       </div>
 
       <div className="lifestyle-content">
-        <section className="guide-section">
+        <motion.section className="guide-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header">
             <Map className="section-icon neon-text" size={30} />
             <h2>Ultimate UAE Driving Routes</h2>
@@ -34,9 +39,9 @@ const Lifestyle = () => {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section className="guide-section mt-12">
+        <motion.section className="guide-section mt-12" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header">
             <GlassWater className="section-icon neon-text" size={30} />
             <h2>Dubai Nightlife VIP Guide</h2>
@@ -59,7 +64,7 @@ const Lifestyle = () => {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

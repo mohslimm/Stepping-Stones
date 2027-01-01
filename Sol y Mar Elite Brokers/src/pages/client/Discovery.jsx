@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import React, { useState } from 'react';
 import { Filter, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -9,9 +11,12 @@ const Discovery = () => {
 
   return (
     <div className="discovery-page">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#d97706" secondaryColor="#38bdf8" opacity={0.32} />
+      </div>
       <div className="page-header">
         <div className="container">
-          <h1 className="page-title">Property Portfolio</h1>
+          <motion.h1 className="page-title" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Property Portfolio</motion.h1>
           <p className="page-subtitle">Exclusive listings curated for luxury living.</p>
         </div>
       </div>

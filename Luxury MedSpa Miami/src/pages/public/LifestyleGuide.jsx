@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import './LifestyleGuide.css';
@@ -5,9 +7,12 @@ import './LifestyleGuide.css';
 const LifestyleGuide = () => {
   return (
     <div className="lifestyle-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c08476" secondaryColor="#0f4c5c" opacity={0.32} />
+      </div>
       <div className="lifestyle-header">
         <div className="container">
-          <h1>The Aura Journal</h1>
+          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>The Aura Journal</motion.h1>
           <p>Elevated insights on aesthetic medicine, wellness, and post-care.</p>
         </div>
       </div>
@@ -70,7 +75,7 @@ const LifestyleGuide = () => {
         </div>
         
         {/* Newsletter Signup (Dummy) */}
-        <section className="newsletter-section">
+        <motion.section className="newsletter-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="newsletter-content">
             <h2>Join the Inner Circle</h2>
             <p>Subscribe for exclusive access to VIP events, treatment launches, and expert insights.</p>
@@ -79,7 +84,7 @@ const LifestyleGuide = () => {
               <button type="submit" className="btn-primary">Subscribe</button>
             </form>
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

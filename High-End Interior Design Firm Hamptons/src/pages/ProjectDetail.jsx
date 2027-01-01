@@ -1,3 +1,4 @@
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Share2, Star, ChevronRight, ArrowLeft } from 'lucide-react';
@@ -30,8 +31,11 @@ const ProjectDetail = () => {
 
   return (
     <div className="bg-linen min-h-screen pb-32">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#a47e53" secondaryColor="#f6f1ea" opacity={0.28} />
+      </div>
       {/* Hero Header */}
-      <section className="relative h-[70vh] overflow-hidden">
+      <motion.section className="relative h-[70vh] overflow-hidden" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
         <img src={project.heroImage} alt={project.title} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/20"></div>
         <div className="absolute bottom-20 left-0 w-full">
@@ -50,10 +54,10 @@ const ProjectDetail = () => {
             <p className="text-white/80 uppercase tracking-[0.3em] text-sm font-medium">{project.location}</p>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Narrative Section */}
-      <section className="section-padding">
+      <motion.section className="section-padding" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-20">
             <div className="lg:col-span-2">
@@ -131,7 +135,7 @@ const ProjectDetail = () => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Sticky Bottom Inquire Widget (for mobile) */}
       <div className="md:hidden fixed bottom-6 left-6 right-6 z-50">

@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../../components/KineticPrimitives';
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from 'lucide-react';
 
@@ -12,13 +14,16 @@ const Discovery = () => {
 
   return (
     <div style={{ paddingTop: '6rem', paddingBottom: '6rem' }}>
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#10b981" secondaryColor="#d4af37" opacity={0.35} />
+      </div>
       <div className="container">
         
         <div style={{ marginBottom: '6rem', maxWidth: '800px' }} className="animate-fade-in">
           <span style={{ color: 'var(--accent-bronze)', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Expertise</span>
-          <h1 style={{ fontSize: '3.5rem', marginTop: '1rem', fontWeight: 500 }}>
+          <motion.h1 style={{ fontSize: '3.5rem', marginTop: '1rem', fontWeight: 500 }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
             Precision across <br/>every asset class.
-          </h1>
+          </motion.h1>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }} className="discovery-grid animate-fade-in delay-200">

@@ -1,3 +1,4 @@
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -36,9 +37,12 @@ const Discovery = () => {
 
   return (
     <div className="discovery-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c26d3a" secondaryColor="#f5efe6" opacity={0.32} />
+      </div>
       <div className="discovery-header">
         <div className="container">
-          <h1>Property Portfolio</h1>
+          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Property Portfolio</motion.h1>
           <p>Curated luxury real estate across the Roaring Fork Valley.</p>
         </div>
       </div>

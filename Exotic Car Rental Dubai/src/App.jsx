@@ -25,7 +25,7 @@ const ClientLayout = ({ children }) => {
   const location = useLocation();
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <ScrollProgressBar color="#dc2626" />
+      <ScrollProgressBar color="#d4af37" />
       <Navbar />
       <main style={{ flex: 1 }}>
         <motion.div

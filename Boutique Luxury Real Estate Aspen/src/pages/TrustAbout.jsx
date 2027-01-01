@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { BackgroundBeams } from '../components/KineticPrimitives';
 import React from 'react';
 import { Award, Shield, Target, Users } from 'lucide-react';
 import './TrustAbout.css';
@@ -5,17 +7,20 @@ import './TrustAbout.css';
 const TrustAbout = () => {
   return (
     <div className="about-page animate-fade-in">
+      <div aria-hidden="true" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 }}>
+        <BackgroundBeams color="#c26d3a" secondaryColor="#f5efe6" opacity={0.32} />
+      </div>
       {/* Hero */}
       <div className="about-hero">
         <div className="container hero-content">
-          <h1>Above the Timberline</h1>
+          <motion.h1 initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>Above the Timberline</motion.h1>
           <p>Aspen's premier boutique luxury real estate brokerage.</p>
         </div>
       </div>
 
       <div className="container">
         {/* Stats Section */}
-        <section className="stats-section">
+        <motion.section className="stats-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="stats-grid">
             <div className="stat-card">
               <div className="stat-number">$1.2B+</div>
@@ -34,10 +39,10 @@ const TrustAbout = () => {
               <div className="stat-label">In Off-Market Transactions</div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Narrative Section */}
-        <section className="narrative-section">
+        <motion.section className="narrative-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="narrative-grid">
             <div className="narrative-content">
               <h2>A Legacy of Discretion & Excellence</h2>
@@ -65,10 +70,10 @@ const TrustAbout = () => {
               <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Office Meeting" />
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Team Section */}
-        <section className="team-section">
+        <motion.section className="team-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
           <div className="section-header-about">
             <h2>Our Leadership</h2>
             <p>Guided by industry veterans with deep roots in the community.</p>
@@ -114,7 +119,7 @@ const TrustAbout = () => {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
       </div>
     </div>
   );

@@ -34,7 +34,7 @@ const PageTransition = ({ children }) => (
 
 const ClientLayout = ({ children }) => (
   <div className="min-h-screen flex flex-col bg-warm-white text-dark-slate">
-    <ScrollProgressBar color="#9a4829" />
+    <ScrollProgressBar color="#d4af37" />
     <Navbar />
     <main className="flex-grow relative">
       <PageTransition>{children}</PageTransition>
