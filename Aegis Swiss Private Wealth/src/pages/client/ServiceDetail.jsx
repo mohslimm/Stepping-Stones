@@ -1,4 +1,4 @@
-import { BarChart3, TrendingUp, Shield, Activity, Anchor } from 'lucide-react';
+﻿import { BarChart3, TrendingUp, Shield, Activity, Anchor } from 'lucide-react';
 
 const ServiceDetail = () => {
   return (
@@ -77,11 +77,11 @@ const ServiceDetail = () => {
              <div className="glass-panel" style={{ height: '300px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', padding: '2rem', gap: '1rem' }}>
                 {[30, 45, 25, 60, 40, 75, 55, 90, 65, 80].map((h, i) => (
                   <div key={i} style={{ 
-                     width: '100%', height: \`\${h}%\`, 
+                     width: '100%', height: `${h}%`, 
                      background: i % 3 === 0 ? 'var(--accent-emerald)' : 'var(--border-metal)',
                      boxShadow: i % 3 === 0 ? '0 0 10px rgba(0,192,127,0.5)' : 'none',
                      animation: 'slideUp 1s ease forwards',
-                     animationDelay: \`\${i * 0.1}s\`, opacity: 0,
+                     animationDelay: `${i * 0.1}s`, opacity: 0,
                      borderRadius: 'var(--radius-sharp)'
                   }}></div>
                 ))}
@@ -122,3 +122,4 @@ const ServiceDetail = () => {
 };
 
 export default ServiceDetail;
+
