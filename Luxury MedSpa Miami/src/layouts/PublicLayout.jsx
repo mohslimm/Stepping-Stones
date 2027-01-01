@@ -2,11 +2,13 @@ import { motion } from 'framer-motion';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { ScrollProgressBar } from '../components/KineticPrimitives';
 
 const PublicLayout = () => {
   const location = useLocation();
   return (
     <div className="public-layout animate-fade-in">
+      <ScrollProgressBar color="#c08476" />
       <Navbar />
       <main>
         <motion.div

@@ -1,6 +1,14 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star, ArrowUpRight } from 'lucide-react';
+import {
+  KineticText,
+  LuxuryMarquee,
+  NumberTicker,
+  SpotlightCard,
+  BorderBeamCard,
+  ParallaxLayer,
+} from '../../components/KineticPrimitives';
 
 const treatmentsContainerVariants = {
   hidden: { opacity: 0 },
@@ -34,10 +42,12 @@ export default function Home() {
       >
         <div className="absolute inset-0 z-0 overflow-hidden">
           {/* Abstract elegant background element */}
-          <div
-            className="absolute top-0 right-0 w-full md:w-2/3 h-full bg-cover bg-center transform translate-x-1/4 skew-x-12 opacity-20 mix-blend-multiply"
-            style={{ backgroundImage: "url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80')" }}
-          />
+          <ParallaxLayer offset={35} className="w-full h-full">
+            <div
+              className="absolute top-0 right-0 w-full md:w-2/3 h-full bg-cover bg-center transform translate-x-1/4 skew-x-12 opacity-20 mix-blend-multiply"
+              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80')" }}
+            />
+          </ParallaxLayer>
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40" />
         </div>
         
@@ -48,15 +58,17 @@ export default function Home() {
               <Star className="w-4 h-4 fill-current" />
               <span>Harley Street, London</span>
             </div>
-            <motion.h1 className="text-5xl md:text-7xl font-serif text-foreground leading-[1.1] mb-8" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
-              Bespoke Dermatology for the <br />
-              <span className="italic text-primary font-serif">Discerning Client</span>
-            </motion.h1>
+            <h1 className="text-5xl md:text-7xl font-serif text-foreground leading-[1.1] mb-8">
+              <KineticText text="Bespoke Dermatology for the" /> <br />
+              <span className="italic text-primary font-serif">
+                <KineticText text="Discerning Client" delay={0.22} />
+              </span>
+            </h1>
             <p className="text-lg md:text-xl text-foreground/80 max-w-2xl font-light leading-relaxed mb-10">
               Where classic British elegance converges with the frontier of modern clinical science. 
               We curate unparalleled skin health protocols uniquely tailored to your genetic signature.
             </p>
-            <div className="flex flex-col sm:flex-row gap-6">
+            <div className="flex flex-col sm:flex-row gap-6 mb-12">
               <Link 
                 to="/discovery" 
                 className="group flex items-center space-x-3 bg-transparent border-b border-foreground pb-2 hover:border-primary transition-colors text-lg"
@@ -64,6 +76,28 @@ export default function Home() {
                 <span className="font-serif italic tracking-wide group-hover:text-primary transition-colors">Discover Our Treatments</span>
                 <ArrowRight className="w-5 h-5 group-hover:text-primary transition-colors" />
               </Link>
+            </div>
+
+            {/* Kinetic Clinical Metrics */}
+            <div className="grid grid-cols-3 gap-6 sm:gap-10 pt-8 border-t border-foreground/15 w-full max-w-xl">
+              <div>
+                <div className="font-serif text-2xl sm:text-3xl text-foreground">
+                  <NumberTicker value={18} suffix="+" />
+                </div>
+                <div className="text-[11px] uppercase tracking-[0.18em] text-foreground/70 mt-1 font-medium">Years on Harley St</div>
+              </div>
+              <div>
+                <div className="font-serif text-2xl sm:text-3xl text-primary">
+                  <NumberTicker value={14} suffix="k+" />
+                </div>
+                <div className="text-[11px] uppercase tracking-[0.18em] text-foreground/70 mt-1 font-medium">Bespoke Protocols</div>
+              </div>
+              <div>
+                <div className="font-serif text-2xl sm:text-3xl text-foreground">
+                  <NumberTicker value={99.4} decimals={1} suffix="%" />
+                </div>
+                <div className="text-[11px] uppercase tracking-[0.18em] text-foreground/70 mt-1 font-medium">Clinical Satisfaction</div>
+              </div>
             </div>
           </div>
 
@@ -74,24 +108,40 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="bg-foreground text-background p-8 sm:p-10 shadow-2xl relative z-20 border-t-4 border-[#d97706] hover:-translate-y-1.5 transition-transform duration-500">
-              <h3 className="font-serif text-2xl mb-4 tracking-wide text-background">Consultation</h3>
-              <p className="text-background/90 font-light mb-8 leading-relaxed text-sm">
-                Begin your bespoke journey. Our clinicians will analyze your skin profile utilizing advanced diagnostic imaging to craft your tailored program.
-              </p>
-              <Link
-                to="/contact"
-                className="w-full flex items-center justify-between bg-primary text-[#f7f6f2] px-6 py-4 uppercase tracking-wider text-sm font-semibold hover:bg-primary-hover transition-colors group"
-              >
-                <span>Book Skin Assessment</span>
-                <ArrowUpRight className="w-5 h-5 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              </Link>
-            </div>
+            <BorderBeamCard beamColor="#b45309" background="#1e3a2f" borderRadius="2px" className="shadow-2xl relative z-20">
+              <div className="text-background p-8 sm:p-10 border-t-4 border-[#d97706]">
+                <h3 className="font-serif text-2xl mb-4 tracking-wide text-background">Consultation</h3>
+                <p className="text-background/90 font-light mb-8 leading-relaxed text-sm">
+                  Begin your bespoke journey. Our clinicians will analyze your skin profile utilizing advanced diagnostic imaging to craft your tailored program.
+                </p>
+                <Link
+                  to="/contact"
+                  className="w-full flex items-center justify-between bg-primary text-[#f7f6f2] px-6 py-4 uppercase tracking-wider text-sm font-semibold hover:bg-primary-hover transition-colors group"
+                >
+                  <span>Book Skin Assessment</span>
+                  <ArrowUpRight className="w-5 h-5 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                </Link>
+              </div>
+            </BorderBeamCard>
             {/* Decorative offset block */}
             <div className="absolute top-4 -right-4 w-full h-full border border-foreground/25 z-10 hidden lg:block" />
           </motion.div>
         </div>
       </motion.section>
+
+      <LuxuryMarquee
+        items={[
+          'HARLEY STREET',
+          'CLINICAL LASER',
+          'CELLULAR REGENERATION',
+          'BESPOKE FORMULATIONS',
+          'MAYFAIR',
+        ]}
+        color="#f7f6f2"
+        background="#1e3a2f"
+        borderColor="rgba(180, 83, 9, 0.35)"
+        accentDot="#b45309"
+      />
 
       {/* Renowned Treatments Section */}
       <motion.section
@@ -121,67 +171,73 @@ export default function Home() {
             viewport={{ once: true, amount: 0.15 }}
           >
             {/* Treatment Card 1 */}
-            <motion.div variants={treatmentCardVariants} whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
-              <Link to="/treatment/laser-resurfacing" className="block h-full group bg-background p-8 border border-foreground/10 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
-                <div
-                  className="h-48 mb-6 overflow-hidden relative bg-cover bg-center"
-                  style={{ backgroundImage: "url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80')" }}
-                >
-                  <div className="absolute inset-0 bg-foreground/20 group-hover:opacity-0 transition-opacity duration-700" />
-                  <div className="absolute bottom-4 left-4 bg-foreground text-background px-3 py-1 text-xs uppercase tracking-widest font-semibold flex items-center space-x-2">
-                    <span className="w-1.5 h-1.5 bg-[#f59e0b] rounded-full"></span>
-                    <span>Featured</span>
+            <motion.div variants={treatmentCardVariants}>
+              <SpotlightCard spotlightColor="rgba(180, 83, 9, 0.14)" className="h-full bg-background border border-foreground/10 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+                <Link to="/treatment/laser-resurfacing" className="block h-full group p-8">
+                  <div
+                    className="h-48 mb-6 overflow-hidden relative bg-cover bg-center"
+                    style={{ backgroundImage: "url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80')" }}
+                  >
+                    <div className="absolute inset-0 bg-foreground/20 group-hover:opacity-0 transition-opacity duration-700" />
+                    <div className="absolute bottom-4 left-4 bg-foreground text-background px-3 py-1 text-xs uppercase tracking-widest font-semibold flex items-center space-x-2">
+                      <span className="w-1.5 h-1.5 bg-[#f59e0b] rounded-full"></span>
+                      <span>Featured</span>
+                    </div>
                   </div>
-                </div>
-                <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Bespoke Laser Resurfacing</h4>
-                <p className="text-foreground/80 font-light text-sm line-clamp-3 mb-6">
-                  A precision-engineered protocol utilizing dual-wavelength technology for profound structural remodeling and tonal correction.
-                </p>
-                <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-semibold relative overflow-hidden">
-                  <span>Explore Protocol</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
+                  <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Bespoke Laser Resurfacing</h4>
+                  <p className="text-foreground/80 font-light text-sm line-clamp-3 mb-6">
+                    A precision-engineered protocol utilizing dual-wavelength technology for profound structural remodeling and tonal correction.
+                  </p>
+                  <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-semibold relative overflow-hidden">
+                    <span>Explore Protocol</span>
+                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              </SpotlightCard>
             </motion.div>
 
             {/* Treatment Card 2 */}
-            <motion.div variants={treatmentCardVariants} whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
-              <Link to="/discovery" className="block h-full group bg-background p-8 border border-foreground/10 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
-                <div
-                  className="h-48 mb-6 overflow-hidden relative bg-cover bg-center"
-                  style={{ backgroundImage: "url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80')" }}
-                >
-                  <div className="absolute inset-0 bg-foreground/20 group-hover:opacity-0 transition-opacity duration-700" />
-                </div>
-                <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Cellular Injectables</h4>
-                <p className="text-foreground/80 font-light text-sm line-clamp-3 mb-6">
-                  Advanced bio-stimulatory injectables designed to restore architecture and stimulate endogenous collagen production.
-                </p>
-                <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-semibold">
-                  <span>Explore Protocol</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
+            <motion.div variants={treatmentCardVariants}>
+              <SpotlightCard spotlightColor="rgba(180, 83, 9, 0.14)" className="h-full bg-background border border-foreground/10 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+                <Link to="/discovery" className="block h-full group p-8">
+                  <div
+                    className="h-48 mb-6 overflow-hidden relative bg-cover bg-center"
+                    style={{ backgroundImage: "url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80')" }}
+                  >
+                    <div className="absolute inset-0 bg-foreground/20 group-hover:opacity-0 transition-opacity duration-700" />
+                  </div>
+                  <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Cellular Injectables</h4>
+                  <p className="text-foreground/80 font-light text-sm line-clamp-3 mb-6">
+                    Advanced bio-stimulatory injectables designed to restore architecture and stimulate endogenous collagen production.
+                  </p>
+                  <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-semibold">
+                    <span>Explore Protocol</span>
+                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              </SpotlightCard>
             </motion.div>
 
             {/* Treatment Card 3 */}
-            <motion.div variants={treatmentCardVariants} whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
-              <Link to="/discovery" className="block h-full group bg-background p-8 border border-foreground/10 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
-                <div
-                  className="h-48 mb-6 overflow-hidden relative bg-cover bg-center"
-                  style={{ backgroundImage: "url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80')" }}
-                >
-                  <div className="absolute inset-0 bg-foreground/20 group-hover:opacity-0 transition-opacity duration-700" />
-                </div>
-                <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Clinical Acne Resolution</h4>
-                <p className="text-foreground/80 font-light text-sm line-clamp-3 mb-6">
-                  Medical-grade interventions combined with targeted topicals to systematically dismantle acneogenic processes.
-                </p>
-                <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-semibold">
-                  <span>Explore Protocol</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
+            <motion.div variants={treatmentCardVariants}>
+              <SpotlightCard spotlightColor="rgba(180, 83, 9, 0.14)" className="h-full bg-background border border-foreground/10 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+                <Link to="/discovery" className="block h-full group p-8">
+                  <div
+                    className="h-48 mb-6 overflow-hidden relative bg-cover bg-center"
+                    style={{ backgroundImage: "url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80')" }}
+                  >
+                    <div className="absolute inset-0 bg-foreground/20 group-hover:opacity-0 transition-opacity duration-700" />
+                  </div>
+                  <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Clinical Acne Resolution</h4>
+                  <p className="text-foreground/80 font-light text-sm line-clamp-3 mb-6">
+                    Medical-grade interventions combined with targeted topicals to systematically dismantle acneogenic processes.
+                  </p>
+                  <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-semibold">
+                    <span>Explore Protocol</span>
+                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              </SpotlightCard>
             </motion.div>
           </motion.div>
           

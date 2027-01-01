@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Outlet, Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, Menu, X, Phone, Lock, ArrowUpRight } from 'lucide-react';
+import { ScrollProgressBar } from './KineticPrimitives';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -29,6 +30,7 @@ const PublicLayout = () => {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-void)' }}>
+      <ScrollProgressBar color="#c5a059" />
       {/* Top Executive Bar */}
       <div style={{ backgroundColor: '#04040a', borderBottom: '1px solid var(--border-subtle)', fontSize: '0.72rem', fontFamily: 'var(--font-mono)' }}>
         <div

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Search, MapPin, Bed, Bath, Expand } from 'lucide-react';
+import { KineticText, LuxuryMarquee, NumberTicker, SpotlightCard } from '../../components/KineticPrimitives';
 
 const featuredVillas = [
   { id: 'villa-aloha', name: 'Cortijo Aloha', location: 'Nueva Andalucía', price: '€4,950,000', beds: 5, baths: 5, sqft: '680 m²', img: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&q=80&w=900' },
@@ -59,15 +60,12 @@ const Home = () => {
             Costa del Sol · Private Brokerage
           </motion.span>
 
-          <motion.h1
+          <h1
             className="text-5xl md:text-6xl font-header mb-6 tracking-wide drop-shadow-md"
             style={{ color: '#faf5ee' }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            Andalusian Heritage, Timeless Marbella Living
-          </motion.h1>
+            <KineticText text="Andalusian Heritage, Timeless Marbella Living" delay={0.18} />
+          </h1>
 
           <motion.p
             className="text-lg md:text-xl font-body mb-12 max-w-2xl mx-auto drop-shadow-md"
@@ -112,6 +110,20 @@ const Home = () => {
         </div>
       </motion.section>
 
+      <LuxuryMarquee
+        items={[
+          'LA ZAGALETA',
+          'GOLDEN MILE',
+          'SIERRA BLANCA',
+          'PUERTO BANÚS',
+          'ANDALUSIAN ESTATES',
+        ]}
+        background="#2f3e2e"
+        color="#faf5ee"
+        borderColor="rgba(154, 72, 41, 0.35)"
+        accentDot="#9a4829"
+      />
+
       {/* Intro Section */}
       <motion.section
         className="py-24 bg-warm-white text-center"
@@ -126,6 +138,27 @@ const Home = () => {
           <p className="font-body text-dark-slate opacity-85 leading-relaxed text-lg">
             For over 15 years, our localized expertise and discreet global reach have connected discerning buyers with sunlit Mediterranean sanctuaries. We don&apos;t just represent properties; we steward the Marbella way of life.
           </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-14 pt-10 border-t border-dark-slate/10">
+            <div>
+              <p className="text-3xl md:text-4xl font-header text-terracotta mb-1">
+                <NumberTicker value={1.4} prefix="€" suffix="B+" decimals={1} />
+              </p>
+              <p className="text-xs uppercase tracking-widest font-body font-bold text-dark-slate/70">Private Volume</p>
+            </div>
+            <div>
+              <p className="text-3xl md:text-4xl font-header text-terracotta mb-1">
+                <NumberTicker value={15} suffix="+" />
+              </p>
+              <p className="text-xs uppercase tracking-widest font-body font-bold text-dark-slate/70">Years on the Golden Mile</p>
+            </div>
+            <div>
+              <p className="text-3xl md:text-4xl font-header text-terracotta mb-1">
+                <NumberTicker value={48} />
+              </p>
+              <p className="text-xs uppercase tracking-widest font-body font-bold text-dark-slate/70">Exclusive Mandates</p>
+            </div>
+          </div>
         </div>
       </motion.section>
 
@@ -157,40 +190,41 @@ const Home = () => {
               <motion.div
                 key={villa.id}
                 variants={cardVariants}
-                whileHover={{ y: -8, transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] } }}
               >
-                <Link
-                  to={`/listing/${villa.id}`}
-                  className="group card bg-white overflow-hidden shadow-soft cursor-pointer block"
-                  style={{ textDecoration: 'none', boxShadow: '0 10px 30px -10px rgba(47, 62, 46, 0.12)' }}
-                >
-                  <div className="relative h-64 overflow-hidden">
-                    <img
-                      src={villa.img}
-                      alt={villa.name}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div
-                      className="absolute top-4 left-4 px-3 py-1 font-bold text-xs uppercase tracking-wider rounded"
-                      style={{ backgroundColor: '#faf5ee', color: '#2f3e2e' }}
-                    >
-                      Featured
+                <SpotlightCard spotlightColor="rgba(154, 72, 41, 0.16)" className="rounded-xl">
+                  <Link
+                    to={`/listing/${villa.id}`}
+                    className="group card bg-white overflow-hidden shadow-soft cursor-pointer block"
+                    style={{ textDecoration: 'none', boxShadow: '0 10px 30px -10px rgba(47, 62, 46, 0.12)' }}
+                  >
+                    <div className="relative h-64 overflow-hidden">
+                      <img
+                        src={villa.img}
+                        alt={villa.name}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div
+                        className="absolute top-4 left-4 px-3 py-1 font-bold text-xs uppercase tracking-wider rounded"
+                        style={{ backgroundColor: '#faf5ee', color: '#2f3e2e' }}
+                      >
+                        Featured
+                      </div>
                     </div>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 text-terracotta text-sm mb-3 font-bold">
-                      <MapPin size={16} /> {villa.location}
-                    </div>
-                    <h4 className="font-header text-2xl text-dark-slate mb-2 group-hover:text-terracotta transition-colors">{villa.name}</h4>
-                    <p className="text-xl font-body font-bold text-dark-slate mb-6">{villa.price}</p>
+                    <div className="p-6">
+                      <div className="flex items-center gap-2 text-terracotta text-sm mb-3 font-bold">
+                        <MapPin size={16} /> {villa.location}
+                      </div>
+                      <h4 className="font-header text-2xl text-dark-slate mb-2 group-hover:text-terracotta transition-colors">{villa.name}</h4>
+                      <p className="text-xl font-body font-bold text-dark-slate mb-6">{villa.price}</p>
 
-                    <div className="flex justify-between items-center text-dark-slate opacity-80 text-sm border-t border-dark-slate/10 pt-4">
-                      <div className="flex items-center gap-2"><Bed size={16} /> {villa.beds} Beds</div>
-                      <div className="flex items-center gap-2"><Bath size={16} /> {villa.baths} Baths</div>
-                      <div className="flex items-center gap-2"><Expand size={16} /> {villa.sqft}</div>
+                      <div className="flex justify-between items-center text-dark-slate opacity-80 text-sm border-t border-dark-slate/10 pt-4">
+                        <div className="flex items-center gap-2"><Bed size={16} /> {villa.beds} Beds</div>
+                        <div className="flex items-center gap-2"><Bath size={16} /> {villa.baths} Baths</div>
+                        <div className="flex items-center gap-2"><Expand size={16} /> {villa.sqft}</div>
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
+                </SpotlightCard>
               </motion.div>
             ))}
           </motion.div>

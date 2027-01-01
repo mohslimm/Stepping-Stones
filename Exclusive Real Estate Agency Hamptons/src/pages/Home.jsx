@@ -4,6 +4,13 @@ import { Button } from '../components/Button';
 import { Card } from '../components/Card';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import {
+  SpotlightCard,
+  KineticText,
+  NumberTicker,
+  LuxuryMarquee,
+  ParallaxLayer,
+} from '../components/KineticPrimitives';
 
 const EXCLUSIVE_LISTINGS = [
   {
@@ -69,7 +76,7 @@ export const Home = () => {
           >
             <div className="max-w-4xl">
               <motion.h1 variants={fadeUp} className="font-heading text-5xl md:text-7xl lg:text-8xl text-background mb-6 leading-[1.1] tracking-tight">
-                Find Your Summer Retreat
+                <KineticText text="Find Your Summer Retreat" />
               </motion.h1>
               <motion.p variants={fadeUp} className="font-body text-lg md:text-xl text-background/80 mb-12 tracking-wide font-light max-w-2xl">
                 The East End's most exclusive portfolio of luxury real estate.
@@ -102,6 +109,20 @@ export const Home = () => {
         </div>
       </section>
 
+      <LuxuryMarquee
+        items={[
+          'EAST HAMPTON',
+          'BRIDGEHAMPTON',
+          'SAGAPONACK',
+          'MONTAUK POINT',
+          'OCEANFRONT COMPOUNDS',
+        ]}
+        color="rgba(255, 255, 255, 0.88)"
+        background="#102a43"
+        borderColor="rgba(44, 122, 123, 0.35)"
+        accentDot="#2c7a7b"
+      />
+
       {/* Exclusive Listings */}
       <section className="py-32 bg-background relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
@@ -130,13 +151,15 @@ export const Home = () => {
                   variants={fadeUp}
                   custom={index}
                 >
-                  <Card 
-                    image={listing.image}
-                    title={listing.title}
-                    subtitle={listing.subtitle}
-                    price={listing.price}
-                    linkTo={`/property/${listing.id}`}
-                  />
+                  <SpotlightCard spotlightColor="rgba(44, 122, 123, 0.16)" className="h-full">
+                    <Card 
+                      image={listing.image}
+                      title={listing.title}
+                      subtitle={listing.subtitle}
+                      price={listing.price}
+                      linkTo={`/property/${listing.id}`}
+                    />
+                  </SpotlightCard>
                 </motion.div>
               ))}
             </div>
@@ -162,9 +185,35 @@ export const Home = () => {
              <div className="pr-0 md:pr-12">
                <motion.p variants={fadeUp} className="font-body text-accentGreen tracking-[0.2em] uppercase text-[10px] font-bold mb-6">The Experience</motion.p>
                <motion.h2 variants={fadeUp} className="font-heading text-4xl md:text-6xl mb-8 leading-[1.1] tracking-wide text-background">The Hamptons Lifestyle</motion.h2>
-               <motion.p variants={fadeUp} className="font-body text-background/85 text-base md:text-lg mb-12 leading-relaxed font-light">
+               <motion.p variants={fadeUp} className="font-body text-background/85 text-base md:text-lg mb-8 leading-relaxed font-light">
                  From world-class equestrian facilities in Bridgehampton to the pristine surfing beaches of Montauk. We don't just sell homes; we curate the quintessential East End experience.
                </motion.p>
+               <motion.div variants={fadeUp} className="grid grid-cols-3 gap-6 py-6 mb-10 border-y border-background/15">
+                 <div>
+                   <div className="font-heading text-3xl md:text-4xl text-background">
+                     <NumberTicker value={4.1} prefix="$" suffix="B+" decimals={1} />
+                   </div>
+                   <div className="font-body text-[10px] uppercase tracking-[0.18em] text-background/70 mt-1">
+                     East End Volume
+                   </div>
+                 </div>
+                 <div>
+                   <div className="font-heading text-3xl md:text-4xl text-background">
+                     <NumberTicker value={64} />
+                   </div>
+                   <div className="font-body text-[10px] uppercase tracking-[0.18em] text-background/70 mt-1">
+                     Oceanfront Estates
+                   </div>
+                 </div>
+                 <div>
+                   <div className="font-heading text-3xl md:text-4xl text-background">
+                     <NumberTicker value={25} suffix=" yrs" />
+                   </div>
+                   <div className="font-body text-[10px] uppercase tracking-[0.18em] text-background/70 mt-1">
+                     Local Heritage
+                   </div>
+                 </div>
+               </motion.div>
                <motion.div variants={fadeUp}>
                  <Button variant="outlineLight">
                    Explore the Guide
@@ -173,18 +222,22 @@ export const Home = () => {
              </div>
              
              <div className="grid grid-cols-2 gap-4 md:gap-8 relative">
-               <motion.div 
-                 variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }}
-                 className="relative h-64 md:h-96 mt-12 md:mt-24"
-               >
-                 <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHJlYWwlMjBzdGF0ZXxlbnwwfHwwfHx8MA%3D%3D" alt="Equestrian" className="w-full h-full object-cover shadow-2xl" />
-               </motion.div>
-               <motion.div 
-                 variants={{ hidden: { opacity: 0, y: 50 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 } } }}
-                 className="relative h-64 md:h-96"
-               >
-                 <img src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHJlYWwlMjBzdGF0ZXxlbnwwfHwwfHx8MA%3D%3D" alt="Beach" className="w-full h-full object-cover shadow-2xl" />
-               </motion.div>
+               <ParallaxLayer offset={24}>
+                 <motion.div 
+                   variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }}
+                   className="relative h-64 md:h-96 mt-12 md:mt-24"
+                 >
+                   <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHJlYWwlMjBzdGF0ZXxlbnwwfHwwfHx8MA%3D%3D" alt="Equestrian" className="w-full h-full object-cover shadow-2xl" />
+                 </motion.div>
+               </ParallaxLayer>
+               <ParallaxLayer offset={-20}>
+                 <motion.div 
+                   variants={{ hidden: { opacity: 0, y: 50 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 } } }}
+                   className="relative h-64 md:h-96"
+                 >
+                   <img src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHJlYWwlMjBzdGF0ZXxlbnwwfHwwfHx8MA%3D%3D" alt="Beach" className="w-full h-full object-cover shadow-2xl" />
+                 </motion.div>
+               </ParallaxLayer>
              </div>
            </motion.div>
         </div>

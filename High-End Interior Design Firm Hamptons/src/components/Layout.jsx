@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Menu, X, Instagram, Mail, MapPin } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { ScrollProgressBar } from './KineticPrimitives';
 
 export const ArchitecturalArchEmblem = ({ className = 'w-9 h-9', light = false }) => (
   <svg
@@ -63,6 +64,7 @@ const Layout = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-travertine text-espresso">
+      <ScrollProgressBar color="#a47e53" />
       <header
         className={`fixed w-full z-[100] transition-all duration-300 ${
           isScrolled

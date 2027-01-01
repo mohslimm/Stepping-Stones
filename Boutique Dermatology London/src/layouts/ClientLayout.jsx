@@ -3,6 +3,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import clsx from 'clsx';
+import { ScrollProgressBar } from '../components/KineticPrimitives';
 
 function BotanicalEmblem({ inverted = false }) {
   const strokeColor = inverted ? '#f7f6f2' : '#1e3a2f';
@@ -43,6 +44,7 @@ export default function ClientLayout() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <ScrollProgressBar color="#b45309" />
       {/* Navbar */}
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b text-foreground border-foreground/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

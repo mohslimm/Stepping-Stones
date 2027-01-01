@@ -2,6 +2,14 @@ import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { Shield, Fingerprint } from 'lucide-react';
 import { useState } from 'react';
+import {
+  KineticText,
+  LuxuryMarquee,
+  NumberTicker,
+  SpotlightCard,
+  BorderBeamCard,
+  ParallaxLayer,
+} from '../../components/KineticPrimitives';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -35,7 +43,7 @@ const Home = () => {
   };
 
   return (
-    <div style={{ position: 'relative', width: '100%', minHeight: '88vh', display: 'flex', alignItems: 'center', padding: '5rem 0', overflow: 'hidden' }}>
+    <div style={{ position: 'relative', width: '100%', minHeight: '88vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '5rem 0 4rem', overflow: 'hidden' }}>
 
       {/* Subtle Architectural Background Image with Deep Alpine Slate Overlay */}
       <div style={{
@@ -99,7 +107,8 @@ const Home = () => {
             textShadow: '0 10px 30px rgba(0,0,0,0.6)',
           }}
         >
-          Generational Wealth,<br />
+          <KineticText text="Generational Wealth," />
+          <br />
           <span style={{ color: '#d4af37', fontStyle: 'italic' }}>Engineered.</span>
         </motion.h1>
 
@@ -183,6 +192,66 @@ const Home = () => {
             </>
           )}
         </motion.div>
+      </div>
+
+      {/* Full-Width Swiss Private Wealth Marquee */}
+      <div style={{ width: '100%', position: 'relative', zIndex: 10, marginBottom: '3.5rem' }}>
+        <LuxuryMarquee
+          items={[
+            'ZURICH CUSTODY',
+            'GENEVA PRIVATE BANKING',
+            'SINGAPORE DESK',
+            'TIER-1 RING-FENCING',
+            'QUANTITATIVE ALPHA',
+          ]}
+          color="rgba(248, 250, 252, 0.8)"
+          background="rgba(8, 16, 18, 0.78)"
+          borderColor="rgba(16, 185, 129, 0.28)"
+          accentDot="#10b981"
+        />
+      </div>
+
+      <div className="container" style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+        {/* Sovereign Metrics Strip */}
+        <ParallaxLayer offset={16} style={{ width: '100%', maxWidth: '1020px', marginBottom: '3rem' }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: '1.5rem',
+              padding: '1.75rem 2rem',
+              background: 'rgba(8, 16, 18, 0.72)',
+              border: '1px solid rgba(212, 175, 55, 0.24)',
+              borderRadius: '4px',
+              backdropFilter: 'blur(10px)',
+            }}
+          >
+            <div>
+              <div style={{ fontFamily: 'var(--font-serif)', fontSize: '2.35rem', color: '#d4af37', lineHeight: 1.1 }}>
+                <NumberTicker value={48.6} prefix="$" suffix="B" decimals={1} />
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#94a3b8', marginTop: '0.4rem' }}>
+                Assets Under Custody
+              </div>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-serif)', fontSize: '2.35rem', color: '#10b981', lineHeight: 1.1 }}>
+                <NumberTicker value={99.9} suffix="%" decimals={1} />
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#94a3b8', marginTop: '0.4rem' }}>
+                Client Retention
+              </div>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-serif)', fontSize: '2.35rem', color: '#f8fafc', lineHeight: 1.1 }}>
+                <NumberTicker value={18} />
+              </div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#94a3b8', marginTop: '0.4rem' }}>
+                Sovereign Jurisdictions
+              </div>
+            </div>
+          </div>
+        </ParallaxLayer>
 
         <motion.div
           variants={containerVariants}
@@ -195,31 +264,59 @@ const Home = () => {
             { label: '01 / ZURICH CUSTODY', title: 'Sovereign Asset Protection', desc: 'Multi-jurisdictional ring-fencing and Swiss Tier-1 custodial architecture for ultra-high-net-worth families.' },
             { label: '02 / QUANTITATIVE ALPHA', title: 'Bespoke Portfolio Structuring', desc: 'Asymmetric downside hedging, private credit sleeves, and tax-efficient cross-border allocation.' },
             { label: '03 / INTERGENERATIONAL', title: 'Legacy & Trust Governance', desc: 'Dedicated family office charters, succession frameworks, and private philanthropic foundations.' },
-          ].map((item) => (
-            <motion.div
-              key={item.label}
-              variants={cardVariants}
-              whileHover={{ y: -6, borderColor: 'rgba(16, 185, 129, 0.55)', transition: { duration: 0.25 } }}
-              style={{
-                padding: '2rem',
-                borderRadius: '4px',
-                background: 'rgba(15, 27, 31, 0.84)',
-                backdropFilter: 'blur(12px)',
-                border: '1px solid rgba(212, 175, 55, 0.28)',
-                boxShadow: '0 16px 40px rgba(0, 0, 0, 0.35)',
-              }}
-            >
-              <div style={{ fontSize: '0.72rem', letterSpacing: '0.16em', color: '#10b981', fontFamily: 'var(--font-mono)', marginBottom: '0.75rem' }}>
-                {item.label}
-              </div>
-              <h3 style={{ fontSize: '1.45rem', color: '#f8fafc', marginBottom: '0.7rem', fontWeight: 400, fontFamily: 'var(--font-serif)' }}>
-                {item.title}
-              </h3>
-              <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.7 }}>
-                {item.desc}
-              </p>
-            </motion.div>
-          ))}
+          ].map((item, idx) => {
+            const cardBody = (
+              <motion.div
+                variants={cardVariants}
+                style={{
+                  padding: '2rem',
+                  height: '100%',
+                }}
+              >
+                <div style={{ fontSize: '0.72rem', letterSpacing: '0.16em', color: '#10b981', fontFamily: 'var(--font-mono)', marginBottom: '0.75rem' }}>
+                  {item.label}
+                </div>
+                <h3 style={{ fontSize: '1.45rem', color: '#f8fafc', marginBottom: '0.7rem', fontWeight: 400, fontFamily: 'var(--font-serif)' }}>
+                  {item.title}
+                </h3>
+                <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.7 }}>
+                  {item.desc}
+                </p>
+              </motion.div>
+            );
+
+            if (idx === 1) {
+              return (
+                <BorderBeamCard
+                  key={item.label}
+                  beamColor="#d4af37"
+                  background="rgba(15, 27, 31, 0.92)"
+                  borderRadius="4px"
+                  style={{ boxShadow: '0 16px 40px rgba(0, 0, 0, 0.45)' }}
+                >
+                  <SpotlightCard spotlightColor="rgba(16, 185, 129, 0.16)" style={{ height: '100%' }}>
+                    {cardBody}
+                  </SpotlightCard>
+                </BorderBeamCard>
+              );
+            }
+
+            return (
+              <SpotlightCard
+                key={item.label}
+                spotlightColor="rgba(16, 185, 129, 0.16)"
+                style={{
+                  borderRadius: '4px',
+                  background: 'rgba(15, 27, 31, 0.84)',
+                  backdropFilter: 'blur(12px)',
+                  border: '1px solid rgba(212, 175, 55, 0.28)',
+                  boxShadow: '0 16px 40px rgba(0, 0, 0, 0.35)',
+                }}
+              >
+                {cardBody}
+              </SpotlightCard>
+            );
+          })}
         </motion.div>
 
       </div>

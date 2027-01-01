@@ -1,6 +1,13 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ChevronRight, Calendar, Star } from 'lucide-react';
+import {
+  KineticText,
+  LuxuryMarquee,
+  NumberTicker,
+  SpotlightCard,
+  ParallaxLayer,
+} from '../../components/KineticPrimitives';
 import './Home.css';
 
 const treatmentsGridVariants = {
@@ -34,10 +41,12 @@ const Home = () => {
         transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="hero-background">
-          <div
-            className="hero-image"
-            style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")' }}
-          ></div>
+          <ParallaxLayer offset={40} style={{ width: '100%', height: '100%' }}>
+            <div
+              className="hero-image"
+              style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")', height: '100%' }}
+            ></div>
+          </ParallaxLayer>
           <div className="hero-overlay"></div>
         </div>
         
@@ -50,14 +59,11 @@ const Home = () => {
           >
             Brickell, Miami • Regenerative MedSpa
           </motion.span>
-          <motion.h1
-            className="hero-title"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          >
-            Refined Aesthetics,<br />Quiet Luxury.
-          </motion.h1>
+          <h1 className="hero-title">
+            <KineticText text="Refined Aesthetics," />
+            <br />
+            <KineticText text="Quiet Luxury." delay={0.18} />
+          </h1>
           <motion.p
             className="hero-subtitle"
             initial={{ opacity: 0, y: 14 }}
@@ -99,6 +105,20 @@ const Home = () => {
         </motion.div>
       </motion.section>
 
+      <LuxuryMarquee
+        items={[
+          'BRICKELL BAY',
+          'DESIGN DISTRICT',
+          'LONGEVITY PROTOCOLS',
+          'CELLULAR AESTHETICS',
+          'PRIVATE SUITES',
+        ]}
+        color="#fdfaf7"
+        background="#0f4c5c"
+        borderColor="rgba(192, 132, 118, 0.35)"
+        accentDot="#c08476"
+      />
+
       {/* Signature Treatments Section */}
       <motion.section
         className="signature-treatments container section-spacing"
@@ -125,57 +145,60 @@ const Home = () => {
           viewport={{ once: true, amount: 0.15 }}
         >
           {/* Treatment Card 1 */}
-          <motion.div
-            className="treatment-card"
-            variants={treatmentCardVariants}
-            whileHover={{ y: -8, boxShadow: '0 16px 38px rgba(15, 76, 92, 0.14)' }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
-            <div className="card-content">
-              <span className="treatment-category">Advanced RF</span>
-              <h3>Morpheus8</h3>
-              <p>Deep tissue remodeling for unmatched skin tightening and contouring.</p>
-              <Link to="/treatments/morpheus8" className="card-link">
-                Learn More <ChevronRight size={16} />
-              </Link>
-            </div>
+          <motion.div variants={treatmentCardVariants}>
+            <SpotlightCard
+              spotlightColor="rgba(192, 132, 118, 0.18)"
+              className="treatment-card"
+              style={{ height: '100%' }}
+            >
+              <div className="card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
+              <div className="card-content">
+                <span className="treatment-category">Advanced RF</span>
+                <h3>Morpheus8</h3>
+                <p>Deep tissue remodeling for unmatched skin tightening and contouring.</p>
+                <Link to="/treatments/morpheus8" className="card-link">
+                  Learn More <ChevronRight size={16} />
+                </Link>
+              </div>
+            </SpotlightCard>
           </motion.div>
 
           {/* Treatment Card 2 */}
-          <motion.div
-            className="treatment-card"
-            variants={treatmentCardVariants}
-            whileHover={{ y: -8, boxShadow: '0 16px 38px rgba(15, 76, 92, 0.14)' }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
-            <div className="card-content">
-              <span className="treatment-category">Injectables</span>
-              <h3>Facial Balancing</h3>
-              <p>Strategic filler placement to restore harmony and youthfulness.</p>
-              <Link to="/treatments/facial-balancing" className="card-link">
-                Learn More <ChevronRight size={16} />
-              </Link>
-            </div>
+          <motion.div variants={treatmentCardVariants}>
+            <SpotlightCard
+              spotlightColor="rgba(192, 132, 118, 0.18)"
+              className="treatment-card"
+              style={{ height: '100%' }}
+            >
+              <div className="card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
+              <div className="card-content">
+                <span className="treatment-category">Injectables</span>
+                <h3>Facial Balancing</h3>
+                <p>Strategic filler placement to restore harmony and youthfulness.</p>
+                <Link to="/treatments/facial-balancing" className="card-link">
+                  Learn More <ChevronRight size={16} />
+                </Link>
+              </div>
+            </SpotlightCard>
           </motion.div>
 
           {/* Treatment Card 3 */}
-          <motion.div
-            className="treatment-card"
-            variants={treatmentCardVariants}
-            whileHover={{ y: -8, boxShadow: '0 16px 38px rgba(15, 76, 92, 0.14)' }}
-            transition={{ duration: 0.3 }}
-          >
-            <div className="card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
-            <div className="card-content">
-              <span className="treatment-category">Laser Therapy</span>
-              <h3>BBL Hero</h3>
-              <p>BroadBand Light therapy to obliterate pigmentation and redness.</p>
-              <Link to="/treatments/bbl-hero" className="card-link">
-                Learn More <ChevronRight size={16} />
-              </Link>
-            </div>
+          <motion.div variants={treatmentCardVariants}>
+            <SpotlightCard
+              spotlightColor="rgba(192, 132, 118, 0.18)"
+              className="treatment-card"
+              style={{ height: '100%' }}
+            >
+              <div className="card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
+              <div className="card-content">
+                <span className="treatment-category">Laser Therapy</span>
+                <h3>BBL Hero</h3>
+                <p>BroadBand Light therapy to obliterate pigmentation and redness.</p>
+                <Link to="/treatments/bbl-hero" className="card-link">
+                  Learn More <ChevronRight size={16} />
+                </Link>
+              </div>
+            </SpotlightCard>
           </motion.div>
         </motion.div>
       </motion.section>
@@ -191,15 +214,15 @@ const Home = () => {
         <div className="container trust-container">
           <div className="trust-item">
             <Star size={24} className="text-accent" />
-            <span>Award-Winning Clinic</span>
+            <span><NumberTicker value={14} suffix="+" /> Years Clinical Excellence</span>
           </div>
           <div className="trust-item">
             <Star size={24} className="text-accent" />
-            <span>Board-Certified Providers</span>
+            <span><NumberTicker value={99.2} decimals={1} suffix="%" /> Patient Satisfaction</span>
           </div>
           <div className="trust-item">
             <Star size={24} className="text-accent" />
-            <span>Over 10,000 Lives Transformed</span>
+            <span>Over <NumberTicker value={10000} suffix="+" /> Lives Transformed</span>
           </div>
         </div>
       </motion.section>

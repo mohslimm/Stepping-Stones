@@ -3,11 +3,13 @@ import React from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { ScrollProgressBar } from '../components/KineticPrimitives';
 
 export const ClientLayout = () => {
   const location = useLocation();
   return (
     <div className="flex flex-col min-h-screen">
+      <ScrollProgressBar color="#2c7a7b" />
       <Navbar />
       <main className="flex-grow pt-0">
         <motion.div

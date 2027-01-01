@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { ScrollProgressBar } from '../KineticPrimitives';
 
 export const SunHorizonEmblem = ({ className = 'w-10 h-10', light = false }) => (
   <svg
@@ -59,6 +60,7 @@ const ClientLayout = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-espresso">
+      <ScrollProgressBar color="#d97706" />
       <nav className="fixed w-full z-50 glass-light border-b border-navy/15 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { ScrollProgressBar } from '../components/KineticPrimitives';
 import './PublicLayout.css';
 
 function DesertSculptEmblem({ inverted = false }) {
@@ -33,6 +34,7 @@ export default function PublicLayout() {
 
   return (
     <div className="public-layout">
+      <ScrollProgressBar color="#d4a373" />
       {/* Header */}
       <header className="header">
         <div className="container header-container">

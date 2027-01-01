@@ -1,6 +1,7 @@
 import { ArrowRight, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { KineticText, LuxuryMarquee, NumberTicker, SpotlightCard, ParallaxLayer } from '../components/KineticPrimitives';
 
 const Home = () => {
   const projects = [
@@ -62,14 +63,9 @@ const Home = () => {
           >
             East Hampton · Architectural Interiors
           </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl md:text-7xl lg:text-8xl font-serif mb-8 leading-tight drop-shadow-md"
-          >
-            Transform <br /> Your Space
-          </motion.h1>
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif mb-8 leading-tight drop-shadow-md">
+            <KineticText text="Transform Your Space" delay={0.18} />
+          </h1>
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -100,6 +96,20 @@ const Home = () => {
         </div>
       </section>
 
+      <LuxuryMarquee
+        items={[
+          'ARCHITECTURAL INTERIORS',
+          'BESPOKE MILLWORK',
+          'SOUTHAMPTON',
+          'ART CURATION',
+          'TURNKEY RESIDENCES',
+        ]}
+        background="#2c241e"
+        color="#f6f1ea"
+        borderColor="rgba(164, 126, 83, 0.35)"
+        accentDot="#a47e53"
+      />
+
       {/* Featured Projects */}
       <section className="section-padding bg-travertine">
         <div className="container mx-auto px-6">
@@ -123,6 +133,27 @@ const Home = () => {
             </Link>
           </motion.div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-16 pb-12 border-b border-sand/20">
+            <div>
+              <p className="text-3xl md:text-4xl font-serif text-sand-dark mb-1">
+                <NumberTicker value={42} suffix="+" />
+              </p>
+              <p className="text-xs uppercase tracking-[0.25em] font-semibold text-espresso/70">Hamptons Estates</p>
+            </div>
+            <div>
+              <p className="text-3xl md:text-4xl font-serif text-sand-dark mb-1">
+                <NumberTicker value={18} />
+              </p>
+              <p className="text-xs uppercase tracking-[0.25em] font-semibold text-espresso/70">Years of Craft</p>
+            </div>
+            <div>
+              <p className="text-3xl md:text-4xl font-serif text-sand-dark mb-1">
+                <NumberTicker value={120} suffix="+" />
+              </p>
+              <p className="text-xs uppercase tracking-[0.25em] font-semibold text-espresso/70">European Artisan Partners</p>
+            </div>
+          </div>
+
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -134,21 +165,22 @@ const Home = () => {
               <motion.div
                 key={project.id}
                 variants={itemVariants}
-                whileHover={{ y: -6, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } }}
                 className="group cursor-pointer"
               >
-                <Link to={`/project/${project.id}`}>
-                  <div className="aspect-[4/5] overflow-hidden rounded-8 mb-6 relative shadow-md">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/15 transition-colors duration-500" />
-                  </div>
-                  <p className="text-sand-dark text-xs uppercase tracking-widest font-bold mb-2">{project.category}</p>
-                  <h3 className="text-2xl font-serif text-espresso group-hover:text-sand-dark transition-colors">{project.title}</h3>
-                </Link>
+                <SpotlightCard spotlightColor="rgba(164, 126, 83, 0.16)" className="rounded-8 p-2 -m-2">
+                  <Link to={`/project/${project.id}`}>
+                    <div className="aspect-[4/5] overflow-hidden rounded-8 mb-6 relative shadow-md">
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/15 transition-colors duration-500" />
+                    </div>
+                    <p className="text-sand-dark text-xs uppercase tracking-widest font-bold mb-2">{project.category}</p>
+                    <h3 className="text-2xl font-serif text-espresso group-hover:text-sand-dark transition-colors">{project.title}</h3>
+                  </Link>
+                </SpotlightCard>
               </motion.div>
             ))}
           </motion.div>
@@ -159,22 +191,24 @@ const Home = () => {
       <section className="section-padding bg-white overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-              className="relative"
-            >
-              <div className="aspect-[3/4] rounded-8 overflow-hidden shadow-lg">
-                <img
-                  src="/images/hamptons_living_room_hero_1771895658346.png"
-                  alt="Design Details"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-travertine border border-sand/25 rounded-8 -z-10" />
-            </motion.div>
+            <ParallaxLayer offset={35} className="relative">
+              <motion.div
+                initial={{ opacity: 0, x: -24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                className="relative"
+              >
+                <div className="aspect-[3/4] rounded-8 overflow-hidden shadow-lg">
+                  <img
+                    src="/images/hamptons_living_room_hero_1771895658346.png"
+                    alt="Design Details"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-travertine border border-sand/25 rounded-8 -z-10" />
+              </motion.div>
+            </ParallaxLayer>
 
             <motion.div
               initial={{ opacity: 0, y: 24 }}

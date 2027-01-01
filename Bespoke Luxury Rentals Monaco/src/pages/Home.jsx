@@ -2,6 +2,13 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Search, Calendar, Users, MapPin, UtensilsCrossed, Anchor, Flag, Headphones } from "lucide-react";
+import {
+  SpotlightCard,
+  KineticText,
+  NumberTicker,
+  LuxuryMarquee,
+  ParallaxLayer,
+} from "../components/KineticPrimitives";
 import "./Home.css";
 
 const staggerContainer = {
@@ -102,7 +109,7 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            Riviera Royale
+            <KineticText text="Riviera Royale" />
           </motion.h1>
           <motion.p
             className="hero-subtitle"
@@ -171,6 +178,20 @@ const Home = () => {
         </div>
       </section>
 
+      <LuxuryMarquee
+        items={[
+          "MONTE CARLO",
+          "PORT HERCULE",
+          "CAP FERRAT",
+          "PRIVATE HELIPAD",
+          "YACHT CHARTER",
+        ]}
+        color="rgba(255, 255, 255, 0.88)"
+        background="#0c2340"
+        borderColor="rgba(2, 132, 199, 0.35)"
+        accentDot="#0284c7"
+      />
+
       {/* Exclusive Properties Section */}
       <section className="exclusive-section container">
         <motion.div
@@ -197,36 +218,40 @@ const Home = () => {
             <motion.div
               key={property.id}
               variants={cardItem}
-              whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
             >
-              <Link
-                to={`/property/${property.id}`}
-                className="property-card"
+              <SpotlightCard
+                spotlightColor="rgba(2, 132, 199, 0.18)"
+                style={{ borderRadius: "12px", height: "100%" }}
               >
-                <div className="property-image-wrapper">
-                  <img
-                    src={property.image}
-                    alt={property.name}
-                    className="property-image"
-                  />
-                  <div className="property-badge">{property.type}</div>
-                </div>
-                <div className="property-content">
-                  <h3 className="property-title">{property.name}</h3>
-                  <div className="property-details">
-                    <span>{property.guests} Guests</span>
-                    <span className="dot-separator">•</span>
-                    <span className="property-price">{property.price}</span>
+                <Link
+                  to={`/property/${property.id}`}
+                  className="property-card"
+                >
+                  <div className="property-image-wrapper">
+                    <img
+                      src={property.image}
+                      alt={property.name}
+                      className="property-image"
+                    />
+                    <div className="property-badge">{property.type}</div>
                   </div>
-                  <div className="property-features">
-                    {property.features.map((feature, idx) => (
-                      <span key={idx} className="feature-tag">
-                        {feature}
-                      </span>
-                    ))}
+                  <div className="property-content">
+                    <h3 className="property-title">{property.name}</h3>
+                    <div className="property-details">
+                      <span>{property.guests} Guests</span>
+                      <span className="dot-separator">•</span>
+                      <span className="property-price">{property.price}</span>
+                    </div>
+                    <div className="property-features">
+                      {property.features.map((feature, idx) => (
+                        <span key={idx} className="feature-tag">
+                          {feature}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </SpotlightCard>
             </motion.div>
           ))}
         </motion.div>
@@ -277,13 +302,15 @@ const Home = () => {
 
         {/* Bento Image Grid */}
         <div className="exp-bento container">
-          <div className="exp-bento-large">
-            <img
-              src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=900&q=80"
-              alt="Monaco bay"
-            />
-            <div className="exp-bento-caption">Monaco Bay</div>
-          </div>
+          <ParallaxLayer offset={24}>
+            <div className="exp-bento-large">
+              <img
+                src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=900&q=80"
+                alt="Monaco bay"
+              />
+              <div className="exp-bento-caption">Monaco Bay</div>
+            </div>
+          </ParallaxLayer>
           <div className="exp-bento-stack">
             <div className="exp-bento-small">
               <img
@@ -305,22 +332,22 @@ const Home = () => {
         {/* Stats Bar */}
         <div className="exp-stats">
           <div className="exp-stat">
-            <span className="exp-stat-number">47+</span>
+            <span className="exp-stat-number"><NumberTicker value={47} suffix="+" /></span>
             <span className="exp-stat-label">Exclusive Properties</span>
           </div>
           <div className="exp-stat-divider" />
           <div className="exp-stat">
-            <span className="exp-stat-number">12</span>
+            <span className="exp-stat-number"><NumberTicker value={12} /></span>
             <span className="exp-stat-label">Years in Monaco</span>
           </div>
           <div className="exp-stat-divider" />
           <div className="exp-stat">
-            <span className="exp-stat-number">98%</span>
+            <span className="exp-stat-number"><NumberTicker value={98} suffix="%" /></span>
             <span className="exp-stat-label">Client Satisfaction</span>
           </div>
           <div className="exp-stat-divider" />
           <div className="exp-stat">
-            <span className="exp-stat-number">24/7</span>
+            <span className="exp-stat-number"><NumberTicker value={24} suffix="/7" /></span>
             <span className="exp-stat-label">Concierge Service</span>
           </div>
         </div>

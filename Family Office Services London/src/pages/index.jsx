@@ -2,6 +2,13 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Landmark, Scale, HeartHandshake, GraduationCap, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import {
+  KineticText,
+  LuxuryMarquee,
+  NumberTicker,
+  SpotlightCard,
+  ParallaxLayer,
+} from '../components/KineticPrimitives';
 
 export const Home = () => (
   <div className="home-page">
@@ -36,7 +43,9 @@ export const Home = () => (
             Berkeley Square • Mayfair • London
           </span>
           <h1 style={{ fontSize: 'clamp(3rem, 5.5vw, 4.75rem)', maxWidth: '820px', lineHeight: 1.08, color: '#f4efe6', marginBottom: '1.75rem' }}>
-            PRESERVING <span style={{ color: '#d9b86c', fontStyle: 'italic' }}>GENERATIONS</span> OF LEGACY
+            <KineticText text="PRESERVING" />{' '}
+            <span style={{ color: '#d9b86c', fontStyle: 'italic' }}>GENERATIONS</span>{' '}
+            <KineticText text="OF LEGACY" delay={0.18} />
           </h1>
           <p style={{ fontSize: '1.2rem', maxWidth: '600px', marginBottom: '2.75rem', fontStyle: 'italic', color: '#f4efe6', opacity: 0.92 }}>
             A bespoke London-based family office dedicated to the discreet preservation and growth of multi-generational wealth.
@@ -65,6 +74,21 @@ export const Home = () => (
       </div>
     </section>
 
+    {/* Heritage Marquee */}
+    <LuxuryMarquee
+      items={[
+        'BERKELEY SQUARE',
+        'MAYFAIR HERITAGE',
+        'MULTI-FAMILY OFFICE',
+        'TAX & TRUST GOVERNANCE',
+        'NEXT-GEN STEWARDSHIP',
+      ]}
+      color="#f4efe6"
+      background="#0a1f16"
+      borderColor="rgba(184, 146, 70, 0.35)"
+      accentDot="#b89246"
+    />
+
     {/* Philosophy Section */}
     <section style={{ backgroundColor: 'var(--bg-cream)', padding: '6rem 0' }}>
       <div className="container">
@@ -83,18 +107,49 @@ export const Home = () => (
             </p>
             <Link to="/about" className="btn-outline-gold">Learn About Our Trust</Link>
           </div>
-          <motion.div
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.3 }}
-            style={{ border: '16px solid var(--accent-green)', padding: '1.5rem', background: 'var(--white)', boxShadow: '0 20px 45px rgba(13, 38, 28, 0.1)' }}
-          >
-            <img 
-              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" 
-              alt="Mayfair Heritage Architecture" 
-              style={{ width: '100%', height: '380px', objectFit: 'cover', display: 'block' }}
-            />
-          </motion.div>
+          <ParallaxLayer offset={24}>
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.3 }}
+              style={{ border: '16px solid var(--accent-green)', padding: '1.5rem', background: 'var(--white)', boxShadow: '0 20px 45px rgba(13, 38, 28, 0.1)' }}
+            >
+              <img 
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" 
+                alt="Mayfair Heritage Architecture" 
+                style={{ width: '100%', height: '380px', objectFit: 'cover', display: 'block' }}
+              />
+            </motion.div>
+          </ParallaxLayer>
         </motion.div>
+
+        {/* Stewardship Metrics Strip */}
+        <div
+          style={{
+            marginTop: '4.5rem',
+            paddingTop: '3rem',
+            borderTop: '1px solid rgba(13, 38, 28, 0.14)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gap: '2rem',
+            textAlign: 'center',
+          }}
+        >
+          {[
+            { value: <NumberTicker value={4.2} prefix="£" suffix="B+" decimals={1} />, label: 'Assets Advised' },
+            { value: <NumberTicker value={35} suffix="+" />, label: 'Years in Mayfair' },
+            { value: <NumberTicker value={100} suffix="%" />, label: 'Fiduciary Alignment' },
+            { value: <NumberTicker value={42} />, label: 'Family Charters' },
+          ].map((stat) => (
+            <div key={stat.label}>
+              <div style={{ fontSize: '2.5rem', fontWeight: 700, color: 'var(--accent-green)', lineHeight: 1.1 }}>
+                {stat.value}
+              </div>
+              <div style={{ fontSize: '0.75rem', letterSpacing: '2px', textTransform: 'uppercase', color: 'var(--accent-gold)', fontWeight: 700, marginTop: '0.5rem' }}>
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
@@ -118,19 +173,26 @@ export const Home = () => (
             { icon: <HeartHandshake size={32} />, title: "Lifestyle Concierge", desc: "Unrivaled personal management." },
             { icon: <GraduationCap size={32} />, title: "Next-Gen Education", desc: "Preparing heirs for stewardship." }
           ].map((item, idx) => (
-            <motion.div
+            <SpotlightCard
               key={idx}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.55, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -6, borderColor: 'rgba(184, 146, 70, 0.7)', transition: { duration: 0.25 } }}
-              style={{ padding: '3rem 2rem', border: '1px solid rgba(244, 239, 230, 0.22)', textAlign: 'center', background: 'rgba(244, 239, 230, 0.03)' }}
+              spotlightColor="rgba(184, 146, 70, 0.18)"
+              style={{
+                border: '1px solid rgba(244, 239, 230, 0.22)',
+                background: 'rgba(244, 239, 230, 0.03)',
+              }}
             >
-              <div style={{ color: 'var(--accent-gold)', marginBottom: '1.5rem' }}>{item.icon}</div>
-              <h3 style={{ color: 'var(--bg-cream)', marginBottom: '1rem', fontSize: '1.3rem' }}>{item.title}</h3>
-              <p style={{ color: 'var(--bg-cream)', opacity: 0.82, fontSize: '0.92rem' }}>{item.desc}</p>
-            </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                style={{ padding: '3rem 2rem', textAlign: 'center', height: '100%' }}
+              >
+                <div style={{ color: 'var(--accent-gold)', marginBottom: '1.5rem' }}>{item.icon}</div>
+                <h3 style={{ color: 'var(--bg-cream)', marginBottom: '1rem', fontSize: '1.3rem' }}>{item.title}</h3>
+                <p style={{ color: 'var(--bg-cream)', opacity: 0.82, fontSize: '0.92rem' }}>{item.desc}</p>
+              </motion.div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

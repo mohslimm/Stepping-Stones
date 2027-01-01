@@ -5,6 +5,7 @@ import { Home, Discovery, Detail, Insights, About, Contact, AdminDashboard, Admi
 import Header from './components/Header';
 import Footer from './components/Footer';
 import AdminLayout from './components/AdminLayout';
+import { ScrollProgressBar } from './components/KineticPrimitives';
 
 function App() {
   return (
@@ -38,6 +39,7 @@ const PublicLayout = () => {
   const location = useLocation();
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-cream)' }}>
+      <ScrollProgressBar color="#b89246" />
       <Header />
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <motion.div

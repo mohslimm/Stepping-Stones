@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import AdminSidebar from './components/layout/AdminSidebar';
+import { ScrollProgressBar } from './components/KineticPrimitives';
 
 // Client Pages
 import Home from './pages/client/Home';
@@ -24,6 +25,7 @@ const ClientLayout = ({ children }) => {
   const location = useLocation();
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <ScrollProgressBar color="#dc2626" />
       <Navbar />
       <main style={{ flex: 1 }}>
         <motion.div

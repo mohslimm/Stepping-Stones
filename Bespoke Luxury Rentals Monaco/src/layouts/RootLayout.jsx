@@ -3,11 +3,13 @@ import React from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { ScrollProgressBar } from '../components/KineticPrimitives';
 
 const RootLayout = () => {
   const location = useLocation();
   return (
     <div className="layout-client">
+      <ScrollProgressBar color="#0284c7" />
       <Navbar />
       <main className="layout-client-main">
         <motion.div

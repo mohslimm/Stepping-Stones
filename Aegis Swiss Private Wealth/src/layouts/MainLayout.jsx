@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { ScrollProgressBar } from '../components/KineticPrimitives';
 
 const AegisEmblem = ({ size = 40 }) => (
   <svg
@@ -34,6 +35,7 @@ const MainLayout = () => {
   const location = useLocation();
   return (
     <div className="page-wrapper" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <ScrollProgressBar color="#10b981" />
       <header className="glass-panel" style={{ 
         position: 'sticky', top: 0, zIndex: 50, padding: '1.25rem 2rem', 
         borderBottom: '1px solid var(--border-metal)',

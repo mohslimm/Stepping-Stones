@@ -2,6 +2,14 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, ShieldCheck, Scale, Landmark, FileText, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import {
+  KineticText,
+  LuxuryMarquee,
+  NumberTicker,
+  BorderBeamCard,
+  SpotlightCard,
+  ParallaxLayer,
+} from '../../components/KineticPrimitives';
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -97,70 +105,87 @@ const HomePage = () => {
         />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: EASE }}
-            style={{ maxWidth: '820px' }}
-          >
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '6px 14px',
-                borderRadius: '9999px',
-                border: '1px solid var(--border-gold)',
-                background: 'rgba(197, 160, 89, 0.08)',
-                marginBottom: '24px',
-              }}
+          <ParallaxLayer offset={24}>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: EASE }}
+              style={{ maxWidth: '820px' }}
             >
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#4ade80' }} />
-              <span className="eyebrow" style={{ fontSize: '0.65rem' }}>
-                Manhattan · Chambers Tier 1 Corporate Counsel
-              </span>
-            </div>
-
-            <h1
-              style={{
-                fontSize: 'clamp(2.6rem, 5.8vw, 4.6rem)',
-                fontWeight: 600,
-                lineHeight: 1.03,
-                marginBottom: '24px',
-                color: 'var(--text-primary)',
-              }}
-            >
-              Unyielding Advocacy. <br />
-              <span
+              <div
                 style={{
-                  fontStyle: 'italic',
-                  fontWeight: 400,
-                  background: 'linear-gradient(90deg, #f0ede8 0%, #e8c77a 55%, #c5a059 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '6px 14px',
+                  borderRadius: '9999px',
+                  border: '1px solid var(--border-gold)',
+                  background: 'rgba(197, 160, 89, 0.08)',
+                  marginBottom: '24px',
                 }}
               >
-                Boutique
-              </span>{' '}
-              Precision.
-            </h1>
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#4ade80' }} />
+                <span className="eyebrow" style={{ fontSize: '0.65rem' }}>
+                  Manhattan · Chambers Tier 1 Corporate Counsel
+                </span>
+              </div>
 
-            <p style={{ fontSize: '1.125rem', color: 'var(--text-secondary)', maxWidth: '620px', lineHeight: 1.65, marginBottom: '36px', fontWeight: 300 }}>
-              Vanguard &amp; Shield advises founders, boards, and institutional sponsors on high-stakes
-              mergers, regulatory strategy, and bet-the-company litigation.
-            </p>
+              <h1
+                style={{
+                  fontSize: 'clamp(2.6rem, 5.8vw, 4.6rem)',
+                  fontWeight: 600,
+                  lineHeight: 1.03,
+                  marginBottom: '24px',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                <KineticText text="Unyielding Advocacy." /> <br />
+                <span
+                  style={{
+                    fontStyle: 'italic',
+                    fontWeight: 400,
+                    background: 'linear-gradient(90deg, #f0ede8 0%, #e8c77a 55%, #c5a059 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                  }}
+                >
+                  Boutique
+                </span>{' '}
+                Precision.
+              </h1>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
-              <Link to="/contact" className="btn-primary">
-                Schedule Consultation <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link to="/practice-areas" className="btn-secondary">
-                Explore Practice Areas <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-            </div>
-          </motion.div>
+              <p style={{ fontSize: '1.125rem', color: 'var(--text-secondary)', maxWidth: '620px', lineHeight: 1.65, marginBottom: '36px', fontWeight: 300 }}>
+                Vanguard &amp; Shield advises founders, boards, and institutional sponsors on high-stakes
+                mergers, regulatory strategy, and bet-the-company litigation.
+              </p>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
+                <Link to="/contact" className="btn-primary">
+                  Schedule Consultation <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link to="/practice-areas" className="btn-secondary">
+                  Explore Practice Areas <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            </motion.div>
+          </ParallaxLayer>
         </div>
       </section>
+
+      {/* Kinetic Credential Marquee */}
+      <LuxuryMarquee
+        items={[
+          'CROSS-BORDER M&A',
+          'STRATEGIC LITIGATION',
+          'AI & IP GOVERNANCE',
+          'NEW YORK · LONDON · ZURICH',
+          'SOVEREIGN ADVISORY',
+        ]}
+        color="rgba(240, 237, 232, 0.78)"
+        background="#04040a"
+        borderColor="rgba(197, 160, 89, 0.22)"
+        accentDot="#c5a059"
+      />
 
       {/* Metrics Strip */}
       <div style={{ backgroundColor: 'var(--bg-primary)', borderBottom: '1px solid var(--border-subtle)', padding: '32px 0' }}>
@@ -169,10 +194,10 @@ const HomePage = () => {
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '24px', textAlign: 'center' }}
         >
           {[
-            { value: '$50B+', label: 'Closed Transaction Volume' },
+            { value: <NumberTicker value={50} prefix="$" suffix="B+" />, label: 'Closed Transaction Volume' },
             { value: 'Tier 1', label: 'Chambers & Partners' },
-            { value: '98%', label: 'Client Retention Rate' },
-            { value: '< 2h', label: 'Partner Response SLA' },
+            { value: <NumberTicker value={98} suffix="%" />, label: 'Client Retention Rate' },
+            { value: <NumberTicker value={2} prefix="< " suffix="h" />, label: 'Partner Response SLA' },
           ].map((stat) => (
             <div key={stat.label}>
               <div style={{ fontFamily: 'var(--font-header)', fontSize: '2.1rem', fontWeight: 600, color: 'var(--gold-400)', fontVariantNumeric: 'tabular-nums' }}>
@@ -202,46 +227,57 @@ const HomePage = () => {
               const Icon = area.icon;
               const isSelected = area.id === selectedId;
               return (
-                <motion.button
+                <SpotlightCard
                   key={area.id}
-                  type="button"
-                  onClick={() => setSelectedId(area.id)}
-                  aria-pressed={isSelected}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
+                  spotlightColor="rgba(197, 160, 89, 0.16)"
                   style={{
-                    textAlign: 'left',
-                    padding: '28px',
                     borderRadius: '14px',
                     border: isSelected ? '1px solid rgba(197, 160, 89, 0.65)' : '1px solid var(--border-subtle)',
                     background: isSelected ? 'rgba(197, 160, 89, 0.08)' : 'rgba(15, 15, 32, 0.6)',
                     boxShadow: isSelected ? '0 0 32px rgba(197, 160, 89, 0.12)' : 'none',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                    <span
-                      style={{
-                        width: '40px',
-                        height: '40px',
-                        borderRadius: '10px',
-                        border: '1px solid var(--border-gold)',
-                        background: 'rgba(197, 160, 89, 0.1)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Icon size={18} color="#e8c77a" aria-hidden="true" />
-                    </span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--gold-500)' }}>
-                      {area.code}
-                    </span>
-                  </div>
-                  <h3 style={{ fontSize: '1.35rem', marginBottom: '10px', color: 'var(--text-primary)' }}>{area.title}</h3>
-                  <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>{area.shortDesc}</p>
-                </motion.button>
+                  <motion.button
+                    type="button"
+                    onClick={() => setSelectedId(area.id)}
+                    aria-pressed={isSelected}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: idx * 0.06, ease: EASE }}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      textAlign: 'left',
+                      padding: '28px',
+                      background: 'transparent',
+                      border: 'none',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+                      <span
+                        style={{
+                          width: '40px',
+                          height: '40px',
+                          borderRadius: '10px',
+                          border: '1px solid var(--border-gold)',
+                          background: 'rgba(197, 160, 89, 0.1)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <Icon size={18} color="#e8c77a" aria-hidden="true" />
+                      </span>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--gold-500)' }}>
+                        {area.code}
+                      </span>
+                    </div>
+                    <h3 style={{ fontSize: '1.35rem', marginBottom: '10px', color: 'var(--text-primary)' }}>{area.title}</h3>
+                    <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.6 }}>{area.shortDesc}</p>
+                  </motion.button>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -254,39 +290,41 @@ const HomePage = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: EASE }}
-              style={{
-                padding: '28px 32px',
-                borderRadius: '16px',
-                border: '1px solid var(--border-gold)',
-                background: 'var(--bg-surface)',
-                display: 'flex',
-                flexWrap: 'wrap',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '24px',
-              }}
             >
-              <div style={{ maxWidth: '680px' }}>
-                <div className="eyebrow" style={{ marginBottom: '8px' }}>
-                  Active Mandate // {activePractice.title}
-                </div>
-                <p style={{ fontSize: '1.05rem', color: 'var(--text-primary)', fontWeight: 500, marginBottom: '8px' }}>
-                  {activePractice.mandateExample}
-                </p>
-                <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <CheckCircle2 size={15} color="#4ade80" aria-hidden="true" />
-                  <span>{activePractice.scope} · <strong style={{ color: 'var(--gold-400)' }}>{activePractice.timeline}</strong></span>
-                </p>
-              </div>
+              <BorderBeamCard beamColor="#c5a059" background="var(--bg-surface)" borderRadius="16px">
+                <div
+                  style={{
+                    padding: '28px 32px',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '24px',
+                  }}
+                >
+                  <div style={{ maxWidth: '680px' }}>
+                    <div className="eyebrow" style={{ marginBottom: '8px' }}>
+                      Active Mandate // {activePractice.title}
+                    </div>
+                    <p style={{ fontSize: '1.05rem', color: 'var(--text-primary)', fontWeight: 500, marginBottom: '8px' }}>
+                      {activePractice.mandateExample}
+                    </p>
+                    <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <CheckCircle2 size={15} color="#4ade80" aria-hidden="true" />
+                      <span>{activePractice.scope} · <strong style={{ color: 'var(--gold-400)' }}>{activePractice.timeline}</strong></span>
+                    </p>
+                  </div>
 
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                <Link to="/practice-detail" className="btn-secondary">
-                  View Practice Dossier
-                </Link>
-                <Link to="/contact" className="btn-primary">
-                  Retain Counsel <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
+                  <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+                    <Link to="/practice-detail" className="btn-secondary">
+                      View Practice Dossier
+                    </Link>
+                    <Link to="/contact" className="btn-primary">
+                      Retain Counsel <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </BorderBeamCard>
             </motion.div>
           </AnimatePresence>
         </div>
@@ -309,30 +347,34 @@ const HomePage = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '18px' }}>
             {REPRESENTATIVE_MANDATES.map((deal, idx) => (
-              <motion.div
+              <SpotlightCard
                 key={deal.sector}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE }}
+                spotlightColor="rgba(197, 160, 89, 0.16)"
                 style={{
-                  padding: '28px',
                   borderRadius: '14px',
                   border: '1px solid var(--border-subtle)',
                   background: 'rgba(255, 255, 255, 0.02)',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '12px' }}>
-                  <span style={{ fontFamily: 'var(--font-header)', fontSize: '2.2rem', fontWeight: 600, color: 'var(--gold-400)', fontVariantNumeric: 'tabular-nums' }}>
-                    {deal.value}
-                  </span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                    {deal.year}
-                  </span>
-                </div>
-                <h3 style={{ fontSize: '1.15rem', marginBottom: '6px', color: 'var(--text-primary)' }}>{deal.sector}</h3>
-                <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>{deal.role}</p>
-              </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE }}
+                  style={{ padding: '28px' }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '12px' }}>
+                    <span style={{ fontFamily: 'var(--font-header)', fontSize: '2.2rem', fontWeight: 600, color: 'var(--gold-400)', fontVariantNumeric: 'tabular-nums' }}>
+                      {deal.value}
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                      {deal.year}
+                    </span>
+                  </div>
+                  <h3 style={{ fontSize: '1.15rem', marginBottom: '6px', color: 'var(--text-primary)' }}>{deal.sector}</h3>
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>{deal.role}</p>
+                </motion.div>
+              </SpotlightCard>
             ))}
           </div>
         </div>

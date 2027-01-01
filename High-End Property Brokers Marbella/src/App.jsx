@@ -1,5 +1,6 @@
 import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { ScrollProgressBar } from './components/KineticPrimitives';
 
 // Layout Components
 import Navbar from './components/layout/Navbar';
@@ -33,6 +34,7 @@ const PageTransition = ({ children }) => (
 
 const ClientLayout = ({ children }) => (
   <div className="min-h-screen flex flex-col bg-warm-white text-dark-slate">
+    <ScrollProgressBar color="#9a4829" />
     <Navbar />
     <main className="flex-grow relative">
       <PageTransition>{children}</PageTransition>

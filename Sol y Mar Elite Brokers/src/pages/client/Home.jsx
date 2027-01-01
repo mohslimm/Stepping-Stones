@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Search, MapPin, Compass, Euro } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { KineticText, LuxuryMarquee, NumberTicker, SpotlightCard, BorderBeamCard } from '../../components/KineticPrimitives';
 
 const Home = () => {
   const trophyAssets = [
@@ -49,7 +50,7 @@ const Home = () => {
               Balearic Islands &amp; Coastal Estates
             </span>
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-white tracking-tight text-balance mb-6 drop-shadow-lg">
-              The Architecture of Living
+              <KineticText text="The Architecture of Living" delay={0.15} />
             </h1>
             <p className="text-lg md:text-xl text-white/95 font-normal max-w-2xl mx-auto tracking-wide drop-shadow">
               Curating the Mediterranean&apos;s most exclusive off-market coastal sanctuaries for the global elite.
@@ -112,6 +113,19 @@ const Home = () => {
         </div>
       </section>
 
+      <LuxuryMarquee
+        items={[
+          'COSTA DEL SOL',
+          'IBIZA PRIVATE',
+          'MALLORCA CLIFFSIDE',
+          'OFF-MARKET PORTFOLIO',
+        ]}
+        background="#1e3a8a"
+        color="#ffffff"
+        borderColor="rgba(217, 119, 6, 0.35)"
+        accentDot="#d97706"
+      />
+
       {/* Trophy Assets Section */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -134,6 +148,27 @@ const Home = () => {
             </Link>
           </motion.div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-16 pb-12 border-b border-navy/10">
+            <div>
+              <p className="text-3xl md:text-4xl font-serif text-navy font-semibold mb-1">
+                <NumberTicker value={2.8} prefix="€" suffix="B" decimals={1} />
+              </p>
+              <p className="text-xs uppercase tracking-[0.2em] font-sans font-bold text-espresso/65">Coastal Portfolio</p>
+            </div>
+            <div>
+              <p className="text-3xl md:text-4xl font-serif text-navy font-semibold mb-1">
+                <NumberTicker value={34} />
+              </p>
+              <p className="text-xs uppercase tracking-[0.2em] font-sans font-bold text-espresso/65">Off-Market Sanctuaries</p>
+            </div>
+            <div>
+              <p className="text-3xl md:text-4xl font-serif text-navy font-semibold mb-1">
+                <NumberTicker value={100} suffix="%" />
+              </p>
+              <p className="text-xs uppercase tracking-[0.2em] font-sans font-bold text-espresso/65">Discreet Representation</p>
+            </div>
+          </div>
+
           <div className="space-y-28">
             {trophyAssets.map((asset, index) => (
               <motion.div
@@ -144,21 +179,37 @@ const Home = () => {
                 transition={{ duration: 0.75, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className={`flex flex-col ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'} items-center gap-12 md:gap-20`}
               >
-                <motion.div
-                  whileHover={{ y: -6, transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] } }}
-                  className="w-full md:w-3/5 relative group cursor-pointer overflow-hidden rounded-md shadow-lg"
-                >
-                  <Link to={`/property/${asset.id}`}>
-                    <div className="aspect-[4/3] w-full overflow-hidden">
-                      <img
-                        src={asset.image}
-                        alt={asset.title}
-                        className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-out"
-                      />
-                    </div>
-                    <div className="absolute inset-0 bg-navy/10 group-hover:bg-transparent transition-colors duration-500" />
-                  </Link>
-                </motion.div>
+                <div className="w-full md:w-3/5">
+                  {index === 0 ? (
+                    <BorderBeamCard beamColor="#d97706" background="#ffffff" borderRadius="8px" className="shadow-lg">
+                      <SpotlightCard spotlightColor="rgba(217, 119, 6, 0.16)" className="relative group cursor-pointer overflow-hidden rounded-md">
+                        <Link to={`/property/${asset.id}`}>
+                          <div className="aspect-[4/3] w-full overflow-hidden">
+                            <img
+                              src={asset.image}
+                              alt={asset.title}
+                              className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-out"
+                            />
+                          </div>
+                          <div className="absolute inset-0 bg-navy/10 group-hover:bg-transparent transition-colors duration-500" />
+                        </Link>
+                      </SpotlightCard>
+                    </BorderBeamCard>
+                  ) : (
+                    <SpotlightCard spotlightColor="rgba(217, 119, 6, 0.18)" className="relative group cursor-pointer overflow-hidden rounded-md shadow-lg">
+                      <Link to={`/property/${asset.id}`}>
+                        <div className="aspect-[4/3] w-full overflow-hidden">
+                          <img
+                            src={asset.image}
+                            alt={asset.title}
+                            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-1000 ease-out"
+                          />
+                        </div>
+                        <div className="absolute inset-0 bg-navy/10 group-hover:bg-transparent transition-colors duration-500" />
+                      </Link>
+                    </SpotlightCard>
+                  )}
+                </div>
 
                 <div className="w-full md:w-2/5 flex flex-col items-start pr-0 md:pr-8">
                   <span className="text-xs font-sans font-bold text-olive uppercase tracking-widest mb-3">{asset.location}</span>

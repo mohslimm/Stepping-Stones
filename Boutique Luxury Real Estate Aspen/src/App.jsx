@@ -16,6 +16,7 @@ import EditAddForm from './pages/admin/EditAddForm';
 import LeadsInbox from './pages/admin/LeadsInbox';
 
 import './App.css';
+import { ScrollProgressBar } from './components/KineticPrimitives';
 
 const AlpineEmblem = ({ accent = '#c26d3a' }) => (
   <svg
@@ -67,6 +68,7 @@ const MainLayout = () => {
   return (
     <MotionConfig reducedMotion="user">
 <div className="layout-main">
+      <ScrollProgressBar color="#c26d3a" />
       <header className={`navbar ${isOverHero ? 'over-hero' : 'scrolled'}`}>
         <div className="container nav-container">
           <Link to="/" className="brand">
