@@ -68,7 +68,7 @@ const Dashboard = () => {
                 const isDown = Math.random() > 0.7;
                 return (
                    <div key={i} style={{ 
-                      flex: 1, height: \`\${height}%\`, 
+                      flex: 1, height: `${height}%`, 
                       background: isDown ? 'rgba(255,50,50,0.4)' : 'var(--accent-emerald)',
                       opacity: 0.8, transition: 'height 0.5s ease',
                       borderTop: isDown ? 'none' : '1px solid #fff'

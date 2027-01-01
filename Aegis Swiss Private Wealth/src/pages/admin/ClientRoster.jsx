@@ -56,7 +56,7 @@ const ClientRoster = () => {
                       <td style={{ padding: '1.5rem' }}>
                          <span style={{ 
                             display: 'inline-block', padding: '0.25rem 0.75rem', fontSize: '0.75rem',
-                            border: \`1px solid \${client.risk === 'Aggressive' ? 'rgba(255,50,50,0.5)' : 'var(--accent-bronze)'}\`,
+                            border: `1px solid ${client.risk === 'Aggressive' ? 'rgba(255,50,50,0.5)' : 'var(--accent-bronze)'}`,
                             color: client.risk === 'Aggressive' ? '#ff6b6b' : 'var(--accent-bronze)',
                             background: client.risk === 'Aggressive' ? 'rgba(255,50,50,0.1)' : 'rgba(191, 161, 95, 0.05)'
                          }}>{client.risk}</span>
