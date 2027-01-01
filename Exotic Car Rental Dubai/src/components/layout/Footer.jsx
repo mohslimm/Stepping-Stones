@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Twitter, Instagram, MapPin, Phone, Mail } from 'lucide-react';
+import { ApexWingEmblem } from './Navbar';
 import './Footer.css';
 
 const Footer = () => {
@@ -8,7 +9,12 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-brand">
-          <h2 className="neon-text">DESERT APEX</h2>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
+            <ApexWingEmblem size={34} />
+            <h2 style={{ margin: 0, color: '#e4e4e7' }}>
+              DESERT <span className="neon-text">APEX</span>
+            </h2>
+          </div>
           <p className="tagline">The Ultimate Driving Experience in Dubai.</p>
           <div className="social-links">
             <a href="https://mohamedslimani.com" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" className="social-icon"><Instagram size={20} /></a>

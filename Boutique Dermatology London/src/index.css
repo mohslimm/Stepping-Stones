@@ -1,18 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-slate-grey: #708090;
-  --color-soft-blush: #F4C2C2;
-  --color-ivory: #FFFFF0;
+  --color-botanical-ivory: #f7f6f2;
+  --color-deep-sage: #1e3a2f;
+  --color-warm-amber: #b45309;
 
-  --color-background: var(--color-slate-grey);
-  --color-foreground: var(--color-ivory);
-  --color-primary: var(--color-soft-blush);
-  --color-primary-hover: #E2B2B2;
-  /* slightly darker blush */
+  --color-background: var(--color-botanical-ivory);
+  --color-foreground: var(--color-deep-sage);
+  --color-primary: var(--color-warm-amber);
+  --color-primary-hover: #92400e;
 
-  --font-serif: "Libre Baskerville", serif;
-  --font-sans: "Open Sans", sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --font-sans: "DM Sans", sans-serif;
 
   /* Force sharp clinical corners */
   --radius-sm: 0px;

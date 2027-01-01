@@ -151,7 +151,7 @@ const EditAddForm = () => {
                 <div className="media-preview-grid">
                    <div className="media-thumbnail"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" alt="thumb1" /></div>
                    <div className="media-thumbnail"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" alt="thumb2" /></div>
-                   <div className="media-thumbnail"><img src="https://images.unsplash.com/photo-1628155556209-668b5a03e6d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" alt="thumb3" /></div>
+                   <div className="media-thumbnail"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80" alt="thumb3" /></div>
                    <div className="media-thumbnail more-overlay">+39</div>
                 </div>
               </div>

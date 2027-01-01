@@ -33,7 +33,17 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to right, rgba(20, 20, 20, 0.7) 0%, rgba(20, 20, 20, 0.3) 100%);
+    background: linear-gradient(to right, rgba(15, 76, 92, 0.88) 0%, rgba(15, 76, 92, 0.48) 100%);
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: #e8b4a8;
+    font-weight: 600;
+    margin-bottom: 1rem;
 }
 
 .hero-content {
@@ -72,13 +82,12 @@
     display: flex;
     align-items: center;
     gap: 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(226, 173, 160, 0.45);
+    background: rgba(15, 76, 92, 0.82);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    color: white;
+    color: #fdfaf7;
     border-radius: 100px;
-    animation: floatUp 1s ease-out backwards 0.5s;
 }
 
 @keyframes floatUp {
@@ -114,11 +123,11 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-weight: 500;
+    font-weight: 600;
     text-transform: uppercase;
     font-size: 0.85rem;
     letter-spacing: 0.05em;
-    color: var(--color-accent);
+    color: #e8b4a8;
     transition: opacity 0.3s;
 }
 
@@ -152,8 +161,8 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--color-accent);
-    font-weight: 500;
+    color: var(--color-accent-dark);
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-size: 0.9rem;
@@ -172,7 +181,8 @@
 }
 
 .treatment-card {
-    background: white;
+    background: #ffffff;
+    border: 1px solid rgba(15, 76, 92, 0.1);
     border-radius: var(--border-radius-soft);
     overflow: hidden;
     box-shadow: var(--shadow-subtle);
@@ -190,9 +200,10 @@
 
 .treatment-category {
     font-size: 0.75rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-accent);
+    letter-spacing: 0.12em;
+    color: var(--color-accent-dark);
     display: block;
     margin-bottom: 0.5rem;
 }

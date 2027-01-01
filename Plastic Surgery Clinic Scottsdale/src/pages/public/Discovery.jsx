@@ -1,7 +1,27 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Filter, ArrowRight } from 'lucide-react';
 import './Discovery.css';
+
+const discoveryGridVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const discoveryCardVariants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
 export default function Discovery() {
   const [activeTab, setActiveTab] = useState('Face');
@@ -59,21 +79,34 @@ export default function Discovery() {
             <span className="results-count">{filteredProcedures.length} Procedures</span>
           </div>
 
-          <div className="procedures-grid">
-            {filteredProcedures.map((proc, index) => (
-              <Link to={`/procedure/${proc.id}`} key={proc.id} className="procedure-list-card" style={{ animationDelay: `${index * 0.1}s` }}>
-                <div className="proc-card-header">
-                  <h3 className="proc-name">{proc.name}</h3>
-                  <ArrowRight className="proc-arrow" size={20} />
-                </div>
-                <p className="proc-desc">{proc.desc}</p>
-                <div className="proc-meta">
-                  <span className="meta-item"><strong>Duration:</strong> {proc.time}</span>
-                  <span className="meta-item"><strong>Recovery:</strong> {proc.recovery}</span>
-                </div>
-              </Link>
+          <motion.div
+            key={activeTab}
+            className="procedures-grid"
+            variants={discoveryGridVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {filteredProcedures.map((proc) => (
+              <motion.div
+                key={proc.id}
+                variants={discoveryCardVariants}
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.25 }}
+              >
+                <Link to={`/procedure/${proc.id}`} className="procedure-list-card">
+                  <div className="proc-card-header">
+                    <h3 className="proc-name">{proc.name}</h3>
+                    <ArrowRight className="proc-arrow" size={20} />
+                  </div>
+                  <p className="proc-desc">{proc.desc}</p>
+                  <div className="proc-meta">
+                    <span className="meta-item"><strong>Duration:</strong> {proc.time}</span>
+                    <span className="meta-item"><strong>Recovery:</strong> {proc.recovery}</span>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </main>
       </div>
     </div>

@@ -41,7 +41,7 @@ export default function SkinJournal() {
           
           <div 
             className="order-1 lg:order-2 aspect-[4/3] bg-cover bg-center relative overflow-hidden" 
-            style={{ backgroundImage: "url('https://images.unsplash.com/photo-1533681436852-0bb152ce719b?auto=format&fit=crop&q=80')" }}
+            style={{ backgroundImage: "url('https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1200&q=80')" }}
           >
             <div className="absolute inset-0 bg-foreground/10 mix-blend-overlay" />
            <div className="absolute bottom-6 right-6 text-background/80 font-sans tracking-widest text-xs uppercase rotate-90 origin-bottom-right z-10">
@@ -59,7 +59,7 @@ export default function SkinJournal() {
           <article className="group cursor-pointer">
             <div 
               className="aspect-[3/2] bg-cover bg-center mb-8 overflow-hidden relative" 
-              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1616683693504-3ea7e9ad6ece?auto=format&fit=crop&q=80')" }}
+              style={{ backgroundImage: "url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=80')" }}
             >
               <div className="absolute inset-0 bg-background/20 opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
             </div>

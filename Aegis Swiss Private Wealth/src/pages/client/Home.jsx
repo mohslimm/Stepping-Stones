@@ -3,6 +3,26 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Shield, Fingerprint } from 'lucide-react';
 import { useState } from 'react';
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
 const Home = () => {
   const navigate = useNavigate();
   const [authenticating, setAuthenticating] = useState(false);
@@ -15,28 +35,26 @@ const Home = () => {
   };
 
   return (
-    <div style={{ position: 'relative', width: '100%', minHeight: '80vh', display: 'flex', alignItems: 'center' }}>
-      
-      {/* 3D Abstract Topographic Mesh Background Simulation */}
+    <div style={{ position: 'relative', width: '100%', minHeight: '88vh', display: 'flex', alignItems: 'center', padding: '5rem 0', overflow: 'hidden' }}>
+
+      {/* Subtle Architectural Background Image with Deep Alpine Slate Overlay */}
       <div style={{
-        position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: -1,
-        background: 'radial-gradient(circle at 50% 50%, rgba(13, 14, 18, 0.4) 0%, rgba(13, 14, 18, 1) 100%)',
-        overflow: 'hidden'
-      }}>
-        <div style={{
-          position: 'absolute', width: '200%', height: '200%', top: '-50%', left: '-50%',
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E")`,
-          opacity: 0.15,
-          animation: 'drift 60s linear infinite',
-        }}></div>
-      </div>
-      
+        position: 'absolute', inset: 0, zIndex: -2,
+        backgroundImage: 'url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        filter: 'saturate(0.35) contrast(1.08)',
+      }} />
+      <div style={{
+        position: 'absolute', inset: 0, zIndex: -1,
+        background: 'linear-gradient(180deg, rgba(8, 16, 18, 0.80) 0%, rgba(8, 16, 18, 0.88) 55%, #081012 100%)',
+      }} />
+      <div style={{
+        position: 'absolute', inset: 0, zIndex: -1,
+        background: 'radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.08) 0%, transparent 55%)',
+      }} />
+
       <style dangerouslySetInnerHTML={{__html: `
-        @keyframes drift {
-          0% { transform: rotate(0deg) scale(1); }
-          50% { transform: rotate(180deg) scale(1.1); }
-          100% { transform: rotate(360deg) scale(1); }
-        }
         @keyframes scan {
           0% { top: 0; opacity: 0; }
           10% { opacity: 1; }
@@ -46,43 +64,163 @@ const Home = () => {
       `}} />
 
       <div className="container" style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-        
-        <div style={{ marginBottom: '2rem' }} className="animate-fade-in delay-100">
-          <Shield size={48} style={{ color: 'var(--accent-emerald)', opacity: 0.8, filter: 'drop-shadow(0 0 10px rgba(0,192,127,0.3))' }} />
-        </div>
 
-        <motion.h1 style={{ 
-          fontSize: 'clamp(3rem, 6vw, 5rem)', fontWeight: 400, 
-          letterSpacing: '-0.02em', lineHeight: 1.1, marginBottom: '1.5rem',
-          textShadow: '0 10px 30px rgba(0,0,0,0.5)'
-        }} className="animate-fade-in delay-200" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>
-          Generational Wealth,<br/><span style={{ color: 'var(--accent-bronze)' }}>Engineered.</span>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            marginBottom: '1.75rem',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.65rem',
+            padding: '0.45rem 1rem',
+            border: '1px solid rgba(16, 185, 129, 0.35)',
+            background: 'rgba(8, 16, 18, 0.65)',
+          }}
+        >
+          <Shield size={18} style={{ color: 'var(--accent-emerald)' }} />
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', letterSpacing: '0.18em', color: 'var(--accent-emerald)', textTransform: 'uppercase' }}>
+            FINMA Regulated • Swiss Tier-1 Custody
+          </span>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            fontSize: 'clamp(3.25rem, 6.5vw, 5.25rem)',
+            fontWeight: 400,
+            letterSpacing: '-0.02em',
+            lineHeight: 1.06,
+            marginBottom: '1.5rem',
+            color: '#f8fafc',
+            textShadow: '0 10px 30px rgba(0,0,0,0.6)',
+          }}
+        >
+          Generational Wealth,<br />
+          <span style={{ color: '#d4af37', fontStyle: 'italic' }}>Engineered.</span>
         </motion.h1>
-        
-        <p style={{ 
-          fontSize: '1.125rem', color: 'var(--text-slate)', maxWidth: '600px', 
-          margin: '0 auto 4rem', letterSpacing: '0.02em', lineHeight: 1.8
-        }} className="animate-fade-in delay-300">
-          Aegis Swiss Private Wealth operates at the nexus of heritage and highly-secure quantitative structuring. Invite-only access for elite global families.
-        </p>
 
-        <div className="animate-fade-in delay-100" style={{ position: 'relative' }}>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            fontSize: '1.125rem',
+            color: '#cbd5e1',
+            maxWidth: '620px',
+            margin: '0 auto 3.25rem',
+            letterSpacing: '0.015em',
+            lineHeight: 1.8,
+          }}
+        >
+          Aegis Swiss Private Wealth operates at the nexus of heritage and highly-secure quantitative structuring. Invite-only access for elite global families.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', marginBottom: '4.5rem' }}
+        >
           {authenticating ? (
-            <div className="glass-panel" style={{ 
-               padding: '2rem 4rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem',
-               border: '1px solid var(--accent-emerald)', boxShadow: '0 0 20px rgba(0,192,127,0.2)',
-               position: 'relative', overflow: 'hidden'
+            <div className="glass-panel" style={{
+              padding: '2rem 4rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem',
+              border: '1px solid var(--accent-emerald)', boxShadow: '0 0 24px rgba(16, 185, 129, 0.25)',
+              position: 'relative', overflow: 'hidden',
             }}>
-               <div style={{ position: 'absolute', left: 0, width: '100%', height: '2px', background: 'var(--accent-emerald)', boxShadow: '0 0 10px var(--accent-emerald)', animation: 'scan 2s linear infinite' }}></div>
-               <Fingerprint size={40} style={{ color: 'var(--accent-emerald)' }} />
-               <span style={{ fontFamily: 'monospace', color: 'var(--accent-emerald)', letterSpacing: '0.1em' }}>BIOMETRIC AUTHENTICATION...</span>
+              <div style={{ position: 'absolute', left: 0, width: '100%', height: '2px', background: 'var(--accent-emerald)', boxShadow: '0 0 10px var(--accent-emerald)', animation: 'scan 2s linear infinite' }} />
+              <Fingerprint size={40} style={{ color: 'var(--accent-emerald)' }} />
+              <span style={{ fontFamily: 'var(--font-mono)', color: '#f8fafc', letterSpacing: '0.12em', fontSize: '0.85rem' }}>
+                BIOMETRIC AUTHENTICATION...
+              </span>
             </div>
           ) : (
-            <button onClick={handleSecureLogin} className="btn-primary" style={{ padding: '1.5rem 3rem', fontSize: '1rem', border: '1px solid var(--accent-emerald)', color: 'var(--accent-emerald)' }}>
-              Secure Client Portal
-            </button>
+            <>
+              <motion.button
+                whileHover={{ y: -2, scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
+                onClick={handleSecureLogin}
+                style={{
+                  padding: '1.1rem 2.5rem',
+                  fontSize: '0.9rem',
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  background: 'linear-gradient(135deg, #d4af37, #e8cc6b)',
+                  color: '#081012',
+                  fontWeight: 600,
+                  border: 'none',
+                  borderRadius: '2px',
+                  cursor: 'pointer',
+                  boxShadow: '0 10px 28px rgba(212, 175, 55, 0.22)',
+                }}
+              >
+                Secure Client Portal
+              </motion.button>
+              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.99 }}>
+                <Link
+                  to="/services"
+                  style={{
+                    padding: '1.1rem 2.5rem',
+                    fontSize: '0.9rem',
+                    letterSpacing: '0.1em',
+                    textTransform: 'uppercase',
+                    border: '1px solid rgba(248, 250, 252, 0.35)',
+                    background: 'rgba(8, 16, 18, 0.55)',
+                    color: '#f8fafc',
+                    borderRadius: '2px',
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    fontWeight: 500,
+                  }}
+                >
+                  Explore Mandates
+                </Link>
+              </motion.div>
+            </>
           )}
-        </div>
+        </motion.div>
+
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', width: '100%', maxWidth: '1020px', textAlign: 'left' }}
+        >
+          {[
+            { label: '01 / ZURICH CUSTODY', title: 'Sovereign Asset Protection', desc: 'Multi-jurisdictional ring-fencing and Swiss Tier-1 custodial architecture for ultra-high-net-worth families.' },
+            { label: '02 / QUANTITATIVE ALPHA', title: 'Bespoke Portfolio Structuring', desc: 'Asymmetric downside hedging, private credit sleeves, and tax-efficient cross-border allocation.' },
+            { label: '03 / INTERGENERATIONAL', title: 'Legacy & Trust Governance', desc: 'Dedicated family office charters, succession frameworks, and private philanthropic foundations.' },
+          ].map((item) => (
+            <motion.div
+              key={item.label}
+              variants={cardVariants}
+              whileHover={{ y: -6, borderColor: 'rgba(16, 185, 129, 0.55)', transition: { duration: 0.25 } }}
+              style={{
+                padding: '2rem',
+                borderRadius: '4px',
+                background: 'rgba(15, 27, 31, 0.84)',
+                backdropFilter: 'blur(12px)',
+                border: '1px solid rgba(212, 175, 55, 0.28)',
+                boxShadow: '0 16px 40px rgba(0, 0, 0, 0.35)',
+              }}
+            >
+              <div style={{ fontSize: '0.72rem', letterSpacing: '0.16em', color: '#10b981', fontFamily: 'var(--font-mono)', marginBottom: '0.75rem' }}>
+                {item.label}
+              </div>
+              <h3 style={{ fontSize: '1.45rem', color: '#f8fafc', marginBottom: '0.7rem', fontWeight: 400, fontFamily: 'var(--font-serif)' }}>
+                {item.title}
+              </h3>
+              <p style={{ fontSize: '0.92rem', color: '#cbd5e1', lineHeight: 1.7 }}>
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
+        </motion.div>
 
       </div>
     </div>

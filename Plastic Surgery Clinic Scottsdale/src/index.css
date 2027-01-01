@@ -1,24 +1,24 @@
 :root {
-  /* Colors */
-  --color-desert-sand: #F4A460;
-  --color-desert-sand-light: #f7bb87;
-  --color-desert-sand-dark: #cc8447;
-  --color-obsidian-black: #0B0C10;
-  --color-obsidian-black-light: #1f2833;
-  --color-warm-white: #FAF9F6;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-800: #1f2937;
+  /* Colors - Desert Obsidian, Sandstone, Warm Alabaster */
+  --color-desert-sand: #d4a373;
+  --color-desert-sand-light: #e5be96;
+  --color-desert-sand-dark: #8f5c2c;
+  --color-obsidian-black: #12100e;
+  --color-obsidian-black-light: #28231f;
+  --color-warm-white: #faf7f2;
+  --color-gray-100: #f2ede5;
+  --color-gray-200: #e2dacd;
+  --color-gray-300: #cfc4b3;
+  --color-gray-400: #5c534a;
+  --color-gray-800: #2a2521;
   
   /* Typography */
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Roboto', sans-serif;
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'Manrope', sans-serif;
   
   /* Layout & Corners */
   --radius-sm: 4px;
-  --radius-md: 8px; /* For larger elements optionally, but preferred 4px */
+  --radius-md: 8px;
   --transition-fast: 0.2s ease-in-out;
   --transition-normal: 0.3s ease-in-out;
 }
@@ -71,7 +71,7 @@ button {
   color: var(--color-warm-white);
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-sm);
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: 0.875rem;
@@ -91,7 +91,7 @@ button {
   border: 1px solid var(--color-obsidian-black);
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-sm);
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: 0.875rem;

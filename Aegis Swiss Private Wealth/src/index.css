@@ -1,19 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
-
 :root {
-  /* Colors */
-  --bg-obsidian: #0D0E12;
-  --bg-obsidian-light: #16181D;
-  --accent-bronze: #BFA15F;
-  --accent-emerald: #00C07F;
-  --text-pearl: #F5F5F7;
-  --text-slate: #8A8D93;
-  --border-metal: rgba(255, 255, 255, 0.1);
-  --border-emerald: rgba(0, 192, 127, 0.3);
+  /* Colors - Deep Alpine Slate, Emerald & Warm Gold */
+  --bg-obsidian: #081012;
+  --bg-obsidian-light: #0f1b1f;
+  --accent-bronze: #d4af37;
+  --accent-gold: #d4af37;
+  --accent-emerald: #10b981;
+  --text-pearl: #f8fafc;
+  --text-slate: #cbd5e1;
+  --border-metal: rgba(248, 250, 252, 0.14);
+  --border-emerald: rgba(16, 185, 129, 0.35);
 
   /* Typography */
-  --font-serif: 'Cormorant Garamond', serif;
+  --font-serif: 'Instrument Serif', serif;
   --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
   /* Layout */
   --spacing-sm: 0.5rem;
@@ -74,9 +74,9 @@ button {
 
 /* Glassmorphism Classes */
 .glass-panel {
-  background: rgba(22, 24, 29, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(15, 27, 31, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-metal);
   border-radius: var(--radius-sharp);
 }

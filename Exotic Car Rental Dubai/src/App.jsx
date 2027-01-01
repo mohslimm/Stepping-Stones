@@ -1,5 +1,5 @@
-import { MotionConfig } from 'framer-motion';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { MotionConfig, motion } from 'framer-motion';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 
 // Layout Components
 import Navbar from './components/layout/Navbar';
@@ -20,15 +20,25 @@ import FleetManager from './pages/admin/FleetManager';
 import CarForm from './pages/admin/CarForm';
 import LeadsInbox from './pages/admin/LeadsInbox';
 
-const ClientLayout = ({ children }) => (
-  <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-    <Navbar />
-    <main style={{ flex: 1 }}>
-      {children}
-    </main>
-    <Footer />
-  </div>
-);
+const ClientLayout = ({ children }) => {
+  const location = useLocation();
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Navbar />
+      <main style={{ flex: 1 }}>
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {children}
+        </motion.div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
 
 const AdminLayout = ({ children }) => (
   <div style={{ minHeight: '100vh', display: 'flex' }}>

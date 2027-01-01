@@ -4,6 +4,23 @@ import { Link } from 'react-router-dom';
 import { Search, MapPin, ArrowRight, Bed, Bath, Square } from 'lucide-react';
 import './Home.css';
 
+const staggerList = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12 },
+  },
+};
+
+const cardReveal = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
 const Home = () => {
   return (
     <div className="home-page animate-fade-in">
@@ -29,9 +46,9 @@ const Home = () => {
               <MapPin className="search-icon" size={20} />
               <input type="text" placeholder="Discover Aspen (e.g. Red Mountain, Snowmass)..." />
             </div>
-            <button className="btn-primary search-btn">
+            <Link to="/discovery" className="btn-primary search-btn">
               <Search size={18} /> Search
-            </button>
+            </Link>
           </div>
         </div>
       </motion.section>
@@ -43,59 +60,71 @@ const Home = () => {
           <Link to="/discovery" className="view-all-link">View Portfolio <ArrowRight size={18} /></Link>
         </div>
 
-        <div className="listing-grid">
+        <motion.div
+          className="listing-grid"
+          variants={staggerList}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           {/* Listing Card 1 */}
-          <Link to="/property/red-mountain" className="card listing-card">
-            <div className="listing-image-wrapper">
-              <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Red Mountain Peak Estate" className="listing-image" />
-              <div className="listing-badge">Exclusive</div>
-            </div>
-            <div className="listing-details">
-              <h3>Red Mountain Peak Estate</h3>
-              <p className="listing-location">Red Mountain, Aspen</p>
-              <div className="listing-price">$32,500,000</div>
-              <div className="listing-specs">
-                <span><Bed size={16}/> 6 Beds</span>
-                <span><Bath size={16}/> 8 Baths</span>
-                <span><Square size={16}/> 12,400 sqft</span>
+          <motion.div variants={cardReveal} whileHover={{ y: -6, transition: { duration: 0.25 } }}>
+            <Link to="/property/red-mountain" className="card listing-card">
+              <div className="listing-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Red Mountain Peak Estate" className="listing-image" />
+                <div className="listing-badge">Exclusive</div>
               </div>
-            </div>
-          </Link>
+              <div className="listing-details">
+                <h3>Red Mountain Peak Estate</h3>
+                <p className="listing-location">Red Mountain, Aspen</p>
+                <div className="listing-price">$32,500,000</div>
+                <div className="listing-specs">
+                  <span><Bed size={16}/> 6 Beds</span>
+                  <span><Bath size={16}/> 8 Baths</span>
+                  <span><Square size={16}/> 12,400 sqft</span>
+                </div>
+              </div>
+            </Link>
+          </motion.div>
 
           {/* Listing Card 2 */}
-          <Link to="/property/snowmass" className="card listing-card">
-            <div className="listing-image-wrapper">
-              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Snowmass Ski-in Estate" className="listing-image" />
-            </div>
-            <div className="listing-details">
-              <h3>Snowmass Ski-in Estate</h3>
-              <p className="listing-location">Snowmass Village</p>
-              <div className="listing-price">$18,900,000</div>
-              <div className="listing-specs">
-                <span><Bed size={16}/> 5 Beds</span>
-                <span><Bath size={16}/> 6 Baths</span>
-                <span><Square size={16}/> 8,200 sqft</span>
+          <motion.div variants={cardReveal} whileHover={{ y: -6, transition: { duration: 0.25 } }}>
+            <Link to="/property/snowmass" className="card listing-card">
+              <div className="listing-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Snowmass Ski-in Estate" className="listing-image" />
               </div>
-            </div>
-          </Link>
+              <div className="listing-details">
+                <h3>Snowmass Ski-in Estate</h3>
+                <p className="listing-location">Snowmass Village</p>
+                <div className="listing-price">$18,900,000</div>
+                <div className="listing-specs">
+                  <span><Bed size={16}/> 5 Beds</span>
+                  <span><Bath size={16}/> 6 Baths</span>
+                  <span><Square size={16}/> 8,200 sqft</span>
+                </div>
+              </div>
+            </Link>
+          </motion.div>
 
           {/* Listing Card 3 */}
-          <Link to="/property/downtown" className="card listing-card">
-            <div className="listing-image-wrapper">
-              <img src="https://images.unsplash.com/photo-1628155556209-668b5a03e6d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Downtown Aspen Penthouse" className="listing-image" />
-            </div>
-            <div className="listing-details">
-              <h3>Downtown Aspen Penthouse</h3>
-              <p className="listing-location">Downtown Aspen</p>
-              <div className="listing-price">$14,250,000</div>
-              <div className="listing-specs">
-                <span><Bed size={16}/> 4 Beds</span>
-                <span><Bath size={16}/> 4.5 Baths</span>
-                <span><Square size={16}/> 4,500 sqft</span>
+          <motion.div variants={cardReveal} whileHover={{ y: -6, transition: { duration: 0.25 } }}>
+            <Link to="/property/downtown" className="card listing-card">
+              <div className="listing-image-wrapper">
+                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80" alt="Downtown Aspen Penthouse" className="listing-image" />
               </div>
-            </div>
-          </Link>
-        </div>
+              <div className="listing-details">
+                <h3>Downtown Aspen Penthouse</h3>
+                <p className="listing-location">Downtown Aspen</p>
+                <div className="listing-price">$14,250,000</div>
+                <div className="listing-specs">
+                  <span><Bed size={16}/> 4 Beds</span>
+                  <span><Bath size={16}/> 4.5 Baths</span>
+                  <span><Square size={16}/> 4,500 sqft</span>
+                </div>
+              </div>
+            </Link>
+          </motion.div>
+        </motion.div>
       </motion.section>
 
       {/* Philosophy Section */}
@@ -108,7 +137,7 @@ const Home = () => {
               <Link to="/about" className="btn-secondary">Meet Our Team</Link>
             </div>
             <div className="philosophy-image-wrapper">
-              <img src="https://images.unsplash.com/photo-1551524164-687a40fb6425?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Aspen mountains" className="philosophy-image" />
+              <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1600&q=80" alt="Aspen mountains" className="philosophy-image" />
             </div>
           </div>
         </div>

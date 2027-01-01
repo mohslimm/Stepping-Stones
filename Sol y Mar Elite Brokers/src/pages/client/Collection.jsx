@@ -24,7 +24,7 @@ const Collection = () => {
       location: "Golden Mile",
       price: "€ 14,900,000",
       beds: 5, baths: 5, build: 850,
-      image: "https://images.unsplash.com/photo-1600607687931-cebf1a8c5eb9?auto=format&fit=crop&w=1200&q=80",
+      image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=80",
       category: "The Golden Mile",
       span: "md:col-span-1 md:row-span-1"
     },

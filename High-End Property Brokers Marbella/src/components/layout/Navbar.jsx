@@ -2,6 +2,56 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, User, Phone, Globe } from 'lucide-react';
 import { useState } from 'react';
 
+export const AndalusianArchEmblem = ({ className = 'w-10 h-10', light = false }) => (
+  <svg
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    {/* Outer Limestone / Olive Frame */}
+    <rect
+      x="3"
+      y="3"
+      width="42"
+      height="42"
+      rx="10"
+      stroke={light ? '#faf5ee' : '#2f3e2e'}
+      strokeWidth="1.75"
+      fill={light ? 'rgba(250, 245, 238, 0.06)' : 'rgba(154, 72, 41, 0.06)'}
+    />
+    {/* Andalusian Horseshoe Arch */}
+    <path
+      d="M14 38V24C14 16.82 18.48 12 24 12C29.52 12 34 16.82 34 24V38"
+      stroke={light ? '#faf5ee' : '#2f3e2e'}
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+    <path
+      d="M18 38V25C18 19.8 20.69 16.5 24 16.5C27.31 16.5 30 19.8 30 25V38"
+      stroke="#9a4829"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+    {/* Rising Andalusian Sun */}
+    <circle cx="24" cy="24" r="3.5" fill="#9a4829" />
+    <path
+      d="M24 18.2V16.8M28.1 19.9L29.1 18.9M19.9 19.9L18.9 18.9"
+      stroke={light ? '#d49b57' : '#9a4829'}
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+    {/* Threshold Line */}
+    <path
+      d="M11 38H37"
+      stroke={light ? '#faf5ee' : '#2f3e2e'}
+      strokeWidth="1.75"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
@@ -25,8 +75,8 @@ const Navbar = () => {
       <div className="bg-dark-slate text-warm-white py-2 px-4 hidden md:block">
         <div className="container flex justify-between items-center text-xs tracking-widest uppercase">
           <div className="flex gap-6">
-            <span className="flex items-center gap-2"><Phone size={12} className="text-gold" /> +34 952 000 000</span>
-            <span className="flex items-center gap-2"><Globe size={12} className="text-gold" /> Marbella, Spain</span>
+            <span className="flex items-center gap-2"><Phone size={12} className="text-gold" /> +34 952 840 120</span>
+            <span className="flex items-center gap-2"><Globe size={12} className="text-gold" /> Golden Mile, Marbella</span>
           </div>
           <div className="flex gap-4">
             <Link to="/admin" className="hover:text-gold transition-colors flex items-center gap-2" title="Agent Login">
@@ -38,15 +88,19 @@ const Navbar = () => {
 
       {/* Main Nav */}
       <div className="container py-4 flex items-center justify-between">
-        <Link to="/" className="text-2xl font-header text-dark-slate leading-none">
-          Sol y Mar<br/><span className="text-sm tracking-widest text-terracotta uppercase font-body font-bold">Elite Brokers</span>
+        <Link to="/" className="flex items-center gap-3 group" style={{ textDecoration: 'none' }}>
+          <AndalusianArchEmblem className="w-10 h-10 transition-transform duration-300 group-hover:scale-105" />
+          <div className="leading-none">
+            <span className="text-2xl font-header text-dark-slate block">Alhambra Estates</span>
+            <span className="text-xs tracking-widest text-terracotta uppercase font-body font-bold mt-1 block">Marbella Brokers</span>
+          </div>
         </Link>
-        
+
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
+            <Link
+              key={link.name}
               to={link.path}
               className={`text-sm tracking-wide uppercase font-bold transition-colors duration-300 ${location.pathname === link.path ? 'text-terracotta' : 'text-dark-slate hover:text-terracotta'}`}
             >
@@ -57,7 +111,7 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Toggle */}
-        <button className="md:hidden text-dark-slate" onClick={() => setIsOpen(!isOpen)}>
+        <button className="md:hidden text-dark-slate" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle Menu">
           {isOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
@@ -66,8 +120,8 @@ const Navbar = () => {
       {isOpen && (
         <div className="md:hidden absolute top-full left-0 w-full bg-white border-b border-dark-slate/10 py-4 px-4 flex flex-col gap-4 shadow-lg">
           {navLinks.map((link) => (
-            <Link 
-              key={link.name} 
+            <Link
+              key={link.name}
               to={link.path}
               onClick={() => setIsOpen(false)}
               className="text-sm tracking-wide uppercase font-bold text-dark-slate hover:text-terracotta block py-2"

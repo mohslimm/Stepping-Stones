@@ -1,7 +1,7 @@
 .header {
     position: sticky;
     top: 0;
-    background-color: rgba(250, 249, 246, 0.95);
+    background-color: rgba(250, 247, 242, 0.95);
     backdrop-filter: blur(10px);
     z-index: 100;
     border-bottom: 1px solid var(--color-gray-200);
@@ -16,21 +16,33 @@
 
 .logo {
     display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-emblem {
+    flex-shrink: 0;
+}
+
+.logo-wordmark {
+    display: flex;
     flex-direction: column;
 }
 
 .logo-text {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     letter-spacing: 1px;
     color: var(--color-obsidian-black);
+    line-height: 1.1;
 }
 
 .logo-subtext {
-    font-size: 0.75rem;
-    letter-spacing: 2px;
+    font-size: 0.7rem;
+    letter-spacing: 2.2px;
     text-transform: uppercase;
     color: var(--color-desert-sand-dark);
+    font-weight: 600;
 }
 
 .nav {
@@ -69,14 +81,14 @@
 
 .main-content {
     min-height: calc(100vh - 80px - 300px);
-    /* header and footer approx */
 }
 
 .footer {
     background-color: var(--color-obsidian-black);
     color: var(--color-warm-white);
-    padding: 4rem 0;
+    padding: 4rem 0 6.5rem;
     margin-top: 4rem;
+    border-top: 2px solid var(--color-desert-sand);
 }
 
 .footer-container {
@@ -85,9 +97,26 @@
     gap: 2rem;
 }
 
-.footer-title {
-    font-size: 1.5rem;
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-bottom: 1rem;
+}
+
+.footer-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.15rem;
+    color: var(--color-warm-white);
+}
+
+.footer-subbrand {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-desert-sand);
+    font-weight: 600;
 }
 
 .footer-subtitle {
@@ -97,18 +126,24 @@
     letter-spacing: 1px;
     margin-bottom: 1rem;
     color: var(--color-desert-sand);
+    font-weight: 600;
 }
 
 .footer-text,
 .footer-link {
-    color: var(--color-gray-400);
+    color: #d6cfc7;
     margin-bottom: 0.5rem;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     display: block;
 }
 
+.footer-link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 .footer-link:hover {
-    color: var(--color-desert-sand);
+    color: var(--color-desert-sand-light);
 }
 
 @media (max-width: 768px) {
@@ -132,5 +167,9 @@
 
     .nav-open {
         display: flex;
+    }
+
+    .footer {
+        padding: 3.5rem 0 7rem;
     }
 }

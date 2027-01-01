@@ -39,7 +39,7 @@ const Discovery = () => {
            {[1, 2, 3, 4, 5, 6].map((item) => (
              <div className="card property-card" key={item}>
               <div className="card-image-wrap">
-                <img src={`https://images.unsplash.com/photo-1600596542815-ffad4c1539a${item % 10}?auto=format&fit=crop&q=80`} alt={`Property ${item}`} />
+                <img src={["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80","https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80","https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1200&q=80","https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80"][item % 4]} alt={`Property ${item}`} />
               </div>
               <div className="card-content">
                 <h3 className="property-title">{activeTab === 'All' ? 'Luxury Villa' : activeTab} Estate</h3>

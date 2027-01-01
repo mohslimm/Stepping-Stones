@@ -1,24 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Brand Colors */
-  --bg-primary: #F4F6F6; /* Alpine White */
-  --accent-primary: #2E4A3D; /* Forest Green */
-  --accent-secondary: #5C4033; /* Timber Brown */
-  --text-primary: #333333; /* Charcoal */
-  --bg-surface: #FFFFFF;
-  --text-muted: #666666;
-  --border-light: rgba(0, 0, 0, 0.08);
+  /* Brand Colors - Alpine Timber Charcoal, Warm Alabaster, Brushed Copper */
+  --bg-primary: #f5efe6;
+  --accent-primary: #141210;
+  --accent-secondary: #c26d3a;
+  --text-primary: #141210;
+  --bg-surface: #fbf8f3;
+  --text-muted: #524b44;
+  --border-light: rgba(20, 18, 16, 0.12);
   
   /* Typography */
-  --font-heading: 'Lora', serif;
-  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   
   /* Radii & Shadows */
   --radius-md: 6px;
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 4px 12px rgba(20, 18, 16, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 18, 16, 0.1);
+  --shadow-hover: 0 14px 34px rgba(20, 18, 16, 0.14);
   
   /* Transitions */
   --transition-fast: 0.2s ease-in-out;
@@ -87,7 +87,7 @@ button {
 /* Utility Components */
 .btn-primary {
   background-color: var(--accent-primary);
-  color: white;
+  color: #f5efe6;
   padding: 0.75rem 1.5rem;
   border: none;
   border-radius: var(--radius-md);
@@ -100,10 +100,10 @@ button {
 }
 
 .btn-primary:hover {
-  background-color: var(--text-primary);
+  background-color: var(--accent-secondary);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
-  color: white; /* preserve text color on hover */
+  color: #141210;
 }
 
 .btn-secondary {
@@ -122,7 +122,7 @@ button {
 
 .btn-secondary:hover {
   background-color: var(--accent-primary);
-  color: white;
+  color: #f5efe6;
 }
 
 .card {
@@ -147,19 +147,20 @@ input, select, textarea {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   font-family: var(--font-body);
+  color: var(--text-primary);
   transition: border-color var(--transition-fast);
   background: var(--bg-surface);
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 2px rgba(46, 74, 61, 0.1);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 2px rgba(194, 109, 58, 0.16);
 }
 
 /* Admin Specific */
 .admin-card {
-  background: white;
+  background: #ffffff;
   padding: 1.5rem;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);

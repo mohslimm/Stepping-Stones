@@ -1,24 +1,37 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Anchor, Instagram, Facebook, Twitter } from 'lucide-react';
+import { Instagram, Facebook, Twitter } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const Footer = () => {
   return (
-    <footer className="bg-primary text-background pt-24 pb-12 border-t border-accentGreen/10">
+    <footer className="bg-primary text-background pt-24 pb-12 border-t border-accentGreen/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <motion.div 
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.15 }}
           variants={{ show: { transition: { staggerChildren: 0.1 } } }}
           className="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-8 mb-20"
         >
           
           <motion.div variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } } }} className="col-span-1 md:col-span-5 pr-0 md:pr-16">
             <Link to="/" className="flex items-center gap-3 mb-8 hover:text-accentGreen transition-colors">
-              <Anchor className="h-6 w-6" strokeWidth={1.5} />
-              <span className="font-heading text-2xl tracking-wide">East End Exclusive</span>
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className="shrink-0"
+              >
+                <circle cx="16" cy="16" r="12.5" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M16 2.5V6M16 26V29.5M2.5 16H6M26 16H29.5" stroke="#68b5b5" strokeWidth="1.5" strokeLinecap="round" />
+                <path d="M16 7.5L19 16L16 24.5L13 16L16 7.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                <circle cx="16" cy="16" r="1.75" fill="#68b5b5" />
+              </svg>
+              <span className="font-heading text-2xl tracking-wide font-semibold">East End Exclusive</span>
             </Link>
             <p className="font-body text-base text-background/70 mb-8 leading-relaxed">
               Curating the finest waterfront estates, historic compounds, and modern architectural marvels in the Hamptons since 1998.

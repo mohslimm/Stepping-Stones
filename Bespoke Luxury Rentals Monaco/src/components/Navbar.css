@@ -14,8 +14,15 @@
 }
 
 .navbar-solid {
-    background-color: var(--color-bg);
+    background-color: rgba(250, 249, 246, 0.96);
+    backdrop-filter: blur(12px);
     box-shadow: var(--shadow-sm);
+    color: var(--color-text-navy);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-solid .nav-link,
+.navbar-solid .navbar-brand {
     color: var(--color-text-navy);
 }
 
@@ -34,6 +41,9 @@
     font-weight: 600;
     letter-spacing: 0.05em;
     color: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
 }
 
 .navbar-transparent .navbar-brand {

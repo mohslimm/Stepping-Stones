@@ -4,7 +4,7 @@ import { ArrowRight, Plane, Martini, Sun } from 'lucide-react';
 const articles = [
   { id: 1, title: 'Relocating to Costa del Sol', excerpt: 'A comprehensive guide to residency, international schools, and the logistics of moving to Marbella.', img: 'https://images.unsplash.com/photo-1559564484-e48b3e040ff4?auto=format&fit=crop&q=80&w=800', icon: <Plane className="text-terracotta" size={24} /> },
   { id: 2, title: 'The Best Marbella Beach Clubs', excerpt: 'From the glamour of Nikki Beach to the sophisticated relaxation of Ocean Club in Puerto Banús.', img: 'https://images.unsplash.com/photo-1563298723-dcfebaa392e3?auto=format&fit=crop&q=80&w=800', icon: <Martini className="text-terracotta" size={24} /> },
-  { id: 3, title: 'Golf Valley Masterclass', excerpt: 'Exploring the prestigious courses of Nueva Andalucía: Las Brisas, Aloha, and Los Naranjos.', img: 'https://images.unsplash.com/photo-1587311919934-8c83a0026e63?auto=format&fit=crop&q=80&w=800', icon: <Sun className="text-terracotta" size={24} /> },
+  { id: 3, title: 'Golf Valley Masterclass', excerpt: 'Exploring the prestigious courses of Nueva Andalucía: Las Brisas, Aloha, and Los Naranjos.', img: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1600&q=80', icon: <Sun className="text-terracotta" size={24} /> },
   { id: 4, title: 'Gastronomy on the Golden Mile', excerpt: 'Michelin-starred dining and exclusive culinary experiences along Marbella’s most famous stretch.', img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&q=80&w=800', icon: <Martini className="text-terracotta" size={24} /> }
 ];
 
@@ -15,7 +15,7 @@ const LifestyleInfo = () => {
   return (
     <div className="bg-warm-white fade-in">
       <div className="bg-dark-slate text-warm-white py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1544378120-d3080bfde5da?auto=format&fit=crop&q=80&w=2000')] bg-cover bg-center opacity-20"></div>
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center opacity-20"></div>
         <div className="container relative z-10 text-center">
           <h1 className="text-5xl md:text-6xl font-header mb-6 tracking-wide drop-shadow-md text-white">The Marbella Lifestyle</h1>
           <p className="text-lg md:text-xl font-body max-w-3xl mx-auto drop-shadow-md opacity-90">

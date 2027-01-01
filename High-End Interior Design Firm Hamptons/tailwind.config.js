@@ -7,14 +7,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        linen: "#FAF0E6",
-        sand: "#C2B280",
-        seafoam: "#9FE2BF",
-        "deep-grey": "#2F2F2F",
+        linen: "#f6f1ea",
+        travertine: "#f6f1ea",
+        sand: "#a47e53",
+        "sand-dark": "#85633c",
+        espresso: "#2c241e",
+        "deep-grey": "#2c241e",
       },
       fontFamily: {
-        serif: ['Playfair Display', 'serif'],
-        sans: ['Quicksand', 'sans-serif'],
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+        sans: ['Quicksand', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         '8': '8px',

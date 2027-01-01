@@ -3,33 +3,92 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, Calendar, Star } from 'lucide-react';
 import './Home.css';
 
+const treatmentsGridVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const treatmentCardVariants = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
 const Home = () => {
   return (
     <div className="home-page animate-fade-in">
       {/* Cinematic Hero Section */}
-      <motion.section className="hero-section" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section
+        className="hero-section"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="hero-background">
-          {/* Using a high-quality static image as a placeholder for the cinematic video */}
-          <div className="hero-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")' }}></div>
+          <div
+            className="hero-image"
+            style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80")' }}
+          ></div>
           <div className="hero-overlay"></div>
         </div>
         
         <div className="container hero-content">
-          <motion.h1 className="hero-title" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}>Refined Aesthetics,<br/>Quiet Luxury.</motion.h1>
-          <p className="hero-subtitle">Experience Miami's premier destination for advanced skin science and facial balancing.</p>
-          <div className="hero-actions">
+          <motion.span
+            className="hero-eyebrow"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            Brickell, Miami • Regenerative MedSpa
+          </motion.span>
+          <motion.h1
+            className="hero-title"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
+            Refined Aesthetics,<br />Quiet Luxury.
+          </motion.h1>
+          <motion.p
+            className="hero-subtitle"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          >
+            Experience Miami's premier destination for advanced skin science and facial balancing.
+          </motion.p>
+          <motion.div
+            className="hero-actions"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
             <Link to="/contact" className="btn-primary hover-lift" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
               <Calendar size={18} />
               Book Consultation
             </Link>
-            <Link to="/treatments" className="btn-secondary" style={{ color: 'white', borderColor: 'white' }}>
+            <Link to="/treatments" className="btn-secondary" style={{ color: '#fdfaf7', borderColor: 'rgba(253, 250, 247, 0.85)' }}>
               View Treatments
             </Link>
-          </div>
+          </motion.div>
         </div>
 
         {/* Floating Booking Widget */}
-        <div className="floating-booking-widget glass-panel">
+        <motion.div
+          className="floating-booking-widget glass-panel"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="widget-info">
             <span className="widget-label">Next Available:</span>
             <span className="widget-date">Tomorrow, 10:00 AM</span>
@@ -37,11 +96,17 @@ const Home = () => {
           <Link to="/contact" className="widget-btn">
             Secure Time <ChevronRight size={16} />
           </Link>
-        </div>
+        </motion.div>
       </motion.section>
 
       {/* Signature Treatments Section */}
-      <motion.section className="signature-treatments container section-spacing" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section
+        className="signature-treatments container section-spacing"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="section-header">
           <div>
             <h2 className="section-title">Signature Treatments</h2>
@@ -52,9 +117,20 @@ const Home = () => {
           </Link>
         </div>
 
-        <div className="treatments-grid">
+        <motion.div
+          className="treatments-grid"
+          variants={treatmentsGridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           {/* Treatment Card 1 */}
-          <div className="treatment-card hover-lift">
+          <motion.div
+            className="treatment-card"
+            variants={treatmentCardVariants}
+            whileHover={{ y: -8, boxShadow: '0 16px 38px rgba(15, 76, 92, 0.14)' }}
+            transition={{ duration: 0.3 }}
+          >
             <div className="card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
             <div className="card-content">
               <span className="treatment-category">Advanced RF</span>
@@ -64,10 +140,15 @@ const Home = () => {
                 Learn More <ChevronRight size={16} />
               </Link>
             </div>
-          </div>
+          </motion.div>
 
           {/* Treatment Card 2 */}
-          <div className="treatment-card hover-lift">
+          <motion.div
+            className="treatment-card"
+            variants={treatmentCardVariants}
+            whileHover={{ y: -8, boxShadow: '0 16px 38px rgba(15, 76, 92, 0.14)' }}
+            transition={{ duration: 0.3 }}
+          >
             <div className="card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
             <div className="card-content">
               <span className="treatment-category">Injectables</span>
@@ -77,10 +158,15 @@ const Home = () => {
                 Learn More <ChevronRight size={16} />
               </Link>
             </div>
-          </div>
+          </motion.div>
 
           {/* Treatment Card 3 */}
-          <div className="treatment-card hover-lift">
+          <motion.div
+            className="treatment-card"
+            variants={treatmentCardVariants}
+            whileHover={{ y: -8, boxShadow: '0 16px 38px rgba(15, 76, 92, 0.14)' }}
+            transition={{ duration: 0.3 }}
+          >
             <div className="card-image" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80")' }}></div>
             <div className="card-content">
               <span className="treatment-category">Laser Therapy</span>
@@ -90,12 +176,18 @@ const Home = () => {
                 Learn More <ChevronRight size={16} />
               </Link>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </motion.section>
 
       {/* Trust Mini-Section */}
-      <motion.section className="trust-banner glass-panel" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section
+        className="trust-banner glass-panel"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="container trust-container">
           <div className="trust-item">
             <Star size={24} className="text-accent" />

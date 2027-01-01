@@ -1,7 +1,28 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Search, Calendar, Users, MapPin, UtensilsCrossed, Anchor, Flag, Headphones } from "lucide-react";
 import "./Home.css";
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const cardItem = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
 const EXPERIENCE_SERVICES = [
   {
@@ -54,7 +75,7 @@ const MOCK_PROPERTIES = [
     guests: 18,
     price: "€85,000/week",
     image:
-      "https://images.unsplash.com/photo-1613490908571-9ce224ce340e?auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80",
     features: ["Event Space", "Yacht Dock", "Full Staff"],
   },
 ];
@@ -70,18 +91,35 @@ const Home = () => {
         <div className="hero-overlay"></div>
         <img
           className="hero-background"
-          src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=2000&q=85"
+          src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80"
           alt="Monaco luxury waterfront"
         />
 
         <div className="hero-content">
-          <h1 className="hero-title">Riviera Royale</h1>
-          <p className="hero-subtitle">
+          <motion.h1
+            className="hero-title"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
+            Riviera Royale
+          </motion.h1>
+          <motion.p
+            className="hero-subtitle"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          >
             Discover the pinnacle of Mediterranean exclusivity.
-          </p>
+          </motion.p>
 
           {/* Find Your Retreat Search Widget */}
-          <div className="search-widget">
+          <motion.div
+            className="search-widget"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          >
             <h2 className="search-title">Find Your Retreat</h2>
             <div className="search-form">
               <div className="search-input-group">
@@ -129,52 +167,69 @@ const Home = () => {
                 <span>Search</span>
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Exclusive Properties Section */}
       <section className="exclusive-section container">
-        <div className="section-header">
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
           <h2 className="section-title">Exclusive Properties</h2>
           <p className="section-subtitle">
             Curated estates for the world's most discerning travelers.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="property-grid">
+        <motion.div
+          className="property-grid"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           {MOCK_PROPERTIES.map((property) => (
-            <Link
-              to={`/property/${property.id}`}
+            <motion.div
               key={property.id}
-              className="property-card"
+              variants={cardItem}
+              whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
             >
-              <div className="property-image-wrapper">
-                <img
-                  src={property.image}
-                  alt={property.name}
-                  className="property-image"
-                />
-                <div className="property-badge">{property.type}</div>
-              </div>
-              <div className="property-content">
-                <h3 className="property-title">{property.name}</h3>
-                <div className="property-details">
-                  <span>{property.guests} Guests</span>
-                  <span className="dot-separator">•</span>
-                  <span className="property-price">{property.price}</span>
+              <Link
+                to={`/property/${property.id}`}
+                className="property-card"
+              >
+                <div className="property-image-wrapper">
+                  <img
+                    src={property.image}
+                    alt={property.name}
+                    className="property-image"
+                  />
+                  <div className="property-badge">{property.type}</div>
                 </div>
-                <div className="property-features">
-                  {property.features.map((feature, idx) => (
-                    <span key={idx} className="feature-tag">
-                      {feature}
-                    </span>
-                  ))}
+                <div className="property-content">
+                  <h3 className="property-title">{property.name}</h3>
+                  <div className="property-details">
+                    <span>{property.guests} Guests</span>
+                    <span className="dot-separator">•</span>
+                    <span className="property-price">{property.price}</span>
+                  </div>
+                  <div className="property-features">
+                    {property.features.map((feature, idx) => (
+                      <span key={idx} className="feature-tag">
+                        {feature}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         <div className="view-all-container">
           <Link to="/discovery" className="btn btn-outline view-all-btn">
@@ -197,17 +252,28 @@ const Home = () => {
         </div>
 
         {/* Service Cards */}
-        <div className="exp-services container">
+        <motion.div
+          className="exp-services container"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
           {EXPERIENCE_SERVICES.map((service, idx) => (
-            <div className="exp-service-card" key={idx}>
+            <motion.div
+              className="exp-service-card"
+              key={idx}
+              variants={cardItem}
+              whileHover={{ y: -5, transition: { duration: 0.25 } }}
+            >
               <div className="exp-service-icon">
                 <service.icon size={24} />
               </div>
               <h3 className="exp-service-title">{service.title}</h3>
               <p className="exp-service-desc">{service.description}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         {/* Bento Image Grid */}
         <div className="exp-bento container">

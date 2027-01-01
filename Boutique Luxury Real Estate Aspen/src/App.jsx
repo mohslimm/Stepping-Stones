@@ -1,5 +1,5 @@
-import { MotionConfig } from 'framer-motion';
-import { BrowserRouter as Router, Routes, Route, Outlet, Link } from 'react-router-dom';
+import { MotionConfig, motion } from 'framer-motion';
+import { BrowserRouter as Router, Routes, Route, Outlet, Link, useLocation } from 'react-router-dom';
 import { LayoutDashboard, List, PlusSquare, Inbox, Menu, X, ArrowRight } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import Home from './pages/Home';
@@ -17,10 +17,44 @@ import LeadsInbox from './pages/admin/LeadsInbox';
 
 import './App.css';
 
+const AlpineEmblem = ({ accent = '#c26d3a' }) => (
+  <svg
+    width="28"
+    height="28"
+    viewBox="0 0 32 32"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    style={{ flexShrink: 0 }}
+  >
+    <path
+      d="M3 25L13.5 7L24 25H3Z"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M14.5 25L21 13.5L29 25H14.5Z"
+      stroke={accent}
+      strokeWidth="1.75"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M9.5 14L13.5 16.5L17.5 14"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 // --- Layouts ---
 const MainLayout = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const isOverHero = location.pathname === '/' && !isScrolled;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,9 +67,12 @@ const MainLayout = () => {
   return (
     <MotionConfig reducedMotion="user">
 <div className="layout-main">
-      <header className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+      <header className={`navbar ${isOverHero ? 'over-hero' : 'scrolled'}`}>
         <div className="container nav-container">
-          <Link to="/" className="brand">Altitude Alpine</Link>
+          <Link to="/" className="brand">
+            <AlpineEmblem />
+            <span>Altitude Alpine</span>
+          </Link>
           
           <nav className="nav-links desktop-only">
             <Link to="/discovery">Discovery</Link>
@@ -64,14 +101,24 @@ const MainLayout = () => {
         )}
       </header>
 
-      <main className="main-content fade-in-up">
-        <Outlet />
+      <main className="main-content">
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <footer className="footer">
         <div className="container footer-content">
           <div className="footer-brand">
-            <h2>Altitude Alpine</h2>
+            <h2 style={{ display: 'inline-flex', alignItems: 'center', gap: '0.65rem' }}>
+              <AlpineEmblem />
+              <span>Altitude Alpine</span>
+            </h2>
             <p>Boutique luxury real estate in Aspen.</p>
           </div>
           <div className="footer-links">

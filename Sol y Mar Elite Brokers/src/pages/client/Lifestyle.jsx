@@ -3,7 +3,7 @@ import React from 'react';
 const Lifestyle = () => {
   return (
     <div className="lifestyle-page">
-      <div className="page-header" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1544985229-ea91edb6fc72?auto=format&fit=crop&q=80)', color: 'white'}}>
+      <div className="page-header" style={{backgroundImage: 'url(https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80)', color: 'white'}}>
         <div className="container">
           <h1 className="page-title" style={{color: 'white'}}>The Marbella Lifestyle</h1>
           <p className="page-subtitle" style={{color: '#f3f4f6'}}>A guide to the ultimate Mediterranean experience.</p>
@@ -26,7 +26,7 @@ const Lifestyle = () => {
          </article>
 
          <article className="lifestyle-article reverse">
-            <img src="https://images.unsplash.com/photo-1533604146059-e93544865fc2?auto=format&fit=crop&q=80" alt="Beach Club" className="article-img" />
+            <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1600&q=80" alt="Beach Club" className="article-img" />
             <div className="article-text">
                <h2>Marbella Beach Clubs</h2>
                <p>
@@ -39,7 +39,7 @@ const Lifestyle = () => {
          </article>
 
          <article className="lifestyle-article">
-            <img src="https://images.unsplash.com/photo-1587302484666-6b22cce0d6da?auto=format&fit=crop&q=80" alt="Golf Course" className="article-img" />
+            <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1600&q=80" alt="Golf Course" className="article-img" />
             <div className="article-text">
                <h2>The Golf Valley</h2>
                <p>

@@ -19,7 +19,7 @@ export default function TrustAbout() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div 
             className="aspect-[3/4] bg-cover bg-center relative" 
-            style={{ backgroundImage: "url('https://images.unsplash.com/photo-1594824432258-f5422896da99?auto=format&fit=crop&q=80')" }}
+            style={{ backgroundImage: "url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1200&q=80')" }}
           >
             <div className="absolute inset-0 opacity-10 mix-blend-overlay bg-gradient-to-tr from-background to-foreground/40" />
             <div className="absolute bottom-6 left-6 right-6 border border-foreground/20 p-6 bg-background/90 backdrop-blur-sm">

@@ -1,7 +1,25 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Filter, SlidersHorizontal } from 'lucide-react';
 import './Discovery.css';
+
+const gridVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.09 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 22 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
 const MOCK_PROPERTIES = [
   {
@@ -28,7 +46,7 @@ const MOCK_PROPERTIES = [
     type: 'Event Spaces',
     guests: 18,
     price: '€85,000/week',
-    image: 'https://images.unsplash.com/photo-1613490908571-9ce224ce340e?auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=80',
     features: ['Sea View', 'Staffed']
   },
   {
@@ -199,28 +217,40 @@ const Discovery = () => {
             Showing {filteredProperties.length} {filteredProperties.length === 1 ? 'property' : 'properties'}
           </div>
 
-          <div className="property-grid">
+          <motion.div
+            key={`${activeTab}-${activeFilters.join(',')}`}
+            className="property-grid"
+            variants={gridVariants}
+            initial="hidden"
+            animate="visible"
+          >
             {filteredProperties.length > 0 ? (
               filteredProperties.map(property => (
-                <Link to={`/property/${property.id}`} key={property.id} className="property-card">
-                  <div className="property-image-wrapper">
-                    <img src={property.image} alt={property.name} className="property-image" />
-                    <div className="property-badge">{property.type}</div>
-                  </div>
-                  <div className="property-content">
-                    <h3 className="property-title">{property.name}</h3>
-                    <div className="property-details">
-                      <span>{property.guests} Guests</span>
-                      <span className="dot-separator">•</span>
-                      <span className="property-price">{property.price}</span>
+                <motion.div
+                  key={property.id}
+                  variants={cardVariants}
+                  whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
+                >
+                  <Link to={`/property/${property.id}`} className="property-card">
+                    <div className="property-image-wrapper">
+                      <img src={property.image} alt={property.name} className="property-image" />
+                      <div className="property-badge">{property.type}</div>
                     </div>
-                    <div className="property-features">
-                      {property.features.map((feature, idx) => (
-                        <span key={idx} className="feature-tag">{feature}</span>
-                      ))}
+                    <div className="property-content">
+                      <h3 className="property-title">{property.name}</h3>
+                      <div className="property-details">
+                        <span>{property.guests} Guests</span>
+                        <span className="dot-separator">•</span>
+                        <span className="property-price">{property.price}</span>
+                      </div>
+                      <div className="property-features">
+                        {property.features.map((feature, idx) => (
+                          <span key={idx} className="feature-tag">{feature}</span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
+                </motion.div>
               ))
             ) : (
               <div className="no-results">
@@ -235,7 +265,7 @@ const Discovery = () => {
                 </button>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

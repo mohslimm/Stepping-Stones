@@ -90,7 +90,7 @@ const LifestyleGuide = () => {
             </div>
             
             <div className="aviation-image">
-              <img src="https://images.unsplash.com/photo-1543781702-0e9e1c2dfc18?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Private Jet" />
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=80" alt="Private Jet" />
             </div>
           </div>
         </section>
@@ -126,7 +126,7 @@ const LifestyleGuide = () => {
             
             <div className="curation-card">
               <div className="curation-image-wrapper">
-                 <img src="https://images.unsplash.com/photo-1478148873730-a9cb5c5cd83c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Members Club" />
+                 <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1600&q=80" alt="Members Club" />
               </div>
               <div className="curation-details">
                 <h3>The Caribou Club</h3>

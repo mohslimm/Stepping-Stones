@@ -7,14 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#FAF0E6', // Linen White
-        primary: '#0F172A', // Navy (Text/Primary)
-        accentBlue: '#006994', // Ocean Blue
-        accentGreen: '#C3B091', // Dune Grass
+        background: '#f8f6f1', // Coastal Linen
+        primary: '#102a43', // Deep Atlantic Navy
+        accentBlue: '#2c7a7b', // Seafoam Sage
+        accentGreen: '#68b5b5', // Coastal Sage Highlight
       },
       fontFamily: {
-        heading: ['"Caslon"', 'serif'],
-        body: ['"Avenir"', 'sans-serif'],
+        heading: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        body: ['"Jost"', 'sans-serif'],
       },
       borderRadius: {
         'none': '0px',

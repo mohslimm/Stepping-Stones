@@ -8,11 +8,12 @@ export const Card = ({ image, title, subtitle, price, linkTo }) => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.15 }}
+      whileHover={{ y: -6, transition: { duration: 0.25, ease: "easeOut" } }}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className="h-full"
     >
-      <Link to={linkTo} className="group block h-full flex flex-col bg-background relative border border-transparent hover:border-primary/5 transition-colors duration-500">
+      <Link to={linkTo} className="group block h-full flex flex-col bg-background relative border border-primary/10 hover:border-accentBlue/40 hover:shadow-xl transition-all duration-500">
         <div className="relative aspect-[4/3] overflow-hidden">
           <img 
             src={image} 
@@ -33,7 +34,7 @@ export const Card = ({ image, title, subtitle, price, linkTo }) => {
         <div className="p-6 md:p-8 flex-grow flex flex-col justify-between relative z-10 bg-background transition-transform duration-500 group-hover:-translate-y-2 border-t border-primary/10">
           <div>
             <h3 className="font-heading text-2xl text-primary mb-3 line-clamp-1 group-hover:text-accentBlue transition-colors">{title}</h3>
-            <p className="font-body text-primary/60 text-sm mb-6 leading-relaxed line-clamp-2">{subtitle}</p>
+            <p className="font-body text-primary/75 text-sm mb-6 leading-relaxed line-clamp-2">{subtitle}</p>
           </div>
           <div className="flex justify-between items-end">
             <div className="font-heading text-2xl border-b border-accentGreen pb-1 text-primary">

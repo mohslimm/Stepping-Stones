@@ -3,10 +3,13 @@
     top: 0;
     left: 0;
     width: 100%;
-    padding: 1.5rem 0;
+    padding: 1.25rem 0;
     z-index: 1000;
     transition: all 0.3s ease;
-    background: transparent;
+    background: rgba(253, 250, 247, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(15, 76, 92, 0.12);
 }
 
 .navbar.scrolled {
@@ -32,10 +35,11 @@
 
 .nav-logo span {
     font-family: var(--font-body);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--color-accent-dark);
+    font-weight: 600;
 }
 
 .desktop-menu {

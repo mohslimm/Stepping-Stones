@@ -1,5 +1,5 @@
-import { MotionConfig } from 'framer-motion';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 
 // Layout Components
 import Navbar from './components/layout/Navbar';
@@ -20,11 +20,22 @@ import Inventory from './pages/admin/Inventory';
 import EditForm from './pages/admin/EditForm';
 import LeadsInbox from './pages/admin/LeadsInbox';
 
+const PageTransition = ({ children }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    exit={{ opacity: 0, y: -8 }}
+    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+  >
+    {children}
+  </motion.div>
+);
+
 const ClientLayout = ({ children }) => (
   <div className="min-h-screen flex flex-col bg-warm-white text-dark-slate">
     <Navbar />
     <main className="flex-grow relative">
-      {children}
+      <PageTransition>{children}</PageTransition>
     </main>
     <Footer />
   </div>
@@ -50,16 +61,16 @@ const AdminLayout = ({ children }) => (
   </div>
 );
 
-function App() {
+const AnimatedRoutes = () => {
+  const location = useLocation();
   return (
-    <MotionConfig reducedMotion="user">
-<Router>
-      <Routes>
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
         {/* Client Routes */}
         <Route path="/" element={<ClientLayout><Home /></ClientLayout>} />
         <Route path="/discovery" element={<ClientLayout><Discovery /></ClientLayout>} />
         <Route path="/listing/:id" element={<ClientLayout><DetailTemplate /></ClientLayout>} />
-        <Route path="/lifestyle" element={<ClientLayout><Lifestyle /></ClientLayout>} />
+        <Route path="/lifestyle" element={<ClientLayout><LifestyleInfo /></ClientLayout>} />
         <Route path="/about" element={<ClientLayout><About /></ClientLayout>} />
         <Route path="/contact" element={<ClientLayout><Contact /></ClientLayout>} />
 
@@ -69,7 +80,16 @@ function App() {
         <Route path="/admin/edit" element={<AdminLayout><EditForm /></AdminLayout>} />
         <Route path="/admin/leads" element={<AdminLayout><LeadsInbox /></AdminLayout>} />
       </Routes>
-    </Router>
+    </AnimatePresence>
+  );
+};
+
+function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <AnimatedRoutes />
+      </Router>
     </MotionConfig>
   );
 }

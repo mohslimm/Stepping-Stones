@@ -155,14 +155,14 @@ export const Home = () => {
            <motion.div 
              initial="hidden"
              whileInView="show"
-             viewport={{ once: true, margin: "-100px" }}
+             viewport={{ once: true, amount: 0.15 }}
              variants={staggerContainer}
              className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center"
            >
              <div className="pr-0 md:pr-12">
                <motion.p variants={fadeUp} className="font-body text-accentGreen tracking-[0.2em] uppercase text-[10px] font-bold mb-6">The Experience</motion.p>
-               <motion.h2 variants={fadeUp} className="font-heading text-4xl md:text-6xl mb-8 leading-[1.1] tracking-wide">The Hamptons Lifestyle</motion.h2>
-               <motion.p variants={fadeUp} className="font-body text-background/70 text-base md:text-lg mb-12 leading-relaxed font-light">
+               <motion.h2 variants={fadeUp} className="font-heading text-4xl md:text-6xl mb-8 leading-[1.1] tracking-wide text-background">The Hamptons Lifestyle</motion.h2>
+               <motion.p variants={fadeUp} className="font-body text-background/85 text-base md:text-lg mb-12 leading-relaxed font-light">
                  From world-class equestrian facilities in Bridgehampton to the pristine surfing beaches of Montauk. We don't just sell homes; we curate the quintessential East End experience.
                </motion.p>
                <motion.div variants={fadeUp}>

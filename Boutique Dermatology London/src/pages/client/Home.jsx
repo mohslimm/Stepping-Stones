@@ -2,17 +2,43 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star, ArrowUpRight } from 'lucide-react';
 
+const treatmentsContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const treatmentCardVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
 export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero Section */}
-      <motion.section className="relative min-h-[85vh] flex items-center pt-10 pb-20" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section
+        className="relative min-h-[72vh] flex items-center py-12 lg:py-16 overflow-hidden"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="absolute inset-0 z-0 overflow-hidden">
           {/* Abstract elegant background element */}
-          <div 
-            className="absolute top-0 right-0 w-full md:w-2/3 h-full bg-cover bg-center transform translate-x-1/4 skew-x-12 opacity-30 mix-blend-multiply" 
+          <div
+            className="absolute top-0 right-0 w-full md:w-2/3 h-full bg-cover bg-center transform translate-x-1/4 skew-x-12 opacity-20 mix-blend-multiply"
             style={{ backgroundImage: "url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80')" }}
           />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40" />
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -42,99 +68,122 @@ export default function Home() {
           </div>
 
           {/* Floating Book Skin Assessment Card */}
-          <div className="lg:col-span-4 mt-12 lg:mt-0 relative">
-            <div className="bg-foreground text-background p-10 shadow-2xl relative z-20 border-t-4 border-primary transform lg:-translate-y-8 hover:-translate-y-10 transition-transform duration-500">
-              <h3 className="font-serif text-2xl mb-4 tracking-wide">Consultation</h3>
-              <p className="text-background/80 font-light mb-8 leading-relaxed text-sm">
+          <motion.div
+            className="lg:col-span-4 mt-8 lg:mt-0 relative"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="bg-foreground text-background p-8 sm:p-10 shadow-2xl relative z-20 border-t-4 border-[#d97706] hover:-translate-y-1.5 transition-transform duration-500">
+              <h3 className="font-serif text-2xl mb-4 tracking-wide text-background">Consultation</h3>
+              <p className="text-background/90 font-light mb-8 leading-relaxed text-sm">
                 Begin your bespoke journey. Our clinicians will analyze your skin profile utilizing advanced diagnostic imaging to craft your tailored program.
               </p>
-              <Link 
-                to="/contact" 
-                className="w-full flex items-center justify-between bg-primary text-background px-6 py-4 uppercase tracking-wider text-sm font-semibold hover:bg-primary-hover transition-colors group"
+              <Link
+                to="/contact"
+                className="w-full flex items-center justify-between bg-primary text-[#f7f6f2] px-6 py-4 uppercase tracking-wider text-sm font-semibold hover:bg-primary-hover transition-colors group"
               >
                 <span>Book Skin Assessment</span>
                 <ArrowUpRight className="w-5 h-5 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
               </Link>
             </div>
             {/* Decorative offset block */}
-            <div className="absolute top-4 -right-4 w-full h-full border border-foreground/20 z-10 hidden lg:block" />
-          </div>
+            <div className="absolute top-4 -right-4 w-full h-full border border-foreground/25 z-10 hidden lg:block" />
+          </motion.div>
         </div>
       </motion.section>
 
       {/* Renowned Treatments Section */}
-      <motion.section className="py-24 bg-foreground/5 relative" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+      <motion.section
+        className="py-16 lg:py-20 bg-foreground/[0.04] relative border-t border-foreground/10"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12">
             <div>
-              <h2 className="text-sm uppercase tracking-widest text-primary font-sans mb-3">Portfolio</h2>
+              <h2 className="text-sm uppercase tracking-widest text-primary font-sans font-semibold mb-3">Portfolio</h2>
               <h3 className="text-4xl md:text-5xl font-serif text-foreground">Renowned <span className="italic">Treatments</span></h3>
             </div>
-            <Link to="/discovery" className="hidden md:flex items-center space-x-2 text-foreground/70 hover:text-primary transition-colors mt-6 md:mt-0">
+            <Link to="/discovery" className="hidden md:flex items-center space-x-2 text-foreground/80 hover:text-primary transition-colors mt-6 md:mt-0 font-medium">
               <span className="uppercase text-xs tracking-widest">View All Protocols</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <motion.div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            variants={treatmentsContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+          >
             {/* Treatment Card 1 */}
-            <Link to="/treatment/laser-resurfacing" className="group bg-foreground/5 p-8 border border-transparent hover:border-primary/30 transition-all duration-300">
-              <div 
-                className="h-48 mb-6 overflow-hidden relative bg-cover bg-center" 
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80')" }}
-              >
-                <div className="absolute inset-0 bg-background/30 group-hover:opacity-0 transition-opacity duration-700" />
-                <div className="absolute bottom-4 left-4 bg-background text-foreground px-3 py-1 text-xs uppercase tracking-widest font-semibold flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 bg-primary rounded-full"></span>
-                  <span>Featured</span>
+            <motion.div variants={treatmentCardVariants} whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
+              <Link to="/treatment/laser-resurfacing" className="block h-full group bg-background p-8 border border-foreground/10 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+                <div
+                  className="h-48 mb-6 overflow-hidden relative bg-cover bg-center"
+                  style={{ backgroundImage: "url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80')" }}
+                >
+                  <div className="absolute inset-0 bg-foreground/20 group-hover:opacity-0 transition-opacity duration-700" />
+                  <div className="absolute bottom-4 left-4 bg-foreground text-background px-3 py-1 text-xs uppercase tracking-widest font-semibold flex items-center space-x-2">
+                    <span className="w-1.5 h-1.5 bg-[#f59e0b] rounded-full"></span>
+                    <span>Featured</span>
+                  </div>
                 </div>
-              </div>
-              <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Bespoke Laser Resurfacing</h4>
-              <p className="text-foreground/70 font-light text-sm line-clamp-3 mb-6">
-                A precision-engineered protocol utilizing dual-wavelength technology for profound structural remodeling and tonal correction.
-              </p>
-              <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-medium relative overflow-hidden">
-                <span>Explore Protocol</span>
-                <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
+                <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Bespoke Laser Resurfacing</h4>
+                <p className="text-foreground/80 font-light text-sm line-clamp-3 mb-6">
+                  A precision-engineered protocol utilizing dual-wavelength technology for profound structural remodeling and tonal correction.
+                </p>
+                <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-semibold relative overflow-hidden">
+                  <span>Explore Protocol</span>
+                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            </motion.div>
 
             {/* Treatment Card 2 */}
-            <Link to="/discovery" className="group bg-foreground/5 p-8 border border-transparent hover:border-primary/30 transition-all duration-300">
-              <div 
-                className="h-48 mb-6 overflow-hidden relative bg-cover bg-center" 
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1612817288484-6f9160012b19?auto=format&fit=crop&q=80')" }}
-              >
-                 <div className="absolute inset-0 bg-background/30 group-hover:opacity-0 transition-opacity duration-700" />
-              </div>
-              <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Cellular Injectables</h4>
-              <p className="text-foreground/70 font-light text-sm line-clamp-3 mb-6">
-                Advanced bio-stimulatory injectables designed to restore architecture and stimulate endogenous collagen production.
-              </p>
-              <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-medium">
-                <span>Explore Protocol</span>
-                <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
+            <motion.div variants={treatmentCardVariants} whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
+              <Link to="/discovery" className="block h-full group bg-background p-8 border border-foreground/10 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+                <div
+                  className="h-48 mb-6 overflow-hidden relative bg-cover bg-center"
+                  style={{ backgroundImage: "url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80')" }}
+                >
+                  <div className="absolute inset-0 bg-foreground/20 group-hover:opacity-0 transition-opacity duration-700" />
+                </div>
+                <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Cellular Injectables</h4>
+                <p className="text-foreground/80 font-light text-sm line-clamp-3 mb-6">
+                  Advanced bio-stimulatory injectables designed to restore architecture and stimulate endogenous collagen production.
+                </p>
+                <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-semibold">
+                  <span>Explore Protocol</span>
+                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            </motion.div>
 
             {/* Treatment Card 3 */}
-            <Link to="/discovery" className="group bg-foreground/5 p-8 border border-transparent hover:border-primary/30 transition-all duration-300">
-              <div 
-                className="h-48 mb-6 overflow-hidden relative bg-cover bg-center" 
-                style={{ backgroundImage: "url('https://images.unsplash.com/photo-1556228578-8d89b6acd88b?auto=format&fit=crop&q=80')" }}
-              >
-                 <div className="absolute inset-0 bg-background/30 group-hover:opacity-0 transition-opacity duration-700" />
-              </div>
-              <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Clinical Acne Resolution</h4>
-              <p className="text-foreground/70 font-light text-sm line-clamp-3 mb-6">
-                Medical-grade interventions combined with targeted topicals to systematically dismantle acneogenic processes.
-              </p>
-              <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-medium">
-                <span>Explore Protocol</span>
-                <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-              </div>
-            </Link>
-          </div>
+            <motion.div variants={treatmentCardVariants} whileHover={{ y: -6 }} transition={{ duration: 0.3 }}>
+              <Link to="/discovery" className="block h-full group bg-background p-8 border border-foreground/10 hover:border-primary/50 hover:shadow-lg transition-all duration-300">
+                <div
+                  className="h-48 mb-6 overflow-hidden relative bg-cover bg-center"
+                  style={{ backgroundImage: "url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80')" }}
+                >
+                  <div className="absolute inset-0 bg-foreground/20 group-hover:opacity-0 transition-opacity duration-700" />
+                </div>
+                <h4 className="text-2xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">Clinical Acne Resolution</h4>
+                <p className="text-foreground/80 font-light text-sm line-clamp-3 mb-6">
+                  Medical-grade interventions combined with targeted topicals to systematically dismantle acneogenic processes.
+                </p>
+                <div className="flex items-center space-x-2 text-primary text-sm uppercase tracking-wider font-semibold">
+                  <span>Explore Protocol</span>
+                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            </motion.div>
+          </motion.div>
           
           <div className="mt-12 md:hidden">
             <Link to="/discovery" className="flex items-center justify-center space-x-2 text-foreground/70 hover:text-primary transition-colors border border-foreground/20 px-6 py-4">
@@ -145,16 +194,16 @@ export default function Home() {
       </motion.section>
 
       {/* Quote / Ethos Section */}
-      <motion.section className="py-32 bg-background relative overflow-hidden" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
-        <div className="absolute right-0 bottom-0 text-[20rem] font-serif text-foreground-[0.02] leading-none select-none pointer-events-none -mr-20 -mb-10">
+      <motion.section className="py-24 bg-background relative overflow-hidden" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}>
+        <div className="absolute right-0 bottom-0 text-[20rem] font-serif text-foreground/[0.04] leading-none select-none pointer-events-none -mr-20 -mb-10">
           "
         </div>
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <Star className="w-8 h-8 text-primary mx-auto mb-10" />
-          <p className="text-3xl md:text-5xl font-serif leading-tight text-foreground/90 italic tracking-wide">
+          <Star className="w-8 h-8 text-primary mx-auto mb-8" />
+          <p className="text-3xl md:text-5xl font-serif leading-tight text-foreground italic tracking-wide">
             "We do not chase trends. We practice evidence-based medical aesthetics to deliver timeless, foundational skin health."
           </p>
-          <div className="mt-12 uppercase tracking-widest text-sm font-semibold text-foreground/60">
+          <div className="mt-10 uppercase tracking-widest text-sm font-semibold text-foreground/75">
             Dr. Evelyn Sinclair, Medical Director
           </div>
         </div>

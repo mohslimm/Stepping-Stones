@@ -178,6 +178,13 @@ section {
   }
 }
 
+input::placeholder,
+textarea::placeholder,
+select::placeholder {
+  color: #8f98ad;
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

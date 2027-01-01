@@ -29,7 +29,7 @@ const CarDetail = () => {
       baseCar.image,
       // fallback mock images for gallery
       'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=2670&auto=format&fit=crop',
-      'https://images.unsplash.com/photo-1627454819213-f56f18ed4085?q=80&w=2670&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1600&q=80',
     ],
     specs: {
       power: baseCar.specs.split('•')[1]?.trim() || 'N/A HP',

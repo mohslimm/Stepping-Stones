@@ -1,7 +1,25 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { MapPin, Bed, Bath, Square, Filter, ChevronDown } from 'lucide-react';
 import './Discovery.css';
+
+const gridVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.48, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
 const Discovery = () => {
   const [activeTab, setActiveTab] = useState('estates');
@@ -9,7 +27,7 @@ const Discovery = () => {
   const properties = [
     { id: 'red-mountain', title: 'Red Mountain Peak Estate', location: 'Red Mountain, Aspen', price: '$32,500,000', beds: 6, baths: 8, sqft: '12,400', type: 'estates', image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', badge: 'Exclusive' },
     { id: 'snowmass', title: 'Snowmass Ski-in Estate', location: 'Snowmass Village', price: '$18,900,000', beds: 5, baths: 6, sqft: '8,200', type: 'estates', image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', badge: null },
-    { id: 'downtown', title: 'Downtown Aspen Penthouse', location: 'Downtown Aspen', price: '$14,250,000', beds: 4, baths: 4.5, sqft: '4,500', type: 'condos', image: 'https://images.unsplash.com/photo-1628155556209-668b5a03e6d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', badge: null },
+    { id: 'downtown', title: 'Downtown Aspen Penthouse', location: 'Downtown Aspen', price: '$14,250,000', beds: 4, baths: 4.5, sqft: '4,500', type: 'condos', image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80', badge: null },
     { id: 'woody-creek', title: 'Woody Creek Ranch', location: 'Woody Creek', price: '$45,000,000', beds: 8, baths: 10, sqft: '18,000', type: 'ranches', image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', badge: 'New' },
     { id: 'off-market-1', title: 'Confidential Listing', location: 'Aspen Highlands', price: 'Upon Request', beds: 5, baths: 5, sqft: '7,500', type: 'off-market', image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', badge: 'Private' },
   ];
@@ -77,25 +95,37 @@ const Discovery = () => {
           </div>
 
           {/* Grid */}
-          <div className="discovery-grid">
+          <motion.div
+            key={activeTab}
+            className="discovery-grid"
+            variants={gridVariants}
+            initial="hidden"
+            animate="visible"
+          >
             {filteredProperties.length > 0 ? (
               filteredProperties.map(property => (
-                <Link to={`/property/${property.id}`} key={property.id} className="card listing-card">
-                  <div className="listing-image-wrapper">
-                    <img src={property.image} alt={property.title} className="listing-image" />
-                    {property.badge && <div className="listing-badge">{property.badge}</div>}
-                  </div>
-                  <div className="listing-details">
-                    <h3>{property.title}</h3>
-                    <p className="listing-location"><MapPin size={14}/> {property.location}</p>
-                    <div className="listing-price">{property.price}</div>
-                    <div className="listing-specs">
-                      <span><Bed size={16}/> {property.beds}</span>
-                      <span><Bath size={16}/> {property.baths}</span>
-                      <span><Square size={16}/> {property.sqft} sqft</span>
+                <motion.div
+                  key={property.id}
+                  variants={cardVariants}
+                  whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                >
+                  <Link to={`/property/${property.id}`} className="card listing-card">
+                    <div className="listing-image-wrapper">
+                      <img src={property.image} alt={property.title} className="listing-image" />
+                      {property.badge && <div className="listing-badge">{property.badge}</div>}
                     </div>
-                  </div>
-                </Link>
+                    <div className="listing-details">
+                      <h3>{property.title}</h3>
+                      <p className="listing-location"><MapPin size={14}/> {property.location}</p>
+                      <div className="listing-price">{property.price}</div>
+                      <div className="listing-specs">
+                        <span><Bed size={16}/> {property.beds}</span>
+                        <span><Bath size={16}/> {property.baths}</span>
+                        <span><Square size={16}/> {property.sqft} sqft</span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
               ))
             ) : (
               <div className="no-results">
@@ -104,7 +134,7 @@ const Discovery = () => {
                 <Link to="/contact" className="btn-secondary mt-3">Contact Us</Link>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </div>

@@ -7,73 +7,130 @@ export const Home = () => (
   <div className="home-page">
     {/* Hero Section */}
     <section style={{ 
-      height: '80vh', 
+      minHeight: '84vh', 
       display: 'flex', 
       alignItems: 'center', 
       position: 'relative',
-      backgroundImage: 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url("https://images.unsplash.com/photo-1582234372722-50d7ccc30ebd?auto=format&fit=crop&q=80&w=2000")',
+      backgroundImage: 'linear-gradient(135deg, rgba(13, 38, 28, 0.84) 0%, rgba(13, 38, 28, 0.60) 60%, rgba(13, 38, 28, 0.78) 100%), url("https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=80")',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
-      color: 'var(--bg-cream)'
+      color: 'var(--bg-cream)',
+      padding: '6rem 0',
+      margin: 0,
     }}>
       <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h1 style={{ fontSize: '4.5rem', maxWidth: '800px', lineHeight: 1.1, color: 'inherit', marginBottom: '2rem' }}>
-            PRESERVING <span style={{ color: 'var(--accent-gold)' }}>GENERATIONS</span> OF LEGACY
+          <span style={{
+            display: 'inline-block',
+            color: '#d9b86c',
+            fontWeight: 700,
+            letterSpacing: '3px',
+            textTransform: 'uppercase',
+            fontSize: '0.8rem',
+            marginBottom: '1.25rem',
+          }}>
+            Berkeley Square • Mayfair • London
+          </span>
+          <h1 style={{ fontSize: 'clamp(3rem, 5.5vw, 4.75rem)', maxWidth: '820px', lineHeight: 1.08, color: '#f4efe6', marginBottom: '1.75rem' }}>
+            PRESERVING <span style={{ color: '#d9b86c', fontStyle: 'italic' }}>GENERATIONS</span> OF LEGACY
           </h1>
-          <p style={{ fontSize: '1.2rem', maxWidth: '600px', marginBottom: '3rem', fontStyle: 'italic', opacity: 0.9 }}>
+          <p style={{ fontSize: '1.2rem', maxWidth: '600px', marginBottom: '2.75rem', fontStyle: 'italic', color: '#f4efe6', opacity: 0.92 }}>
             A bespoke London-based family office dedicated to the discreet preservation and growth of multi-generational wealth.
           </p>
-          <Link to="/discovery" className="btn-primary">Explore Our Services <ArrowRight style={{ marginLeft: '10px' }} /></Link>
+          <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.99 }} style={{ display: 'inline-block' }}>
+            <Link
+              to="/discovery"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                backgroundColor: '#b89246',
+                color: '#0d261c',
+                padding: '1.05rem 2.25rem',
+                fontWeight: 700,
+                textTransform: 'uppercase',
+                letterSpacing: '1.5px',
+                fontSize: '0.85rem',
+                border: '1px solid #b89246',
+              }}
+            >
+              Explore Our Services <ArrowRight size={18} />
+            </Link>
+          </motion.div>
         </motion.div>
       </div>
     </section>
 
     {/* Philosophy Section */}
-    <section>
+    <section style={{ backgroundColor: 'var(--bg-cream)', padding: '6rem 0' }}>
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6rem', alignItems: 'center' }}>
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '5rem', alignItems: 'center' }}
+        >
           <div>
-            <span style={{ color: 'var(--accent-gold)', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase' }}>Our Philosophy</span>
-            <h2 style={{ fontSize: '3rem', margin: '1.5rem 0' }}>Discretion as a Core Principle</h2>
-            <p style={{ marginBottom: '2rem', fontSize: '1.1rem' }}>
+            <span style={{ color: 'var(--accent-gold)', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', fontSize: '0.82rem' }}>Our Philosophy</span>
+            <h2 style={{ fontSize: 'clamp(2.25rem, 3.5vw, 3.15rem)', margin: '1.25rem 0', lineHeight: 1.15 }}>Discretion as a Core Principle</h2>
+            <p style={{ marginBottom: '2.25rem', fontSize: '1.08rem', color: 'var(--text-charcoal)', lineHeight: 1.75 }}>
               Wealth is not merely financial capital; it is the sum of a family's history, values, and future aspirations. We provide a sanctuary for wealth management where privacy is paramount and every strategy is bespoke.
             </p>
             <Link to="/about" className="btn-outline-gold">Learn About Our Trust</Link>
           </div>
-          <div style={{ border: '20px solid var(--accent-green)', padding: '2rem', background: 'var(--white)' }}>
+          <motion.div
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.3 }}
+            style={{ border: '16px solid var(--accent-green)', padding: '1.5rem', background: 'var(--white)', boxShadow: '0 20px 45px rgba(13, 38, 28, 0.1)' }}
+          >
             <img 
-              src="https://images.unsplash.com/photo-1507679799987-c7377ec48696?auto=format&fit=crop&q=80&w=1000" 
-              alt="Legacy" 
-              style={{ width: '100%', height: '400px', objectFit: 'cover' }}
+              src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" 
+              alt="Mayfair Heritage Architecture" 
+              style={{ width: '100%', height: '380px', objectFit: 'cover', display: 'block' }}
             />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
 
     {/* Quick Service Links */}
-    <section className="heritage-bg-green">
+    <section className="heritage-bg-green" style={{ padding: '6rem 0', borderTop: '1px solid rgba(184, 146, 70, 0.3)' }}>
       <div className="container">
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-          <h2 style={{ color: 'var(--bg-cream)', fontSize: '2.5rem' }}>Core Disciplines</h2>
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem' }}>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          style={{ textAlign: 'center', marginBottom: '4rem' }}
+        >
+          <span style={{ color: 'var(--accent-gold)', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', fontSize: '0.8rem' }}>Private Advisory</span>
+          <h2 style={{ color: 'var(--bg-cream)', fontSize: '2.75rem', marginTop: '0.75rem' }}>Core Disciplines</h2>
+        </motion.div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '2rem' }}>
           {[
             { icon: <Landmark size={32} />, title: "Wealth Succession", desc: "Long-term inter-generational planning." },
             { icon: <Scale size={32} />, title: "Tax & Legal", desc: "Sophisticated structural optimization." },
             { icon: <HeartHandshake size={32} />, title: "Lifestyle Concierge", desc: "Unrivaled personal management." },
             { icon: <GraduationCap size={32} />, title: "Next-Gen Education", desc: "Preparing heirs for stewardship." }
           ].map((item, idx) => (
-            <div key={idx} style={{ padding: '3rem 2rem', border: '1px solid rgba(255,253,208,0.2)', textAlign: 'center' }}>
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.55, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -6, borderColor: 'rgba(184, 146, 70, 0.7)', transition: { duration: 0.25 } }}
+              style={{ padding: '3rem 2rem', border: '1px solid rgba(244, 239, 230, 0.22)', textAlign: 'center', background: 'rgba(244, 239, 230, 0.03)' }}
+            >
               <div style={{ color: 'var(--accent-gold)', marginBottom: '1.5rem' }}>{item.icon}</div>
-              <h3 style={{ color: 'var(--bg-cream)', marginBottom: '1rem', fontSize: '1.2rem' }}>{item.title}</h3>
-              <p style={{ color: 'var(--bg-cream)', opacity: 0.7, fontSize: '0.9rem' }}>{item.desc}</p>
-            </div>
+              <h3 style={{ color: 'var(--bg-cream)', marginBottom: '1rem', fontSize: '1.3rem' }}>{item.title}</h3>
+              <p style={{ color: 'var(--bg-cream)', opacity: 0.82, fontSize: '0.92rem' }}>{item.desc}</p>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -191,7 +248,7 @@ export const Detail = () => (
         
         <div style={{ margin: '4rem 0' }}>
           <img 
-            src="https://images.unsplash.com/photo-1579621970795-87faff2f020c?auto=format&fit=crop&q=80&w=1200" 
+            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80" 
             alt="Estate" 
             style={{ width: '100%', height: '500px', objectFit: 'cover', marginBottom: '3rem' }}
           />
@@ -238,7 +295,7 @@ export const Insights = () => (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '4rem' }}>
         <article>
           <img 
-            src="https://images.unsplash.com/photo-1554224155-1696403575a8?auto=format&fit=crop&q=80&w=1000" 
+            src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80" 
             alt="Market" 
             style={{ width: '100%', height: '350px', objectFit: 'cover', marginBottom: '2rem' }}
           />
@@ -253,7 +310,7 @@ export const Insights = () => (
         </article>
         <article>
           <img 
-            src="https://images.unsplash.com/photo-1574067761011-3965b868e82a?auto=format&fit=crop&q=80&w=1000" 
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" 
             alt="Art" 
             style={{ width: '100%', height: '350px', objectFit: 'cover', marginBottom: '2rem' }}
           />
@@ -546,7 +603,7 @@ export const AdminEdit = () => (
         </div>
         <div style={{ marginBottom: '3rem' }}>
           <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 700, fontSize: '0.85rem' }}>Visual Asset (URL)</label>
-          <input type="text" style={{ width: '100%', padding: '1rem', border: '1px solid #ddd' }} defaultValue="https://images.unsplash.com/photo-1554224155-1696403575a8" />
+          <input type="text" style={{ width: '100%', padding: '1rem', border: '1px solid #ddd' }} defaultValue="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80" />
         </div>
         <div style={{ display: 'flex', gap: '1.5rem' }}>
           <button type="submit" className="btn-primary" style={{ flex: 1 }}>Update Publication</button>

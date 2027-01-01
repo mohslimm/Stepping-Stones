@@ -109,7 +109,7 @@ const PropertyDetail = () => {
           {/* Full Bleed Image Gallery Snippet */}
           <section className="grid grid-cols-2 gap-4">
             <div className="col-span-2 aspect-[21/9] overflow-hidden">
-               <img src="https://images.unsplash.com/photo-1600607687931-cebf1a8c5eb9?auto=format&fit=crop&w=2000&q=80" className="w-full h-full object-cover" alt="Interior" />
+               <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=80" className="w-full h-full object-cover" alt="Interior" />
             </div>
             <div className="aspect-square overflow-hidden">
                <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1000&q=80" className="w-full h-full object-cover" alt="Bathroom" />

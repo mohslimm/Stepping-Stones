@@ -1,20 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,400&family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Colors */
-  --color-bg: #FFFFFF;
-  --color-accent-blue: #0066CC;
-  --color-accent-blue-hover: #0052a3;
-  --color-accent-silver: #C0C0C0;
-  --color-text-navy: #0A192F;
-  --color-text-muted: #64748B;
-  --color-border: #E2E8F0;
-  --color-card-bg: #F8FAFC;
-  --color-footer-bg: #050d1a;
+  /* Colors - Mediterranean Azure, Pearl Ivory, Riviera Sky */
+  --color-bg: #faf9f6;
+  --color-accent-blue: #0284c7;
+  --color-accent-blue-hover: #0369a1;
+  --color-accent-silver: #cbd5e1;
+  --color-text-navy: #0c2340;
+  --color-text-muted: #475569;
+  --color-border: #e2dfd7;
+  --color-card-bg: #f3f1ec;
+  --color-footer-bg: #0c2340;
 
   /* Typography */
-  --font-header: 'Didot', 'Playfair Display', serif;
-  --font-body: 'Helvetica Neue', 'Inter', Helvetica, Arial, sans-serif;
+  --font-header: 'Bodoni Moda', Georgia, serif;
+  --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Borders & Shadows */
   --radius-primary: 4px;

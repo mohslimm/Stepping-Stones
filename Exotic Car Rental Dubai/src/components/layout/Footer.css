@@ -41,7 +41,7 @@
 
 .social-icon:hover {
     background: var(--accent-color);
-    color: #000;
+    color: #ffffff;
     box-shadow: var(--neon-shadow);
     transform: translateY(-3px);
 }

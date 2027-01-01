@@ -3,6 +3,26 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Star } from 'lucide-react';
 import './Home.css';
 
+const proceduresGridVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.14,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const procedureCardVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
 export default function Home() {
   const featuredProcedures = [
     {
@@ -80,19 +100,35 @@ export default function Home() {
               View All Procedures <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="featured-grid">
+          <motion.div
+            className="featured-grid"
+            variants={proceduresGridVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+          >
             {featuredProcedures.map(proc => (
-              <Link to={`/procedure/${proc.id}`} key={proc.id} className="procedure-card">
-                <div className="procedure-img-wrapper">
-                  <img src={proc.image} alt={proc.name} className="procedure-img" />
-                </div>
-                <div className="procedure-card-content">
-                  <h3 className="procedure-card-title">{proc.name}</h3>
-                  <p className="procedure-card-desc">{proc.description}</p>
-                </div>
-              </Link>
+              <motion.div
+                key={proc.id}
+                variants={procedureCardVariants}
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Link to={`/procedure/${proc.id}`} className="procedure-card">
+                  <div className="procedure-img-wrapper">
+                    <img src={proc.image} alt={proc.name} className="procedure-img" />
+                  </div>
+                  <div className="procedure-card-content">
+                    <h3 className="procedure-card-title">{proc.name}</h3>
+                    <p className="procedure-card-desc">{proc.description}</p>
+                    <span className="procedure-card-cta">
+                      Explore Procedure <ArrowRight size={15} />
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </motion.section>
 
